@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>広告クリエイティブ・販促物（Figma取り込み用）</title>
+<!--
+  Meta広告（ストーリーズ 1080×1920）×3、8コマ漫画広告のネーム×2、店頭チラシ（A5）×1。
+  Figma の html_to_figma に cssSelector ".screen" で送ると、1つずつ編集できるフレームになる。
+  文言の出典：docs/strategy/06_meta-ads.md（広告・漫画台本）、07_direct-response.md（チラシ）。
+  ストーリーズは上下250pxに文字を置かない（UIに隠れる）。漫画の絵の枠は作画（AI生成/イラスト）待ちのプレースホルダー。
+-->
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #E9ECF0; font-family: "Noto Sans JP", sans-serif; color: #1D232B; }
+em { font-style: normal; }
+.board { display: flex; gap: 160px; align-items: flex-start; padding: 160px; width: max-content; }
+.screen { flex: none; position: relative; overflow: hidden; }
+
+/* ── ストーリーズ共通 ── */
+.story { width: 1080px; height: 1920px; color: #fff; }
+.st-inner { position: absolute; inset: 250px 84px 250px; display: flex; flex-direction: column; justify-content: space-between; }
+.st-badge { align-self: flex-start; font-size: 34px; font-weight: 700; padding: 12px 30px; border-radius: 999px; letter-spacing: .04em; }
+.st-h { font-size: 116px; line-height: 1.24; font-weight: 900; letter-spacing: .01em; }
+.st-sub { font-size: 40px; font-weight: 700; line-height: 1.55; margin-top: -10px; }
+.st-checks { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+.st-checks li { font-size: 40px; font-weight: 700; display: flex; align-items: center; gap: 18px; }
+.st-checks li span.ck { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+.st-cta { border-radius: 999px; text-align: center; font-size: 48px; font-weight: 900; padding: 36px 20px; }
+.st-brand { text-align: center; font-size: 34px; font-weight: 700; opacity: .9; letter-spacing: .06em; }
+
+/* 海丸 */
+.st-umi { background: linear-gradient(180deg, #0B2A4A 0%, #0E3A63 55%, #146B91 100%); }
+.st-umi .st-badge { background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.4); }
+.st-umi .st-h em { color: #7FD3F5; }
+.st-umi .st-checks li span.ck { background: #1F8FBF; }
+.st-umi .st-cta { background: #FFFFFF; color: #0B2A4A; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.st-umi .wave { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; }
+
+/* 免許証の見本 */
+.lic { background: #F7FBFD; color: #1D232B; border-radius: 28px; padding: 30px 36px; box-shadow: 0 20px 50px rgba(0,0,0,.3); position: relative; }
+.lic-top { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; color: #0B2A4A; border-bottom: 3px solid #D5E6EF; padding-bottom: 14px; margin-bottom: 20px; }
+.lic-sample { font-size: 24px; color: #C0392B; border: 3px solid #C0392B; border-radius: 8px; padding: 2px 12px; }
+.lic-body { display: flex; gap: 30px; align-items: center; }
+.lic-photo { width: 150px; height: 180px; border-radius: 14px; background: #D5E6EF; flex: none; display: flex; align-items: center; justify-content: center; color: #7A93A6; font-size: 24px; }
+.lic-rows { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.lic-row { display: flex; gap: 20px; font-size: 32px; align-items: center; }
+.lic-row b { width: 160px; color: #4A535E; font-weight: 500; font-size: 28px; }
+.lic-exp { position: relative; font-weight: 900; color: #C0392B; }
+.lic-exp .ring { position: absolute; left: 160px; top: -14px; width: 340px; height: 76px; border: 6px solid #E4572E; border-radius: 50%; transform: rotate(-3deg); }
+
+/* 書類の見本（名義） */
+.doc { background: #FFFFFF; color: #1D232B; border-radius: 24px; padding: 34px 40px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.doc-title { font-size: 30px; font-weight: 700; color: #0B2A4A; display: flex; justify-content: space-between; border-bottom: 3px solid #E3E6EA; padding-bottom: 14px; margin-bottom: 18px; }
+.doc-row { display: flex; align-items: center; gap: 22px; font-size: 36px; padding: 10px 0; }
+.doc-row b { width: 150px; font-size: 28px; color: #4A535E; font-weight: 500; }
+.doc-old { text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: #C0392B; color: #8A939E; }
+.doc-arrow { color: #1F8FBF; font-weight: 900; }
+.doc-new { font-weight: 900; color: #0B2A4A; background: #E6F3F9; padding: 4px 18px; border-radius: 10px; }
+
+/* マールテル */
+.st-maru { background: linear-gradient(180deg, #0D1F3C 0%, #13294D 100%); }
+.st-maru .st-badge { background: #C9922A; color: #0D1F3C; }
+.st-maru .st-h { font-size: 104px; }
+.st-maru .st-h em { color: #E9B44C; }
+.st-maru .st-checks li span.ck { background: #C9922A; color: #0D1F3C; }
+.st-maru .st-cta { background: #C9922A; color: #0D1F3C; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+.flow { background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.18); border-radius: 28px; padding: 34px 30px 30px; }
+.flow-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.flow-step { flex: 1; text-align: center; background: #fff; color: #0D1F3C; font-size: 30px; font-weight: 900; border-radius: 18px; padding: 26px 6px; position: relative; }
+.flow-step.is-leak { outline: 6px dashed #E9B44C; outline-offset: 8px; }
+.flow-arrow { color: #E9B44C; font-size: 40px; font-weight: 900; flex: none; }
+.flow-note { margin-top: 34px; text-align: center; font-size: 34px; font-weight: 700; color: #F5E6C8; }
+
+/* ── 8コマ漫画（ネーム） ── */
+.manga { width: 1080px; height: 1920px; background: #fff; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 24px; }
+.panel { border: 5px solid #111; border-radius: 6px; position: relative; overflow: hidden; background: #F2F4F6; }
+.panel-no { position: absolute; left: 0; top: 0; background: #111; color: #fff; font-size: 26px; font-weight: 900; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; border-bottom-right-radius: 14px; }
+.panel-art { position: absolute; left: 70px; right: 18px; top: 12px; font-size: 22px; line-height: 1.5; color: #7A8794; }
+.panel-art b { color: #4A535E; }
+.bubble { position: absolute; left: 20px; right: 20px; bottom: 20px; background: #fff; border: 4px solid #111; border-radius: 40px; padding: 18px 16px; font-size: 27px; font-weight: 900; line-height: 1.45; text-align: center; }
+.narr { position: absolute; left: 22px; right: 22px; bottom: 22px; background: #111; color: #fff; padding: 20px 24px; font-size: 32px; font-weight: 900; text-align: center; line-height: 1.4; }
+.narr em { color: #FFB199; }
+.panel-end { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 30px; text-align: center; color: #fff; }
+.panel-end .end-copy { font-size: 30px; font-weight: 700; line-height: 1.5; }
+.panel-end .end-brand { font-size: 38px; font-weight: 900; line-height: 1.3; }
+.panel-end .end-btn { border-radius: 999px; font-size: 28px; font-weight: 900; padding: 18px 28px; white-space: nowrap; }
+.m-umi .panel-end { background: #0B2A4A; }
+.m-umi .end-btn { background: #fff; color: #0B2A4A; }
+.m-maru .panel-end { background: #0D1F3C; }
+.m-maru .end-btn { background: #C9922A; color: #0D1F3C; }
+
+/* ── チラシ A5 ── */
+.flyer { width: 874px; height: 1240px; background: #fff; display: flex; flex-direction: column; }
+.fl-top { background: #0B2A4A; color: #fff; text-align: center; font-size: 34px; font-weight: 900; padding: 30px 20px; letter-spacing: .04em; }
+.fl-main { flex: 1; padding: 38px 52px 24px; display: flex; flex-direction: column; gap: 22px; }
+.fl-h { font-size: 58px; line-height: 1.32; font-weight: 900; color: #0B2A4A; }
+.fl-h em { color: #146B91; background: linear-gradient(transparent 62%, #CDEBF7 62%); }
+.fl-checks { list-style: none; border: 3px solid #0B2A4A; border-radius: 18px; padding: 20px 28px; display: flex; flex-direction: column; gap: 10px; }
+.fl-checks li { font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 16px; }
+.fl-checks li i { width: 36px; height: 36px; border: 4px solid #0B2A4A; border-radius: 6px; flex: none; }
+.fl-text { font-size: 23px; line-height: 1.7; color: #33404D; }
+.fl-text b { color: #0B2A4A; }
+.fl-cta { display: flex; gap: 28px; align-items: center; background: #E6F3F9; border-radius: 20px; padding: 22px 28px; }
+.fl-qr { width: 170px; height: 170px; border: 4px dashed #146B91; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #146B91; font-weight: 900; font-size: 36px; flex: none; background: #fff; }
+.fl-qr small { font-size: 18px; font-weight: 500; margin-top: 6px; }
+.fl-cta-text { display: flex; flex-direction: column; gap: 14px; }
+.fl-cta-text .web { font-size: 32px; font-weight: 900; color: #0B2A4A; line-height: 1.4; }
+.fl-cta-text .tel { font-size: 24px; line-height: 1.5; font-weight: 700; color: #33404D; }
+.fl-foot { border-top: 2px solid #E3E6EA; padding: 20px 52px 26px; display: flex; justify-content: space-between; align-items: flex-end; }
+.fl-foot .name { font-size: 32px; font-weight: 900; color: #0B2A4A; }
+.fl-foot .note { font-size: 20px; color: #4A535E; text-align: right; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- Meta広告A：免許更新 -->
+<section class="screen story st-umi" id="story-a" data-name="Meta広告A｜ストーリーズ 免許更新（海丸）">
+  <svg class="wave" viewBox="0 0 1080 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 90 C 180 40 360 140 540 90 C 720 40 900 140 1080 90 L1080 230 L0 230 Z" fill="#1F8FBF" fill-opacity="0.35"/>
+    <path d="M0 140 C 200 100 380 190 560 140 C 740 95 900 180 1080 140 L1080 230 L0 230 Z" fill="#7FD3F5" fill-opacity="0.25"/>
+  </svg>
+  <div class="st-inner">
+    <div class="st-badge">大阪の海事代理士がサポート</div>
+    <h1 class="st-h">船の免許、<br><em>期限切れて</em><br>いませんか？</h1>
+    <div class="lic">
+      <div class="lic-top"><span>小型船舶操縦免許証</span><span class="lic-sample">見本</span></div>
+      <div class="lic-body">
+        <div class="lic-photo">写真</div>
+        <div class="lic-rows">
+          <div class="lic-row"><b>氏名</b><span>海野 太郎</span></div>
+          <div class="lic-row"><b>交付日</b><span>2022年1月15日</span></div>
+          <div class="lic-row lic-exp"><b>有効期限</b><span>2027年1月14日</span><i class="ring"></i></div>
+        </div>
+      </div>
+    </div>
+    <ul class="st-checks">
+      <li><span class="ck">✓</span>期限が近い方・切れた方もOK</li>
+      <li><span class="ck">✓</span>講習のご案内から申請まで</li>
+      <li><span class="ck">✓</span>郵送・オンラインで完結</li>
+    </ul>
+    <div class="st-cta">30分の無料相談をWeb予約 ›</div>
+    <div class="st-brand">海丸海事代理士事務所</div>
+  </div>
+</section>
+
+<!-- Meta広告B：名義変更 -->
+<section class="screen story st-umi" id="story-b" data-name="Meta広告B｜ストーリーズ 名義変更（海丸）">
+  <svg class="wave" viewBox="0 0 1080 230" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 90 C 180 40 360 140 540 90 C 720 40 900 140 1080 90 L1080 230 L0 230 Z" fill="#1F8FBF" fill-opacity="0.35"/>
+    <path d="M0 140 C 200 100 380 190 560 140 C 740 95 900 180 1080 140 L1080 230 L0 230 Z" fill="#7FD3F5" fill-opacity="0.25"/>
+  </svg>
+  <div class="st-inner">
+    <div class="st-badge">船・ボート・水上バイク</div>
+    <h1 class="st-h">ボートを<br><em>譲ってもらった</em><br>方へ</h1>
+    <p class="st-sub">その船の名義、まだ前の持ち主の<br>ままになっていませんか？</p>
+    <div class="doc">
+      <div class="doc-title"><span>船の所有者（イメージ）</span><span class="lic-sample">見本</span></div>
+      <div class="doc-row"><b>船名</b><span>さくら丸</span></div>
+      <div class="doc-row"><b>所有者</b><span class="doc-old">前の持ち主</span><span class="doc-arrow">→</span><span class="doc-new">あなた</span></div>
+    </div>
+    <ul class="st-checks">
+      <li><span class="ck">✓</span>個人売買・知人から・相続でもOK</li>
+      <li><span class="ck">✓</span>必要書類と費用の総額がわかる</li>
+    </ul>
+    <div class="st-cta">30分の無料相談をWeb予約 ›</div>
+    <div class="st-brand">海丸海事代理士事務所</div>
+  </div>
+</section>
+
+<!-- Meta広告C：マールテル -->
+<section class="screen story st-maru" id="story-c" data-name="Meta広告C｜ストーリーズ 集客の仕組み化（マールテル）">
+  <div class="st-inner">
+    <div class="st-badge">士業・専門家の集客</div>
+    <h1 class="st-h">広告を出しても<br><em>予約が入らない</em><br>先生へ</h1>
+    <div class="flow">
+      <div class="flow-row">
+        <div class="flow-step">広告</div><div class="flow-arrow">›</div>
+        <div class="flow-step is-leak">LP</div><div class="flow-arrow">›</div>
+        <div class="flow-step">予約<br>フォーム</div><div class="flow-arrow">›</div>
+        <div class="flow-step">カレンダー<br>予約</div>
+      </div>
+      <p class="flow-note">取りこぼしは、たいてい1か所。<br>数字で分解して、そこから直します。</p>
+    </div>
+    <ul class="st-checks">
+      <li><span class="ck">✓</span>広告から予約までを自動化</li>
+      <li><span class="ck">✓</span>毎週の数字で次の一手を決める</li>
+    </ul>
+    <div class="st-cta">無料集客診断（60分）を予約 ›</div>
+    <div class="st-brand">マールテル合同会社</div>
+  </div>
+</section>
+
+<!-- 8コマ漫画①：海丸 免許更新 -->
+<section class="screen manga m-umi" id="manga-1" data-name="8コマ漫画①｜ネーム 免許更新（海丸）">
+  <div class="panel"><div class="panel-no">1</div><p class="panel-art"><b>絵：</b>春の港。釣り道具を準備する主人公（50代男性・休日は釣り）</p><div class="bubble">今年も釣りのシーズンだ！</div></div>
+  <div class="panel"><div class="panel-no">2</div><p class="panel-art"><b>絵：</b>財布から免許証を出して固まる</p><div class="bubble">……あれ？ この免許、<br>有効期限いつだっけ？</div></div>
+  <div class="panel"><div class="panel-no">3</div><p class="panel-art"><b>絵：</b>免許証の有効期限の日付をアップで</p><div class="narr">有効期限まで、<em>あと1ヶ月</em></div></div>
+  <div class="panel"><div class="panel-no">4</div><p class="panel-art"><b>絵：</b>頭を抱える主人公</p><div class="bubble">講習って何？<br>どこで申し込むの？<br>平日は仕事だし…</div></div>
+  <div class="panel"><div class="panel-no">5</div><p class="panel-art"><b>絵：</b>スマホで検索。LPの画面が映る</p><div class="bubble">船の手続きの専門家に<br>相談できるんだ</div></div>
+  <div class="panel"><div class="panel-no">6</div><p class="panel-art"><b>絵：</b>ビデオ通話で相談している様子</p><div class="bubble">必要な講習と手続き、<br>全部整理してもらえた！</div></div>
+  <div class="panel"><div class="panel-no">7</div><p class="panel-art"><b>絵：</b>新しい免許証を手に笑顔</p><div class="bubble">ついでに船の名義変更も<br>済ませられた</div></div>
+  <div class="panel panel-end"><div class="panel-no">8</div><p class="end-copy">船の免許・手続きのご相談は</p><p class="end-brand">海丸海事代理士事務所</p><div class="end-btn">30分無料相談 Web予約 ›</div></div>
+</section>
+
+<!-- 8コマ漫画②：マールテル -->
+<section class="screen manga m-maru" id="manga-2" data-name="8コマ漫画②｜ネーム 集客の仕組み化（マールテル）">
+  <div class="panel"><div class="panel-no">1</div><p class="panel-art"><b>絵：</b>事務所でパソコンを見つめる先生（40代の士業）</p><div class="bubble">ホームページ作ったのに、<br>問い合わせゼロ…</div></div>
+  <div class="panel"><div class="panel-no">2</div><p class="panel-art"><b>絵：</b>広告の請求書を見てため息</p><div class="bubble">広告も出したけど、<br>何が悪かったのかわからない</div></div>
+  <div class="panel"><div class="panel-no">3</div><p class="panel-art"><b>絵：</b>電話・メールで日程調整に追われる</p><div class="bubble">たまに来ても、日程調整の<br>やり取りで半日終わる</div></div>
+  <div class="panel"><div class="panel-no">4</div><p class="panel-art"><b>絵：</b>マールテルの担当と話す</p><div class="bubble">導線を数字で分解すると、<br>直す場所は1か所です</div></div>
+  <div class="panel"><div class="panel-no">5</div><p class="panel-art"><b>絵：</b>図解　広告 → LP → 予約フォーム → カレンダー</p><div class="bubble">広告を見た人が、<br>そのまま予約まで進む<br>仕組みを作ります</div></div>
+  <div class="panel"><div class="panel-no">6</div><p class="panel-art"><b>絵：</b>スマホに「新しい予約が入りました」の通知</p><div class="bubble">寝ている間に、<br>相談予約が入ってる…！</div></div>
+  <div class="panel"><div class="panel-no">7</div><p class="panel-art"><b>絵：</b>週次レポートを見ながら打ち合わせ</p><div class="bubble">毎週の数字で、<br>次に直す所がわかる</div></div>
+  <div class="panel panel-end"><div class="panel-no">8</div><p class="end-copy">士業の集客を、仕組みに。<br>無料集客診断（60分）受付中</p><p class="end-brand">マールテル合同会社</p><div class="end-btn">Webで日時を予約 ›</div></div>
+</section>
+
+<!-- チラシ A5：マリーナ・ボート販売店・釣具店 -->
+<section class="screen flyer" id="flyer-a5" data-name="チラシA5｜名義変更（マリーナ・販売店・釣具店に設置）">
+  <div class="fl-top">【船・ボート・水上バイクをお持ちの方へ】</div>
+  <div class="fl-main">
+    <h1 class="fl-h">その船の名義、<br>まだ<em>前の持ち主</em>のままに<br>なっていませんか？</h1>
+    <ul class="fl-checks">
+      <li><i></i>個人売買・知人から譲ってもらった</li>
+      <li><i></i>家族の船を引き継いだ（相続）</li>
+      <li><i></i>使っていない船を処分したい</li>
+      <li><i></i>船の免許の期限が近い・切れている</li>
+    </ul>
+    <p class="fl-text">ひとつでも当てはまる方は、まずは<b>30分の無料相談</b>へ。<br>国家資格の海事代理士が、必要書類と費用の総額をご案内します。<br>郵送・オンラインで完結できます。</p>
+    <div class="fl-cta">
+      <div class="fl-qr">QR<small>店舗別のURL</small></div>
+      <div class="fl-cta-text">
+        <p class="web">▶ スマホで空き日時を<br>選ぶだけ（24時間受付）</p>
+        <p class="tel">▶ お電話：06-XXXX-XXXX<br>　（平日10〜18時）</p>
+      </div>
+    </div>
+  </div>
+  <div class="fl-foot">
+    <p class="name">海丸海事代理士事務所（大阪）</p>
+    <p class="note">ご相談だけでも大丈夫です。<br>無理な営業はしません。</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
