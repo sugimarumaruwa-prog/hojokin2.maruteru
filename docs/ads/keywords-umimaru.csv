@@ -1,0 +1,30 @@
+campaign,ad_group,keyword,match_type,max_cpc_yen_hypothesis,final_url,priority,note
+海丸_検索_関西,名義変更,船 名義変更,phrase,250,/lp/umimaru-meigi,A,最重要。検索意図＝手続きそのもの
+海丸_検索_関西,名義変更,ボート 名義変更,phrase,250,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,小型船舶 名義変更,phrase,250,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,水上バイク 名義変更,phrase,250,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,ジェットスキー 名義変更,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,小型船舶 移転登録,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,船 名義変更 代行,exact,300,/lp/umimaru-meigi,A,代行を探している＝最も成約に近い
+海丸_検索_関西,名義変更,ボート 名義変更 大阪,exact,300,/lp/umimaru-meigi,A,
+海丸_検索_関西,名義変更,船 譲渡 手続き,phrase,200,/lp/umimaru-meigi,B,
+海丸_検索_関西,名義変更,中古ボート 購入 手続き,phrase,150,/lp/umimaru-meigi,B,購入前の情報収集も混ざる
+海丸_検索_関西,相続廃船,船 相続 手続き,phrase,250,/lp/umimaru-meigi,A,LPの相続セクションへ
+海丸_検索_関西,相続廃船,ボート 相続,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,相続廃船,船 廃船 手続き,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,相続廃船,小型船舶 抹消登録,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,相続廃船,ボート 処分 手続き,phrase,150,/lp/umimaru-meigi,B,
+海丸_検索_関西,免許更新,小型船舶免許 更新 大阪,phrase,150,/lp/umimaru-menkyo,B,講習機関と競合。2週間で成果が悪ければ停止
+海丸_検索_関西,免許更新,船舶免許 失効,phrase,200,/lp/umimaru-menkyo,A,失効は手続きが複雑＝相談ニーズ高
+海丸_検索_関西,免許更新,小型船舶 免許 失効 再交付,phrase,200,/lp/umimaru-menkyo,A,
+海丸_検索_関西,免許更新,船舶免許 更新 代行,exact,250,/lp/umimaru-menkyo,A,
+海丸_検索_関西,免許更新,船舶免許 紛失 再交付,phrase,150,/lp/umimaru-menkyo,B,
+海丸_検索_全国,登記登録,船舶登記,phrase,300,/lp/umimaru-touki,A,事業者向け。郵送対応できるなら全国配信も検討
+海丸_検索_全国,登記登録,船舶登記 代行,exact,400,/lp/umimaru-touki,A,
+海丸_検索_全国,登記登録,船舶 抵当権 設定,phrase,300,/lp/umimaru-touki,A,
+海丸_検索_全国,登記登録,船舶登録 手続き,phrase,250,/lp/umimaru-touki,B,
+海丸_検索_関西,指名・資格,海事代理士 大阪,phrase,200,/lp/umimaru-touki,A,「試験」「求人」系は除外キーワードで弾く
+海丸_検索_関西,指名・資格,海事代理士 費用,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,指名・資格,海事代理士 相談,phrase,200,/lp/umimaru-meigi,A,
+海丸_検索_関西,顧問,海事代理士 顧問,phrase,300,/lp/umimaru-komon,B,検索量は少ない想定。顧問はMeta広告・紹介・営業が主
+海丸_検索_関西,顧問,船舶 手続き 外注,phrase,250,/lp/umimaru-komon,B,

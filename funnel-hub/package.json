@@ -1,0 +1,26 @@
+{
+  "name": "funnel-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "海丸海事代理士事務所 / マールテル合同会社 / AI集客スクール のLP・予約自動化・広告シミュレーター・週次PDCA",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:ads": "node scripts/check-ad-copy.mjs ../docs/ads/rsa-umimaru.csv ../docs/ads/rsa-maruteru.csv"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5",
+    "vitest": "^2.1.9"
+  }
+}
