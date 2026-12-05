@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import type { Funnel, StepField } from "@/lib/funnels";
+import { prefillFromParams, type Funnel, type StepField } from "@/lib/funnels";
 import type { Brand } from "@/lib/site";
 import { formatJstTime, formatSlotLabel, groupSlotsByDay, type Slot } from "@/lib/slots";
 import { fbqTrack, gtagEvent, readAttribution } from "@/lib/analytics";
@@ -27,20 +27,18 @@ function isStepComplete(fields: StepField[], answers: Answers): boolean {
 export default function BookingFlow({
   funnel,
   brand,
-  initialTopic,
-  lp,
+  params = {},
 }: {
   funnel: Funnel;
   brand: Brand;
-  initialTopic?: string;
-  lp?: string;
+  params?: Record<string, string | undefined>;
 }) {
   const firstField = funnel.steps[0].fields[0];
-  const preselected =
-    initialTopic && firstField.type === "choice" && firstField.options.some((o) => o.value === initialTopic) ? initialTopic : undefined;
+  const lp = params.lp;
+  const prefill = useMemo(() => prefillFromParams(funnel, params), [funnel, params]);
 
-  const [step, setStep] = useState(preselected ? 1 : 0);
-  const [answers, setAnswers] = useState<Answers>(preselected ? { [firstField.name]: preselected } : {});
+  const [step, setStep] = useState(prefill.startStep);
+  const [answers, setAnswers] = useState<Answers>(prefill.answers);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [mode, setMode] = useState<"live" | "demo" | "disabled" | null>(null);
   const [slotError, setSlotError] = useState<string | null>(null);

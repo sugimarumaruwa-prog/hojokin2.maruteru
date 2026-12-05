@@ -20,7 +20,7 @@ export default function BookingPage({
   searchParams,
 }: {
   params: { slug: string };
-  searchParams: { topic?: string; lp?: string };
+  searchParams: Record<string, string | string[] | undefined>;
 }) {
   const funnel = getFunnel(params.slug);
   if (!funnel) notFound();
@@ -28,7 +28,11 @@ export default function BookingPage({
   return (
     <>
       <PixelInit pixelId={brand.metaPixelId} gaEvent="booking_view" params={{ funnel: funnel.slug }} />
-      <BookingFlow funnel={funnel} brand={brand} initialTopic={searchParams.topic} lp={searchParams.lp} />
+      <BookingFlow
+        funnel={funnel}
+        brand={brand}
+        params={Object.fromEntries(Object.entries(searchParams).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]))}
+      />
     </>
   );
 }

@@ -346,3 +346,25 @@ export function validateAnswers(funnel: Funnel, answers: Record<string, unknown>
   }
   return errors;
 }
+
+/**
+ * URLの ?topic=meigi&vessel=pwc のような値で選択式の質問を事前に埋め、
+ * 埋まった選択式ステップは飛ばして開始する（LPや診断アプリから来た人は 2/4 や 3/4 から始まる）。
+ */
+export function prefillFromParams(funnel: Funnel, params: Record<string, string | undefined>): { answers: Record<string, string>; startStep: number } {
+  const answers: Record<string, string> = {};
+  for (const step of funnel.steps) {
+    for (const f of step.fields) {
+      const v = params[f.name];
+      if (f.type === "choice" && v && f.options.some((o) => o.value === v)) answers[f.name] = v;
+    }
+  }
+  let startStep = 0;
+  for (let i = 0; i < funnel.steps.length - 1; i++) {
+    const fields = funnel.steps[i].fields;
+    const choiceOnly = fields.every((f) => f.type === "choice");
+    if (choiceOnly && fields.every((f) => answers[f.name])) startStep = i + 1;
+    else break;
+  }
+  return { answers, startStep };
+}

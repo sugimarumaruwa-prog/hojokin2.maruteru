@@ -2,7 +2,7 @@
 import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { resultTypes, getResultType } from "@/lib/quiz";
-import { trackLineClick, LINE_URL } from "@/lib/analytics";
+import { trackLineClick, trackBookingClick, bookingUrl, LINE_URL } from "@/lib/analytics";
 
 function ScoreMeter({ score }: { score: number }) {
   const [w, setW] = useState(0);
@@ -81,6 +81,16 @@ function ResultContent() {
           <p className="line-cta-desc">「{result.label}」と診断されました。<br />LINEで補助金申請のプロが個別にアドバイス。</p>
           <button className="btn-line" onClick={handleLine}><LineIcon />LINEで無料相談する</button>
           <p className="line-cta-notes">※ 返信まで通常1営業日以内 ｜ 無理な営業は一切ありません</p>
+          {bookingUrl(result.id) && (
+            <a
+              className="btn-primary"
+              style={{ marginTop: 16, position: "relative" }}
+              href={bookingUrl(result.id)}
+              onClick={() => trackBookingClick(result.id)}
+            >
+              日程を選んで相談を予約する →
+            </a>
+          )}
         </div>
 
         <div style={{ textAlign: "center", marginTop: 24, display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>

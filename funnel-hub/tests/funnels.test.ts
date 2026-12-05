@@ -41,3 +41,22 @@ describe("funnels", () => {
     expect(rows.find((r) => r.label === "船の種類")?.value).toBe("水上オートバイ");
   });
 });
+
+import { prefillFromParams } from "@/lib/funnels";
+
+describe("prefillFromParams", () => {
+  it("starts at step 2 when topic is preselected", () => {
+    const r = prefillFromParams(getFunnel("umimaru")!, { topic: "meigi" });
+    expect(r.startStep).toBe(1);
+    expect(r.answers.topic).toBe("meigi");
+  });
+  it("skips both choice steps when all are prefilled (diagnosis app → 3/4)", () => {
+    const r = prefillFromParams(getFunnel("hojokin")!, { topic: "kankocho", diagnosis: "S", timing: "next" });
+    expect(r.startStep).toBe(2);
+  });
+  it("never skips the contact step and ignores invalid values", () => {
+    const r = prefillFromParams(getFunnel("umimaru")!, { topic: "evil", method: "online" });
+    expect(r.startStep).toBe(0);
+    expect(r.answers.topic).toBeUndefined();
+  });
+});
