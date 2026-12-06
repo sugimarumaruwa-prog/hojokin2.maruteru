@@ -82,7 +82,7 @@ p{margin:0}
 .issue .t{font-weight:700}
 .issue .arw{color:var(--muted)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--teal);transition:background .2s,color .2s}
+.btn{font-family:var(--sans);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--teal);transition:background .2s,color .2s}
 .btn.solid{background:var(--teal);color:var(--on-teal)}
 .btn.solid:hover{background:var(--teal-deep)}
 .btn.ghost{color:var(--teal)}
@@ -95,6 +95,7 @@ p{margin:0}
   .hero-txt .head{order:1}
   .cover{order:2;max-width:520px;width:100%;justify-self:center}
   .hero-txt .rest{order:3}
+  .issue a{grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px}
 }
 
 /* about */
