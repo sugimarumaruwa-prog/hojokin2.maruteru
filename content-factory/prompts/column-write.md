@@ -17,4 +17,5 @@
 - 分からない事実は書かない。数字には出典を付ける。
 
 構成の部屋の `output.json`：`{ "outline": "見出しと各見出しの要点" }`
-執筆の部屋の `output.json`：`{ "title": "", "body_md": "" }`
+執筆の部屋の `output.json`：`{ "title": "", "body_md": "", "facts": [{ "claim": "本文の中の事実（数字・制度名・日付など）", "source_url": "", "checked_on": "YYYY-MM-DD" }] }`
+事実を書いたら、`facts` に 1 行ずつ出典と一緒に入れる。出典が見つからない事実は本文に書かない。

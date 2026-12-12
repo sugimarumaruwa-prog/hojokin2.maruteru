@@ -1,6 +1,27 @@
 # 事務所ごとの設定。秘密の値（トークン・パスワード）は書かない（.env へ）。
 timezone: Asia/Tokyo
 
+rollout:                         # SPEC §1.1
+  current_phase: 1               # これより大きい phase のラインは動かさない
+  review_every_weeks: 12         # 12 週ごとに、ラインを続けるかを聞く（承認の種類 review）
+
+capacity:                        # 社長（承認者）の処理能力。工場の生産量はここから逆算する（SPEC §4 ルール 6）
+  approvals_per_day: 10          # 未処理の承認がこれ以上なら、ネタ出しを止める  TODO(要確認)
+  recording_slots_per_week: 2    # 撮影できる回数  TODO(要確認)
+  recording_day: wed             # まとめ撮りの曜日  TODO(要確認)
+  approve_minutes_per_item: 3    # 承認 1 件にかかる時間の目安（相談 1 件あたりの費用の計算に使う）
+
+business:                        # 投資対効果の計算に使う（SPEC §12.1）。すべて TODO(要確認)
+  gross_profit_per_deal_yen: 300000
+  close_rate: 0.3                # 相談 → 受注
+  owner_hour_value_yen: 5000
+  usd_jpy: 150
+
+kobo_watch:                      # 公募ウォッチ（SPEC §3 L3）
+  cron: "30 7 * * *"             # 毎朝 7:30
+  urls: []                       # TODO(要確認) 観光庁などの公募ページの URL
+  notify: urgent                 # 変更を見つけたら即時に知らせる
+
 work_hours:                      # 予定の提案で使う（SPEC §5.7）
   days: [mon, tue, wed, thu, fri]
   start: "09:00"
@@ -18,6 +39,16 @@ calendars:
 approvers:
   - name: 代表                   # TODO(要確認)
     line_user_id_env: LINE_APPROVER_1   # 実際の ID は .env
+    kinds: [publish, task, schedule, project, record, repair, review, autonomy]
+  # - name: スタッフ             # 例：キャプションや撮影完了だけ任せる
+  #   line_user_id_env: LINE_APPROVER_2
+  #   kinds: [record]
+  #   lines: [office-instagram]
+
+line:                            # SPEC §6
+  # 承認の通知は、お客さん用の LINE 公式アカウントとは別の「工場専用」チャネルから送る。
+  # .env の LINE_CHANNEL_ACCESS_TOKEN / LINE_CHANNEL_SECRET は工場専用のもの。
+  reply_for_postback: true       # ボタンへの返事は reply（送信数に数えない）
 
 notify:
   digest_times: ["09:00", "17:00"]     # 未承認のまとめ通知
@@ -28,6 +59,7 @@ meeting:
   inbox_dir_env: MEETING_INBOX_DIR     # Google ドライブ（パソコン版）で同期した「議事録_受付」
   output_dir_env: MEETING_OUTPUT_DIR   # 議事録の保存先
   audio_retention_days: 90
+  confidential_tag: "_社外秘"          # ファイル名にあれば、外の AI に送る前に確かめる（SPEC §5.10）
   transcriber: faster-whisper          # faster-whisper | external
   whisper_model: large-v3
   diarization: false
@@ -35,5 +67,15 @@ meeting:
 learnings:
   weekly_cron: "0 8 * * 1"             # 毎週月曜 8 時
   metrics_after_days: [1, 7, 28]
+
+quality:
+  andon_consecutive_ng: 3              # コンプラ確認が 3 回続けて ok:false なら、そのラインのネタ出しを止める
+  autonomy_promote: { window: 20, max_rejects: 1 }   # 直近 20 回で差し戻し・修正が 1 回以下なら昇格を提案
+  autonomy_demote: { window: 10, rejects: 2 }        # 直近 10 回で 2 回差し戻されたら 1 に戻す
+
+backup:
+  cron: "0 3 * * *"
+  keep_days: 7
+  offsite_dir_env: BACKUP_OFFSITE_DIR  # Mac の外（Google ドライブの同期フォルダなど）にも 1 部置く
 
 dry_run_env: DRY_RUN                   # 既定 true。外に出る処理は送らずにログだけ残す

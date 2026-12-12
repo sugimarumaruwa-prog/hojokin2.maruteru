@@ -2,13 +2,23 @@
 # 形の決まり（zod で検証すること）:
 #   station.actor:   robot | human
 #   station.runner:  mock | code | claude-api | claude-code | codex   （actor: human のときは不要）
-#   station.approval: 人の部屋で取る承認の種類  publish | task | schedule | project | record | repair
+#   station.approval: 人の部屋で取る承認の種類  publish | task | schedule | project | record | repair | review | autonomy
 #   station.requires_approval: この部屋の処理の前に、有効な承認が必要（外に出る処理には必ず付ける）
 #   station.on_reject: 差し戻されたときに戻す部屋の id
 #   station.outputs: output.json の形（キー: 型）。型 = string | text | number | boolean | datetime | url | path | string[] | object | object[]
 #   station.skip_if: この条件が真なら部屋を飛ばす。書けるのは「inputs.<キー> == '<値>'」か「!=」だけ（eval しない）
 #   station.context: 前の部屋の出力のほかに worker が inputs に足す情報（packages/core/src/context/ の関数名）
-#     recent_posts | recent_titles | transcript | previous_minutes | projects | open_tasks | posts_with_metrics
+#     recent_posts | recent_titles | transcript | previous_minutes | projects | open_tasks | posts_with_metrics | kobo_diff | leads_by_post
+#   station.autonomy: 人の部屋（承認）をどこまで任せるか 1..3（既定 1。SPEC §4 ルール 7）。2 以上は approval が task | schedule のときだけ。publish は常に 1
+#   station.batch: true なら、同じカードから出る承認を 1 通にまとめて出す（SPEC §5.6）
+#   station.checklist: 承認の前に人が印を付ける項目（例 facts_checked）。全部付けないと承認できない。LINE では承認できない
+#   station.manual_min: 人がやったら何分かかるか。ロボが終えたら「浮いた時間」に足す（SPEC §1）
+#   line.phase: 動かし始めるフェーズ 1..4。settings.yaml の rollout.current_phase より大きいラインは動かさない（SPEC §1.1）
+#   line.wip_limit: 公開前（archived・repair 以外）のカードの上限。超えたらネタ出しをしない。null なら上限なし（SPEC §4 ルール 6）
+#   line.needs_recording: true なら、このラインのカードは撮影の枠（capacity.recording_slots_per_week）を使う
+#   line.trigger: ideation_cron 以外でカードが生まれるきっかけ  youtube_rss | meeting_inbox | kobo_watch | lead_won（ideation_cron と両方あってよい）
+#   line.refresh: { after_days, start_at }  公開から after_days 日たった投稿に、start_at の部屋から見直しのカードを作る
+#   line.confidential: true なら、受付で顧客の同意（ai_consent）を取るまで外の AI に送らない
 # TODO(要確認) が付いている値は仮。決まったら書き換える。
 
 version: 1
@@ -30,11 +40,14 @@ lines:
     description: 沖縄で就活・転職したい人を集め、LINE 公式アカウント → 相談 → 転職につなげるアカウント
     color: "#ff7a45"
     enabled: true
+    phase: 4                  # 別事業。何で稼ぐか・届出/許可を決め、手作業で 8 週回してから（SPEC §3 L1）
+    wip_limit: 4
+    needs_recording: true     # リールのとき
     channel: instagram        # TODO(要確認) TikTok なども使うか
     account: "TODO(要確認)"
     cadence: { per_week: 4 }
     ideation_cron: "0 8 * * 1,4"   # 月・木の 8 時にネタ出しを開始
-    kpi: [saves, profile_visits, line_friends_added, consultations]
+    kpi: [consultations, line_friends_added, profile_visits, saves]   # 先頭ほど大事
     stations:
       - id: idea
         name: ネタ収集
@@ -49,6 +62,7 @@ lines:
         actor: robot
         runner: claude-api
         prompt: prompts/okinawa-career-script.md
+        manual_min: 60
         outputs: { format: string, hook: string, script: text, caption_draft: text, cta: string }
       - id: assets
         name: 素材・カルーセル
@@ -105,10 +119,13 @@ lines:
     description: コラムを書いて投稿する
     color: "#2f9bff"
     enabled: true
-    channel: wordpress                # TODO(要確認) wordpress | note
+    phase: 3
+    wip_limit: 2
+    channel: wordpress                # TODO(要確認) wordpress | note（おすすめは自社 HP のコラム。SPEC §3 L2）
     cadence: { per_week: 1 }
     ideation_cron: "0 8 * * 1"
-    kpi: [pageviews, avg_read_time, inquiries]
+    kpi: [consultations, line_friends_added, pageviews, avg_read_time]
+    refresh: { after_days: 365, start_at: write }
     stations:
       - id: theme
         name: テーマ出し
@@ -129,7 +146,8 @@ lines:
         runner: claude-api
         prompt: prompts/column-write.md
         eta_default_min: 6
-        outputs: { title: string, body_md: text }
+        manual_min: 120
+        outputs: { title: string, body_md: text, facts: "object[]" }
       - id: proof
         name: 校正・事実確認
         actor: robot
@@ -168,16 +186,22 @@ lines:
     description: 補助金コンサルの集客記事。無料診断（kankocho-v2）と問い合わせにつなげる
     color: "#3ddc84"
     enabled: true
+    phase: 1
+    wip_limit: 3
     channel: wordpress                # TODO(要確認) HP の CMS
     cadence: { per_week: 2 }
     ideation_cron: "0 8 * * 2"
-    kpi: [impressions, clicks, avg_position, diagnosis_starts, inquiries]
+    trigger: kobo_watch               # 公募ページの変更でも企画カードができる（SPEC §3 L3）
+    refresh: { after_days: 180, start_at: write }   # 補助金の情報は毎年変わる
+    kpi: [consultations, line_friends_added, diagnosis_starts, clicks, impressions, avg_position]
     stations:
       - id: keyword
         name: キーワード選び
         actor: robot
         runner: claude-code
         prompt: prompts/web-article.md
+        context: [kobo_diff, leads_by_post]
+        manual_min: 45
         outputs: { keyword: string, intent: string, competitors: "url[]" }
       - id: outline
         name: 構成
@@ -191,7 +215,8 @@ lines:
         runner: claude-api
         prompt: prompts/web-article.md
         eta_default_min: 8
-        outputs: { title: string, meta_description: string, body_md: text, sources: "url[]" }
+        manual_min: 180
+        outputs: { title: string, meta_description: string, body_md: text, sources: "url[]", facts: "object[]" }
       - id: images
         name: 画像
         actor: robot
@@ -207,12 +232,13 @@ lines:
         name: 承認
         actor: human
         approval: publish
+        checklist: [facts_checked]       # 事実の表の出典を開いて確かめた
         on_reject: write
       - id: submit
         name: 下書き入稿
         actor: robot
         runner: code
-        handler: publish.wordpress_draft
+        handler: publish.wordpress_draft  # 診断・LINE へのリンクに追跡コードを付ける（SPEC §7.1）
         requires_approval: publish
         outputs: { draft_url: url }
       - id: publish
@@ -235,10 +261,12 @@ lines:
     description: YouTube に出した動画を、そのときに事務所の Instagram にも出す
     color: "#e64fd1"
     enabled: true
+    phase: 2
+    wip_limit: 4
     channel: instagram
     account: "TODO(要確認)"
     trigger: youtube_rss              # YouTube の新着でカードが生まれる
-    kpi: [reach, saves, profile_visits, follows]
+    kpi: [consultations, line_friends_added, profile_visits, saves, reach, follows]
     stations:
       - id: detect
         name: YouTube新着
@@ -252,6 +280,7 @@ lines:
         runner: claude-api
         prompt: prompts/insta-from-youtube.md
         context: [transcript]            # master_path を文字起こしする
+        manual_min: 30
         outputs: { clips: "object[]" }
       - id: render
         name: 縦型書き出し
@@ -298,11 +327,14 @@ lines:
     description: 長尺とショート。L4 の素材元
     color: "#ff4f8b"
     enabled: true
+    phase: 2
+    wip_limit: 3
+    needs_recording: true
     channel: youtube
     formats: [long, short]            # 工場画面では 2 段のコンベアとして描く
     cadence: { per_week: 2 }
     ideation_cron: "0 8 * * 1"
-    kpi: [views, avg_view_duration, subscribers_gained]
+    kpi: [consultations, line_friends_added, avg_view_duration, subscribers_gained, views]
     stations:
       - id: idea
         name: ネタ出し
@@ -361,6 +393,8 @@ lines:
     description: 録音を置くと、議事録・分析・タスク候補を作り、承認したタスクを予定に置く
     color: "#8b7cff"
     enabled: true
+    phase: 1
+    wip_limit: null                   # 会議は外から来る仕事なので止めない
     kind: office
     trigger: meeting_inbox            # Drive の「議事録_受付」フォルダ、画面へのドロップ、LINE
     kpi: [minutes_lead_time_min, tasks_approved, tasks_done_on_time]
@@ -385,6 +419,7 @@ lines:
         prompt: prompts/meeting-minutes.md
         context: [transcript]
         output_schema: config/schemas/minutes.schema.json
+        manual_min: 60
         outputs: { minutes: object, minutes_md: path }
       - id: analyze
         name: 分析
@@ -400,21 +435,27 @@ lines:
         prompt: prompts/task-extract.md
         context: [transcript, open_tasks, projects]
         output_schema: config/schemas/task-candidates.schema.json
+        manual_min: 30
         outputs: { tasks: "object[]", projects: "object[]" }
       - id: approve_tasks
         name: タスク承認
         actor: human
         approval: task                    # タスク 1 件ごとに承認を作る
+        batch: true                       # 1 通にまとめて出す［全部必要］［選んで決める］［全部不要］
+        autonomy: 1
       - id: propose
         name: 予定の提案
         actor: robot
         runner: code
         handler: schedule.propose         # 枠探しはコード（SPEC §5.7）
+        manual_min: 20
         outputs: { proposals: "object[]" }
       - id: approve_schedule
         name: 予定の承認
         actor: human
         approval: schedule
+        batch: true                       # ［第 1 候補で全部 OK］［1 件ずつ選ぶ］
+        autonomy: 1
       - id: register
         name: 登録・共有
         actor: robot
@@ -422,3 +463,82 @@ lines:
         handler: schedule.commit          # Google カレンダー登録 + 議事録を Drive に保存
         requires_approval: schedule
         outputs: { event_ids: "string[]", minutes_url: url }
+
+  # ───────────────────────────────────────────── L7（止めた状態で設計。SPEC §3 L7）
+  # 行政書士法（2026 年 1 月施行の改正）のため、工場は申請書類そのものを作らず、提出もしない。
+  # 社内の段取り・要件のチェック表・行政書士が使う下書きの材料まで。
+  - id: subsidy-cases
+    name: 案件
+    description: 受注した補助金の案件を、ヒアリングから実績報告の段取りまで進める
+    color: "#f5c542"
+    enabled: false                    # TODO(要確認) 社内に行政書士がいるか・提携しているかが決まるまで動かさない
+    phase: 3
+    wip_limit: null                   # 受注した案件は止めない
+    kind: office
+    confidential: true                # 受付で ai_consent を取るまで外の AI に送らない
+    trigger: lead_won                 # リード台帳で「受注」にするとカードができる（手動でも作れる）
+    kpi: [cases_on_time, docs_lead_time_days, adoption_rate]
+    stations:
+      - id: intake
+        name: 受付
+        actor: robot
+        runner: code
+        handler: cases.intake             # 制度名・締切・顧客の呼び名・AI 利用の同意を記録
+        outputs: { client_label: string, program: string, deadline: datetime, ai_consent: string, audio_path: path }
+      - id: hearing
+        name: ヒアリング文字起こし
+        actor: robot
+        runner: code
+        handler: meeting.transcribe       # 会議室と同じ文字起こし（ローカル）
+        skip_if: "inputs.audio_path == ''"
+        eta_default_min: 15
+        outputs: { transcript_txt: path, duration_sec: number }
+      - id: requirements
+        name: 要件・加点チェック
+        actor: robot
+        runner: claude-api
+        prompt: prompts/case-requirements.md
+        context: [transcript]
+        skip_if: "inputs.ai_consent != 'yes'"
+        manual_min: 90
+        outputs: { checklist: "object[]", missing_docs: "string[]", risks: "string[]" }
+      - id: docs_request
+        name: 必要書類の依頼文
+        actor: robot
+        runner: claude-api
+        model: claude-haiku-5-5
+        skip_if: "inputs.ai_consent != 'yes'"
+        manual_min: 20
+        outputs: { request_text: text }   # 送るのは人（顧客への自動送信はしない）
+      - id: plan_draft
+        name: 計画の骨子
+        actor: robot
+        runner: claude-api
+        prompt: prompts/case-plan-draft.md
+        context: [transcript]
+        skip_if: "inputs.ai_consent != 'yes'"
+        manual_min: 180
+        outputs: { outline_md: text, gaps: "string[]" }
+      - id: review
+        name: 内容確認
+        actor: human
+        approval: review                  # 行政書士が確認する
+        on_reject: plan_draft
+      - id: client_check
+        name: 顧客確認
+        actor: human
+        approval: record                  # 顧客の確認が取れたら人が記録
+      - id: submit
+        name: 申請
+        actor: human
+        approval: record                  # 申請は人が jGrants などで行う。工場は提出しない
+      - id: result
+        name: 結果の記録
+        actor: human
+        approval: record                  # 採択・不採択と、交付決定の内容を記録
+      - id: followup
+        name: その後の段取り
+        actor: robot
+        runner: code
+        handler: cases.followup           # 実績報告などの期限からタスク候補を作り、会議室と同じタスク承認に回す
+        outputs: { tasks: "object[]" }
