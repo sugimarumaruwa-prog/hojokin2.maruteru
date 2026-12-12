@@ -1,0 +1,39 @@
+# 事務所ごとの設定。秘密の値（トークン・パスワード）は書かない（.env へ）。
+timezone: Asia/Tokyo
+
+work_hours:                      # 予定の提案で使う（SPEC §5.7）
+  days: [mon, tue, wed, thu, fri]
+  start: "09:00"
+  end: "18:00"
+  breaks: [{ start: "12:00", end: "13:00" }]
+  focus_mornings: true           # 集中作業は午前を優先
+  buffer_min: 15                 # 既存の予定の前後にあける時間
+  max_block_min: 90              # 1 枠の最大
+  default_horizon_days: { high: 3, mid: 7, low: 14 }
+
+calendars:
+  busy_sources: [primary]        # 空き確認に使うカレンダー  TODO(要確認)
+  task_calendar: "工場タスク"     # 予定を登録する専用カレンダー
+
+approvers:
+  - name: 代表                   # TODO(要確認)
+    line_user_id_env: LINE_APPROVER_1   # 実際の ID は .env
+
+notify:
+  digest_times: ["09:00", "17:00"]     # 未承認のまとめ通知
+  urgent_kinds: [repair, schedule]     # すぐ送る種類
+  deadline_reminder: "前日 17:00"
+
+meeting:
+  inbox_dir_env: MEETING_INBOX_DIR     # Google ドライブ（パソコン版）で同期した「議事録_受付」
+  output_dir_env: MEETING_OUTPUT_DIR   # 議事録の保存先
+  audio_retention_days: 90
+  transcriber: faster-whisper          # faster-whisper | external
+  whisper_model: large-v3
+  diarization: false
+
+learnings:
+  weekly_cron: "0 8 * * 1"             # 毎週月曜 8 時
+  metrics_after_days: [1, 7, 28]
+
+dry_run_env: DRY_RUN                   # 既定 true。外に出る処理は送らずにログだけ残す

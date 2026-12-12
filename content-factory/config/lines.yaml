@@ -1,0 +1,424 @@
+# ライン（案件ごとのベルトコンベア）と部屋（工程）の定義。工場画面・ボード・worker はすべてここから作る。
+# 形の決まり（zod で検証すること）:
+#   station.actor:   robot | human
+#   station.runner:  mock | code | claude-api | claude-code | codex   （actor: human のときは不要）
+#   station.approval: 人の部屋で取る承認の種類  publish | task | schedule | project | record | repair
+#   station.requires_approval: この部屋の処理の前に、有効な承認が必要（外に出る処理には必ず付ける）
+#   station.on_reject: 差し戻されたときに戻す部屋の id
+#   station.outputs: output.json の形（キー: 型）。型 = string | text | number | boolean | datetime | url | path | string[] | object | object[]
+#   station.skip_if: この条件が真なら部屋を飛ばす。書けるのは「inputs.<キー> == '<値>'」か「!=」だけ（eval しない）
+#   station.context: 前の部屋の出力のほかに worker が inputs に足す情報（packages/core/src/context/ の関数名）
+#     recent_posts | recent_titles | transcript | previous_minutes | projects | open_tasks | posts_with_metrics
+# TODO(要確認) が付いている値は仮。決まったら書き換える。
+
+version: 1
+timezone: Asia/Tokyo
+
+defaults:
+  runner: mock            # 開発中は全部 mock で動く状態を保つ
+  model: claude-opus-5-5
+  light_model: claude-haiku-5-5
+  max_retries: 2
+  retry_backoff_min: [1, 5]
+  concurrency: 1
+  eta_default_min: 5
+
+lines:
+  # ───────────────────────────────────────────── L1
+  - id: okinawa-career
+    name: 沖縄キャリア
+    description: 沖縄で就活・転職したい人を集め、LINE 公式アカウント → 相談 → 転職につなげるアカウント
+    color: "#ff7a45"
+    enabled: true
+    channel: instagram        # TODO(要確認) TikTok なども使うか
+    account: "TODO(要確認)"
+    cadence: { per_week: 4 }
+    ideation_cron: "0 8 * * 1,4"   # 月・木の 8 時にネタ出しを開始
+    kpi: [saves, profile_visits, line_friends_added, consultations]
+    stations:
+      - id: idea
+        name: ネタ収集
+        actor: robot
+        runner: claude-code
+        prompt: prompts/okinawa-career-idea.md
+        context: [recent_posts]
+        eta_default_min: 8
+        outputs: { ideas: "object[]", picked: object }
+      - id: script
+        name: 企画・台本
+        actor: robot
+        runner: claude-api
+        prompt: prompts/okinawa-career-script.md
+        outputs: { format: string, hook: string, script: text, caption_draft: text, cta: string }
+      - id: assets
+        name: 素材・カルーセル
+        actor: robot
+        runner: claude-code
+        eta_default_min: 10
+        outputs: { slides: "path[]", broll: "path[]" }
+      - id: record
+        name: 撮影
+        actor: human
+        approval: record
+        skip_if: "inputs.format == 'carousel'"   # カルーセルのときは撮影なし
+      - id: edit
+        name: 編集
+        actor: robot
+        runner: claude-code
+        eta_default_min: 20
+        outputs: { video: path, version: number }
+      - id: compliance
+        name: コンプラ確認
+        actor: robot
+        runner: claude-api
+        prompt: prompts/compliance-check.md
+        outputs: { ok: boolean, issues: "object[]" }
+      - id: approve
+        name: 承認
+        actor: human
+        approval: publish
+        on_reject: script
+      - id: schedule
+        name: 予約
+        actor: robot
+        runner: code
+        handler: publish.schedule
+        requires_approval: publish
+        outputs: { scheduled_at: datetime }
+      - id: publish
+        name: 公開
+        actor: robot
+        runner: code
+        handler: publish.instagram       # v1 は半自動（LINE で知らせて人がスマホで投稿）
+        requires_approval: publish
+        outputs: { url: url, external_id: string }
+      - id: results
+        name: 結果
+        actor: robot
+        runner: code
+        handler: metrics.collect         # 1・7・28 日後に取得
+        outputs: { metrics: object }
+
+  # ───────────────────────────────────────────── L2
+  - id: umimaru-column
+    name: 海まるコラム                # TODO(要確認) 正式名称
+    description: コラムを書いて投稿する
+    color: "#2f9bff"
+    enabled: true
+    channel: wordpress                # TODO(要確認) wordpress | note
+    cadence: { per_week: 1 }
+    ideation_cron: "0 8 * * 1"
+    kpi: [pageviews, avg_read_time, inquiries]
+    stations:
+      - id: theme
+        name: テーマ出し
+        actor: robot
+        runner: claude-api
+        prompt: prompts/column-theme.md
+        context: [recent_titles]
+        outputs: { themes: "object[]", picked: object }
+      - id: outline
+        name: 構成
+        actor: robot
+        runner: claude-api
+        prompt: prompts/column-write.md
+        outputs: { outline: text }
+      - id: write
+        name: 執筆
+        actor: robot
+        runner: claude-api
+        prompt: prompts/column-write.md
+        eta_default_min: 6
+        outputs: { title: string, body_md: text }
+      - id: proof
+        name: 校正・事実確認
+        actor: robot
+        runner: claude-api
+        prompt: prompts/compliance-check.md
+        outputs: { ok: boolean, issues: "object[]", body_md: text }
+      - id: approve
+        name: 承認
+        actor: human
+        approval: publish
+        on_reject: write
+      - id: submit
+        name: 入稿
+        actor: robot
+        runner: code
+        handler: publish.wordpress_draft  # note の場合は publish.manual_copy
+        requires_approval: publish
+        outputs: { draft_url: url }
+      - id: publish
+        name: 公開
+        actor: robot
+        runner: code
+        handler: publish.wordpress_publish
+        requires_approval: publish
+        outputs: { url: url }
+      - id: results
+        name: 結果
+        actor: robot
+        runner: code
+        handler: metrics.collect
+        outputs: { metrics: object }
+
+  # ───────────────────────────────────────────── L3
+  - id: web-articles
+    name: HP・Web記事
+    description: 補助金コンサルの集客記事。無料診断（kankocho-v2）と問い合わせにつなげる
+    color: "#3ddc84"
+    enabled: true
+    channel: wordpress                # TODO(要確認) HP の CMS
+    cadence: { per_week: 2 }
+    ideation_cron: "0 8 * * 2"
+    kpi: [impressions, clicks, avg_position, diagnosis_starts, inquiries]
+    stations:
+      - id: keyword
+        name: キーワード選び
+        actor: robot
+        runner: claude-code
+        prompt: prompts/web-article.md
+        outputs: { keyword: string, intent: string, competitors: "url[]" }
+      - id: outline
+        name: 構成
+        actor: robot
+        runner: claude-api
+        prompt: prompts/web-article.md
+        outputs: { outline: text }
+      - id: write
+        name: 執筆
+        actor: robot
+        runner: claude-api
+        prompt: prompts/web-article.md
+        eta_default_min: 8
+        outputs: { title: string, meta_description: string, body_md: text, sources: "url[]" }
+      - id: images
+        name: 画像
+        actor: robot
+        runner: claude-code
+        outputs: { images: "path[]" }
+      - id: seo
+        name: SEO・校正
+        actor: robot
+        runner: claude-api
+        prompt: prompts/compliance-check.md
+        outputs: { ok: boolean, issues: "object[]", body_md: text }
+      - id: approve
+        name: 承認
+        actor: human
+        approval: publish
+        on_reject: write
+      - id: submit
+        name: 下書き入稿
+        actor: robot
+        runner: code
+        handler: publish.wordpress_draft
+        requires_approval: publish
+        outputs: { draft_url: url }
+      - id: publish
+        name: 公開
+        actor: robot
+        runner: code
+        handler: publish.wordpress_publish
+        requires_approval: publish
+        outputs: { url: url }
+      - id: results
+        name: 結果
+        actor: robot
+        runner: code
+        handler: metrics.search_console
+        outputs: { metrics: object }
+
+  # ───────────────────────────────────────────── L4
+  - id: office-instagram
+    name: 事務所Instagram
+    description: YouTube に出した動画を、そのときに事務所の Instagram にも出す
+    color: "#e64fd1"
+    enabled: true
+    channel: instagram
+    account: "TODO(要確認)"
+    trigger: youtube_rss              # YouTube の新着でカードが生まれる
+    kpi: [reach, saves, profile_visits, follows]
+    stations:
+      - id: detect
+        name: YouTube新着
+        actor: robot
+        runner: code
+        handler: youtube.detect_new       # RSS: https://www.youtube.com/feeds/videos.xml?channel_id=...
+        outputs: { video_id: string, title: string, master_path: path }
+      - id: clip
+        name: 切り抜き選び
+        actor: robot
+        runner: claude-api
+        prompt: prompts/insta-from-youtube.md
+        context: [transcript]            # master_path を文字起こしする
+        outputs: { clips: "object[]" }
+      - id: render
+        name: 縦型書き出し
+        actor: robot
+        runner: claude-code
+        eta_default_min: 12
+        outputs: { reels: "path[]" }
+      - id: caption
+        name: キャプション
+        actor: robot
+        runner: claude-api
+        model: claude-haiku-5-5
+        prompt: prompts/insta-from-youtube.md
+        outputs: { caption: text, hashtags: "string[]" }
+      - id: approve
+        name: 承認
+        actor: human
+        approval: publish
+        on_reject: clip
+      - id: schedule
+        name: 予約
+        actor: robot
+        runner: code
+        handler: publish.schedule
+        requires_approval: publish
+        outputs: { scheduled_at: datetime }
+      - id: publish
+        name: 公開
+        actor: robot
+        runner: code
+        handler: publish.instagram
+        requires_approval: publish
+        outputs: { url: url, external_id: string }
+      - id: results
+        name: 結果
+        actor: robot
+        runner: code
+        handler: metrics.collect
+        outputs: { metrics: object }
+
+  # ───────────────────────────────────────────── L5
+  - id: youtube
+    name: YouTube
+    description: 長尺とショート。L4 の素材元
+    color: "#ff4f8b"
+    enabled: true
+    channel: youtube
+    formats: [long, short]            # 工場画面では 2 段のコンベアとして描く
+    cadence: { per_week: 2 }
+    ideation_cron: "0 8 * * 1"
+    kpi: [views, avg_view_duration, subscribers_gained]
+    stations:
+      - id: idea
+        name: ネタ出し
+        actor: robot
+        runner: claude-code
+        outputs: { ideas: "object[]", picked: object }
+      - id: skeleton
+        name: 骨組み
+        actor: robot
+        runner: claude-api
+        outputs: { hook: string, outline: text, script: text }
+      - id: broll
+        name: Bロール
+        actor: robot
+        runner: claude-code
+        outputs: { broll_map: "object[]" }
+      - id: record
+        name: 撮影
+        actor: human
+        approval: record
+      - id: edit
+        name: 編集
+        actor: robot
+        runner: claude-code
+        eta_default_min: 30
+        outputs: { video: path, version: number }
+      - id: approve
+        name: 承認
+        actor: human
+        approval: publish
+        on_reject: edit
+      - id: schedule
+        name: 予約
+        actor: robot
+        runner: code
+        handler: publish.schedule
+        requires_approval: publish
+        outputs: { scheduled_at: datetime }
+      - id: publish
+        name: 公開
+        actor: robot
+        runner: code
+        handler: publish.youtube          # v1 は手動アップロード → URL を登録
+        requires_approval: publish
+        outputs: { url: url, video_id: string }
+      - id: results
+        name: 結果
+        actor: robot
+        runner: code
+        handler: metrics.collect
+        outputs: { metrics: object }
+
+  # ───────────────────────────────────────────── L6
+  - id: meeting
+    name: 会議室
+    description: 録音を置くと、議事録・分析・タスク候補を作り、承認したタスクを予定に置く
+    color: "#8b7cff"
+    enabled: true
+    kind: office
+    trigger: meeting_inbox            # Drive の「議事録_受付」フォルダ、画面へのドロップ、LINE
+    kpi: [minutes_lead_time_min, tasks_approved, tasks_done_on_time]
+    stations:
+      - id: intake
+        name: 受付
+        actor: robot
+        runner: code
+        handler: meeting.intake
+        outputs: { audio_path: path, title: string, recorded_at: datetime, sha256: string }
+      - id: transcribe
+        name: 文字起こし
+        actor: robot
+        runner: code
+        handler: meeting.transcribe       # services/transcribe（faster-whisper）を呼ぶ
+        eta_default_min: 15
+        outputs: { transcript_json: path, transcript_txt: path, duration_sec: number }
+      - id: minutes
+        name: 議事録
+        actor: robot
+        runner: claude-api
+        prompt: prompts/meeting-minutes.md
+        context: [transcript]
+        output_schema: config/schemas/minutes.schema.json
+        outputs: { minutes: object, minutes_md: path }
+      - id: analyze
+        name: 分析
+        actor: robot
+        runner: claude-api
+        prompt: prompts/meeting-analyze.md
+        context: [previous_minutes, projects]
+        outputs: { progressed: "string[]", stalled: "string[]", new_projects: "string[]", decide_next: "string[]" }
+      - id: extract
+        name: タスク抽出
+        actor: robot
+        runner: claude-api
+        prompt: prompts/task-extract.md
+        context: [transcript, open_tasks, projects]
+        output_schema: config/schemas/task-candidates.schema.json
+        outputs: { tasks: "object[]", projects: "object[]" }
+      - id: approve_tasks
+        name: タスク承認
+        actor: human
+        approval: task                    # タスク 1 件ごとに承認を作る
+      - id: propose
+        name: 予定の提案
+        actor: robot
+        runner: code
+        handler: schedule.propose         # 枠探しはコード（SPEC §5.7）
+        outputs: { proposals: "object[]" }
+      - id: approve_schedule
+        name: 予定の承認
+        actor: human
+        approval: schedule
+      - id: register
+        name: 登録・共有
+        actor: robot
+        runner: code
+        handler: schedule.commit          # Google カレンダー登録 + 議事録を Drive に保存
+        requires_approval: schedule
+        outputs: { event_ids: "string[]", minutes_url: url }

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskCandidates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tasks", "projects"],
+  "properties": {
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "detail", "owner", "due_date", "estimate_min", "priority", "project", "source_quote", "source_time", "confidence", "merge_with_task_id"],
+        "properties": {
+          "title": { "type": "string", "description": "動詞で始める。例: 見積書を〇〇社に送る" },
+          "detail": { "type": "string" },
+          "owner": { "type": ["string", "null"], "description": "担当。分からなければ null" },
+          "due_date": { "type": ["string", "null"], "description": "YYYY-MM-DD。明言されたときだけ。推測しない" },
+          "estimate_min": { "type": "integer", "minimum": 5, "maximum": 960 },
+          "priority": { "type": "string", "enum": ["high", "mid", "low"] },
+          "project": { "type": ["string", "null"], "description": "既存プロジェクト名、新規候補の名前、または null" },
+          "source_quote": { "type": "string", "description": "根拠になった発言をそのまま" },
+          "source_time": { "type": "string", "description": "録音の中の位置 mm:ss" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "merge_with_task_id": { "type": ["string", "null"], "description": "既存タスクと同じなら、その id" }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "description": "新しく出てきたプロジェクトの候補",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "goal", "source_quote"],
+        "properties": {
+          "name": { "type": "string" },
+          "goal": { "type": "string" },
+          "source_quote": { "type": "string" }
+        }
+      }
+    }
+  }
+}

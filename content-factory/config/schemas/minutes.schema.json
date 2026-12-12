@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Minutes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "date", "attendees", "summary", "agenda", "decisions", "open_questions", "risks", "next_meeting"],
+  "properties": {
+    "title": { "type": "string", "description": "会議名" },
+    "date": { "type": "string", "description": "YYYY-MM-DD" },
+    "attendees": { "type": "array", "items": { "type": "string" }, "description": "発言から分かる参加者。分からなければ空" },
+    "summary": { "type": "string", "description": "3〜5 行の要約" },
+    "agenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["topic", "discussion", "decisions"],
+        "properties": {
+          "topic": { "type": "string" },
+          "discussion": { "type": "string", "description": "話し合った内容の要点" },
+          "decisions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "decisions": { "type": "array", "items": { "type": "string" }, "description": "会議全体で決まったこと" },
+    "open_questions": { "type": "array", "items": { "type": "string" }, "description": "決まらなかったこと・確認が必要なこと" },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "next_meeting": { "type": ["string", "null"], "description": "次回の日時や予定。言及がなければ null" }
+  }
+}
