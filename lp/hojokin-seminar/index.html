@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめての補助金 無料勉強会</title>
+<meta name="claude:search" content="小さなお店や会社向けの、補助金の基本を学ぶ無料オンライン勉強会のランディングページ。青い帯とノートPCのイラストのファーストビュー、お悩みチェック、学べる内容、開催概要、参加の流れ、よくある質問が並び、公式LINEの友だち追加ボタンから日程を受け取る。セミナー集客LP、ウェビナー申込ページの一種。">
+<meta name="description" content="「うちも補助金を使える？」が60分でわかる。小さなお店・会社のための、はじめての補助金 無料オンライン勉強会。公式LINEから日程を受け取れます。">
+<meta property="og:title" content="はじめての補助金 無料オンライン勉強会｜マールテル">
+<meta property="og:description" content="「うちも補助金を使える？」が60分でわかる。参加無料・Zoom開催。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14204a;--sub:#4a5578;--blue:#1e4fd8;--blue2:#163ba6;--sky:#eef3ff;--yel:#ffe45c;--line:#06c755;--line2:#05a647;--rule:#dfe5f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;line-height:1.3;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(48px,8vw,88px)}
+.mark{background:linear-gradient(transparent 62%,var(--yel) 62%)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:20px;text-decoration:none;color:var(--ink)}
+.logo small{font:500 12px "Noto Sans JP",sans-serif;color:var(--sub)}
+.hbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--line);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:420px){.logo small{display:none}}
+
+/* hero */
+.hero{background:var(--blue) radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.6px) 0 0/22px 22px;color:#fff;padding-block:clamp(36px,6vw,72px) clamp(44px,7vw,80px)}
+.hero .wrap{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kicker{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:15px;padding:4px 14px;border-radius:6px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,8.4vw,50px);line-height:1.18}
+.hero h1 .mark{background:linear-gradient(transparent 66%,rgba(255,228,92,.9) 66%);color:#fff}
+.lead{margin-top:18px;font-size:17px;color:#e6ecff;max-width:34em}
+.badges{display:flex;gap:10px;margin:24px 0 26px;flex-wrap:wrap}
+.badge{width:92px;height:92px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-content:center;text-align:center;line-height:1.2;font-weight:700;font-size:13px;box-shadow:0 5px 0 var(--blue2)}
+.badge b{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:24px}
+.badge:nth-child(2),.badge:nth-child(3){background:#fff}
+.art{position:relative}
+.art svg{width:100%;height:auto}
+
+/* LINE CTA */
+.cta{display:grid;justify-items:start;gap:10px}
+.cta.center{justify-items:center;text-align:center}
+.lbtn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,440px);min-height:68px;padding:12px 28px;border-radius:99px;background:var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:clamp(17px,4.6vw,20px);box-shadow:0 6px 0 var(--line2);transition:transform .15s,box-shadow .15s}
+.lbtn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--line2)}
+.lbtn:focus-visible,.hbtn:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.lbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.lbtn .ico{flex:none;width:34px;height:34px}
+.lbtn .arrow{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--line);display:grid;place-content:center;font-size:12px}
+.micro{font-size:13px;color:#d7e0ff}
+.cta.center .micro{color:var(--sub)}
+.free{display:inline-block;background:var(--yel);color:var(--ink);font-weight:700;font-size:14px;padding:2px 12px;border-radius:99px;position:relative}
+
+/* sections */
+.sec-h{text-align:center;margin-bottom:clamp(28px,5vw,44px)}
+.sec-h p{color:var(--blue);font-weight:700;font-size:15px;margin-bottom:6px}
+.sec-h h2{font-size:clamp(26px,6vw,40px)}
+
+.worry{background:var(--sky)}
+.wlist{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));list-style:none;margin:0;padding:0}
+.wlist li{position:relative;background:#fff;border-radius:16px;padding:18px 18px 18px 58px;font-weight:500;box-shadow:0 3px 0 var(--rule)}
+.wlist li::before{content:"";position:absolute;left:18px;top:20px;width:26px;height:26px;border-radius:6px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.answer{margin-top:clamp(32px,5vw,48px);text-align:center}
+.answer .down{width:0;height:0;margin:0 auto 22px;border-left:34px solid transparent;border-right:34px solid transparent;border-top:24px solid var(--blue)}
+.answer h3{font-size:clamp(22px,5.2vw,32px)}
+.answer p{margin-top:10px;color:var(--sub)}
+
+.learn{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.learn article{border:2px solid var(--ink);border-radius:18px;padding:22px 22px 24px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.learn .tag{display:inline-block;background:var(--blue);color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:14px;padding:2px 12px;border-radius:99px;margin-bottom:10px}
+.learn h3{font-size:20px;margin-bottom:8px}
+.learn p{color:var(--sub);font-size:15.5px}
+
+.flowbox{margin-top:clamp(32px,5vw,48px);background:var(--ink);color:#fff;border-radius:20px;padding:clamp(22px,4vw,36px)}
+.flowbox h3{font-size:clamp(20px,4.6vw,26px);margin-bottom:6px}
+.flowbox > p{color:#c9d2ef;font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+.steps li{flex:1 1 140px;position:relative;background:#26345f;border-radius:12px;padding:12px 10px;text-align:center;font-weight:700;font-size:15px}
+.steps li small{display:block;font-weight:400;font-size:13px;color:#c9d2ef}
+.steps li.pay{background:var(--yel);color:var(--ink)}
+.steps li.pay small{color:var(--ink)}
+
+.gift{background:var(--blue);color:#fff}
+.gift .sec-h p{color:var(--yel)}
+.gifts{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.gifts article{background:#fff;color:var(--ink);border-radius:18px;padding:24px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+.gifts h3{font-size:19px}
+.gifts p{font-size:15px;color:var(--sub);margin-top:4px}
+.gifts svg{width:76px;height:76px}
+.gift .note{margin-top:16px;text-align:center;font-size:13px;color:#d7e0ff}
+
+.for{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.for div{background:var(--sky);border-radius:16px;padding:20px;text-align:center;font-weight:700}
+.for svg{width:56px;height:56px;margin:0 auto 10px}
+
+.info{background:var(--sky)}
+.table{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--rule)}
+.table dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.table dt,.table dd{margin:0;padding:16px 18px;border-bottom:1px solid var(--rule)}
+.table dt{background:#f7f9ff;font-weight:700;color:var(--blue);white-space:nowrap;padding-inline:clamp(14px,3vw,32px)}
+.table dl > :nth-last-child(-n+2){border-bottom:0}
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dates li{font-weight:700}
+.dates small{font-weight:400;color:var(--sub);font-size:13px}
+
+.how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));counter-reset:s;list-style:none;margin:0;padding:0}
+.how li{counter-increment:s;background:#fff;border:2px solid var(--rule);border-radius:18px;padding:22px}
+.how li::before{content:"STEP " counter(s);display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;color:var(--blue);font-size:15px;margin-bottom:6px}
+.how h3{font-size:19px;margin-bottom:6px}
+.how p{color:var(--sub);font-size:15px}
+
+.prof{display:grid;gap:24px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));background:#fff;border:2px solid var(--ink);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.prof .ph{aspect-ratio:1;max-width:min(220px,46vw);width:100%;margin:0 auto;border-radius:50%;background:var(--sky);display:grid;place-content:center}
+.prof .ph svg{width:120px}
+.prof .role{color:var(--blue);font-weight:700;font-size:14px}
+.prof h3{font-size:24px;margin:2px 0 10px}
+.prof p{color:var(--sub);font-size:15.5px}
+
+.faq details{background:#fff;border:2px solid var(--rule);border-radius:14px;margin-bottom:12px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 54px;position:relative;font-weight:700;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:18px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-content:center;font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px}
+.faq summary::after{content:"";position:absolute;right:20px;top:24px;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg);top:28px}
+.faq details p{padding:0 20px 20px 54px;color:var(--sub);font-size:15.5px}
+.faq-wrap{max-width:780px;margin:0 auto}
+
+.last{background:var(--blue) radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.6px) 0 0/22px 22px;color:#fff;text-align:center}
+.last h2{font-size:clamp(26px,6.4vw,42px)}
+.last p.sub{margin:14px auto 28px;color:#e6ecff;max-width:30em}
+.last .cta .micro{color:#d7e0ff}
+
+footer{background:var(--ink);color:#b9c3e3;font-size:13px;text-align:center;padding:28px 20px 110px}
+footer b{color:#fff;font-size:15px}
+
+/* sticky CTA */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--rule);display:flex;justify-content:center;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .lbtn{min-height:56px;font-size:16px;box-shadow:0 4px 0 var(--line2)}
+.sticky .lbtn .ico{width:28px;height:28px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lbtn::after{animation:none;display:none}.sticky,.lbtn,.faq summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="line" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M20 8.5c-7.2 0-13 4.6-13 10.3 0 5.1 4.6 9.4 10.8 10.2.4.1 1 .3 1.2.6.1.3.1.8 0 1.1l-.2 1.1c-.1.3-.3 1.3 1.1.7 1.4-.6 7.7-4.5 10.5-7.8 1.9-2.1 2.8-4.2 2.8-6C33 13.1 27.2 8.5 20 8.5z" fill="#06c755"/><path d="M12.3 16.3v5.2h3.1M17.6 16.3v5.2M20.1 21.5v-5.2l3.3 5.2v-5.2M28.6 16.3h-3v5.2h3M25.6 18.9h2.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">マールテル<small>補助金サポート</small></a>
+    <a class="hbtn js-line" data-pos="header" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">LINEで日程を見る</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">小さなお店・会社のための</span>
+      <h1>はじめての補助金<br><span class="mark">無料オンライン<wbr>勉強会</span></h1>
+      <p class="lead">「うちも使えるの？」「何から始めればいい？」が、60分でスッキリわかる。返済不要の補助金を、自分の事業に活かす最初の一歩に。</p>
+      <div class="badges">
+        <div class="badge"><span>参加費<b>無料</b></span></div>
+        <div class="badge"><span>Zoomで<b>参加</b></span></div>
+        <div class="badge"><span>約<b>60分</b></span></div>
+      </div>
+      <div class="cta" id="heroCta">
+        <a class="lbtn js-line" data-pos="hero" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEで日程を受け取る<span class="arrow" aria-hidden="true">▶</span>
+        </a>
+        <p class="micro">友だち追加後、届いたメッセージから日程を選ぶだけ</p>
+      </div>
+    </div>
+
+    <div class="art" aria-label="ノートPCで補助金のオンライン勉強会に参加しているイラスト">
+      <svg viewBox="0 0 560 450" role="img">
+        <title>オンライン勉強会のイラスト</title>
+        <circle cx="300" cy="215" r="196" fill="#2c5ee6"/>
+        <circle cx="300" cy="215" r="140" fill="#3a6af0"/>
+        <ellipse cx="292" cy="408" rx="236" ry="18" fill="#0f2f8f" opacity=".55"/>
+        <!-- laptop -->
+        <path d="M66 372h452l30 22c2 6-2 10-8 10H44c-6 0-10-4-8-10z" fill="#d6dcea"/>
+        <path d="M66 372h452l30 22H36z" fill="#eef1f8"/>
+        <rect x="250" y="376" width="84" height="8" rx="4" fill="#c3cadc"/>
+        <rect x="96" y="124" width="392" height="252" rx="16" fill="#1a2236"/>
+        <rect x="108" y="136" width="368" height="226" rx="6" fill="#fff"/>
+        <!-- slide -->
+        <rect x="108" y="136" width="268" height="226" fill="#fff"/>
+        <rect x="124" y="152" width="62" height="18" rx="9" fill="#1e4fd8"/>
+        <text x="155" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Noto Sans JP,sans-serif">無料勉強会</text>
+        <text x="124" y="198" font-size="22" font-weight="900" fill="#14204a" font-family="Zen Kaku Gothic New,sans-serif">補助金のキホン</text>
+        <rect x="124" y="206" width="150" height="7" fill="#ffe45c"/>
+        <text x="124" y="234" font-size="11" fill="#4a5578" font-family="Noto Sans JP,sans-serif">お金の流れ（原則あと払い）</text>
+        <g font-family="Noto Sans JP,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+          <rect x="124" y="248" width="40" height="34" rx="7" fill="#eef3ff"/><text x="144" y="270" fill="#14204a">申請</text>
+          <rect x="173" y="248" width="40" height="34" rx="7" fill="#eef3ff"/><text x="193" y="270" fill="#14204a">採択</text>
+          <rect x="222" y="248" width="40" height="34" rx="7" fill="#eef3ff"/><text x="242" y="270" fill="#14204a">実施</text>
+          <rect x="271" y="248" width="40" height="34" rx="7" fill="#eef3ff"/><text x="291" y="270" fill="#14204a">報告</text>
+          <rect x="320" y="248" width="44" height="34" rx="7" fill="#ffe45c"/><text x="342" y="270" fill="#14204a">入金</text>
+        </g>
+        <g fill="#1e4fd8"><path d="M165 262l5 3-5 3z"/><path d="M214 262l5 3-5 3z"/><path d="M263 262l5 3-5 3z"/><path d="M312 262l5 3-5 3z"/></g>
+        <rect x="124" y="298" width="240" height="8" rx="4" fill="#e6ebf7"/>
+        <rect x="124" y="314" width="190" height="8" rx="4" fill="#e6ebf7"/>
+        <rect x="124" y="330" width="210" height="8" rx="4" fill="#e6ebf7"/>
+        <!-- participants -->
+        <rect x="376" y="136" width="100" height="226" fill="#f1f4fb"/>
+        <g>
+          <rect x="386" y="148" width="80" height="56" rx="8" fill="#ffd9c7"/><circle cx="426" cy="170" r="10" fill="#8a5a44"/><path d="M406 204c2-14 10-20 20-20s18 6 20 20z" fill="#e8743b"/>
+          <rect x="386" y="214" width="80" height="56" rx="8" fill="#d4e8ff"/><circle cx="426" cy="236" r="10" fill="#3b2a22"/><path d="M406 270c2-14 10-20 20-20s18 6 20 20z" fill="#1e4fd8"/>
+          <rect x="386" y="280" width="80" height="56" rx="8" fill="#dff5e6"/><circle cx="426" cy="302" r="10" fill="#5a3b2a"/><path d="M406 336c2-14 10-20 20-20s18 6 20 20z" fill="#2f9e5b"/>
+        </g>
+        <!-- card: 返済不要 -->
+        <rect x="20" y="70" width="196" height="78" rx="16" fill="#0f2f8f" opacity=".5" transform="translate(6 7)"/>
+        <rect x="20" y="70" width="196" height="78" rx="16" fill="#fff"/>
+        <circle cx="58" cy="109" r="22" fill="#ffe45c"/><circle cx="58" cy="109" r="16" fill="none" stroke="#e0b800" stroke-width="2"/>
+        <text x="58" y="116" text-anchor="middle" font-size="19" font-weight="900" fill="#14204a" font-family="Zen Kaku Gothic New,sans-serif">¥</text>
+        <text x="90" y="106" font-size="21" font-weight="900" fill="#14204a" font-family="Zen Kaku Gothic New,sans-serif">返済不要</text>
+        <text x="90" y="126" font-size="11" fill="#4a5578" font-family="Noto Sans JP,sans-serif">融資とのちがいも解説</text>
+        <!-- card: checklist -->
+        <rect x="392" y="262" width="156" height="126" rx="16" fill="#0f2f8f" opacity=".5" transform="translate(6 7)"/>
+        <rect x="392" y="262" width="156" height="126" rx="16" fill="#fff"/>
+        <text x="410" y="290" font-size="14" font-weight="900" fill="#14204a" font-family="Zen Kaku Gothic New,sans-serif">申請の準備</text>
+        <g font-family="Noto Sans JP,sans-serif" font-size="13" fill="#14204a">
+          <rect x="410" y="302" width="16" height="16" rx="4" fill="#06c755"/><path d="M413.5 310.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="434" y="315">GビズID</text>
+          <rect x="410" y="328" width="16" height="16" rx="4" fill="#06c755"/><path d="M413.5 336.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="434" y="341">見積書</text>
+          <rect x="410" y="354" width="16" height="16" rx="4" fill="none" stroke="#c3cadc" stroke-width="2"/><text x="434" y="367">事業計画</text>
+        </g>
+        <!-- pill -->
+        <rect x="396" y="78" width="130" height="38" rx="19" fill="#ffe45c"/>
+        <text x="461" y="103" text-anchor="middle" font-size="15" font-weight="900" fill="#14204a" font-family="Zen Kaku Gothic New,sans-serif">Zoom｜60分</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band worry">
+  <div class="wrap">
+    <div class="sec-h"><p>補助金、気になってはいるけれど…</p><h2>こんなお悩み、<wbr>ありませんか？</h2></div>
+    <ul class="wlist">
+      <li>補助金があるのは知っているけど、自分の事業が対象かわからない</li>
+      <li>種類が多すぎて、どれを選べばいいのかわからない</li>
+      <li>公募要領が長くて、読む前に心が折れてしまう</li>
+      <li>事業計画書に、何をどう書けばいいのかわからない</li>
+      <li>気づいたときには締切が過ぎていた</li>
+      <li>いきなり専門家に頼む前に、まずは自分で理解したい</li>
+    </ul>
+    <div class="answer">
+      <div class="down" aria-hidden="true"></div>
+      <h3>ひとつでも当てはまったら、<wbr><span class="mark">まずは60分だけ。</span></h3>
+      <p>しくみと流れを知るだけで、補助金はぐっと身近になります。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p>60分でここまでわかる</p><h2>勉強会で<wbr>学べること</h2></div>
+    <div class="learn">
+      <article><span class="tag">しくみ</span><h3>補助金の基本と、お金の流れ</h3><p>返済不要の一方で、補助金は原則「あと払い」。いつ・いくら手元資金が必要になるのかを先に押さえます。</p></article>
+      <article><span class="tag">えらび方</span><h3>自分の事業に合う補助金の探し方</h3><p>小規模事業者持続化補助金など代表的な制度を例に、対象者・対象経費の読み解き方をお伝えします。</p></article>
+      <article><span class="tag">準備</span><h3>申請までのスケジュール</h3><p>GビズIDの取得、見積書の用意、商工会・商工会議所での確認など、早めに動くべきことを時系列で整理します。</p></article>
+      <article><span class="tag">書き方</span><h3>審査で伝わる事業計画のコツ</h3><p>「誰に・何を・どう届けるか」と、その結果を数字で示す。読み手に伝わる計画書の組み立て方を解説します。</p></article>
+      <article><span class="tag">注意点</span><h3>よくある失敗とその防ぎ方</h3><p>交付決定前に発注・支払いをしてしまうと対象外になる、など。知らないと損するポイントをまとめてお話しします。</p></article>
+      <article><span class="tag">質疑応答</span><h3>その場で質問できる時間つき</h3><p>「うちの場合は？」という疑問も、チャットで気軽にどうぞ。匿名での質問もOKです。</p></article>
+    </div>
+
+    <div class="flowbox">
+      <h3>補助金は「あと払い」が基本です</h3>
+      <p>採択されてすぐにお金が入るわけではありません。事業を実施して報告したあとに入金されるため、立て替えの計画が大切です。</p>
+      <ol class="steps">
+        <li>申請<small>計画書を提出</small></li>
+        <li>採択<small>審査を通過</small></li>
+        <li>交付決定<small>ここから発注OK</small></li>
+        <li>事業実施<small>いったん立替</small></li>
+        <li>実績報告<small>証拠書類を提出</small></li>
+        <li class="pay">入金<small>補助金を受け取る</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band gift">
+  <div class="wrap">
+    <div class="sec-h"><p>参加者だけの</p><h2>2つの特典つき</h2></div>
+    <div class="gifts">
+      <article>
+        <svg viewBox="0 0 76 76" aria-hidden="true"><rect x="12" y="6" width="52" height="64" rx="8" fill="#eef3ff"/><rect x="12" y="6" width="52" height="64" rx="8" fill="none" stroke="#1e4fd8" stroke-width="3"/><g stroke="#1e4fd8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M22 24l4 4 7-8"/><path d="M22 40l4 4 7-8"/><path d="M38 26h16M38 42h16M22 56h32"/></g></svg>
+        <div><h3>申請準備チェックリスト</h3><p>いつまでに何をそろえるかが一目でわかる、印刷して使えるPDFです。</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32" fill="#eef3ff" stroke="#1e4fd8" stroke-width="3"/><path d="M24 30h28a4 4 0 014 4v12a4 4 0 01-4 4H38l-8 7v-7h-6a4 4 0 01-4-4V34a4 4 0 014-4z" fill="#ffe45c" stroke="#14204a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="31" cy="40" r="2.2" fill="#14204a"/><circle cx="38" cy="40" r="2.2" fill="#14204a"/><circle cx="45" cy="40" r="2.2" fill="#14204a"/></svg>
+        <div><h3>個別相談（30分）のご案内</h3><p>「うちの事業で使える？」を個別に確認したい方へ。希望者のみ、LINEで日程を調整します。</p></div>
+      </article>
+    </div>
+    <p class="note">特典は勉強会のあと、公式LINEでお届けします</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p>こんな方におすすめ</p><h2>はじめての方こそ、<wbr>ご参加ください</h2></div>
+    <div class="for">
+      <div><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 24l4-12h32l4 12" fill="#ffe45c" stroke="#14204a" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 24c0 4 3 6 6.7 6s6.6-2 6.6-6c0 4 3 6 6.7 6s6.7-2 6.7-6c0 4 3 6 6.6 6S48 28 48 24" fill="none" stroke="#14204a" stroke-width="2.5"/><path d="M12 30v18h32V30" fill="#eef3ff" stroke="#14204a" stroke-width="2.5"/><rect x="23" y="36" width="10" height="12" fill="#1e4fd8"/></svg>飲食店・サロン・小売店などの個人事業主の方</div>
+      <div><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="10" width="22" height="38" rx="3" fill="#eef3ff" stroke="#14204a" stroke-width="2.5"/><rect x="34" y="22" width="12" height="26" rx="2" fill="#ffe45c" stroke="#14204a" stroke-width="2.5"/><g fill="#1e4fd8"><rect x="17" y="16" width="5" height="5"/><rect x="25" y="16" width="5" height="5"/><rect x="17" y="25" width="5" height="5"/><rect x="25" y="25" width="5" height="5"/><rect x="17" y="34" width="5" height="5"/><rect x="25" y="34" width="5" height="5"/></g></svg>創業して間もない、小さな会社の経営者の方</div>
+      <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#eef3ff" stroke="#14204a" stroke-width="2.5"/><path d="M18 34l8-8 6 5 8-10" fill="none" stroke="#1e4fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="21" r="3.5" fill="#ffe45c" stroke="#14204a" stroke-width="2"/></svg>新しい商品・サービスや販路開拓を考えている方</div>
+      <div><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 44l10-26 8 14 6-9 12 21z" fill="#ffe45c" stroke="#14204a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="14" r="5" fill="#1e4fd8"/><path d="M6 44h44" stroke="#14204a" stroke-width="2.5" stroke-linecap="round"/></svg>観光・インバウンド向けの取り組みを考えている方</div>
+    </div>
+  </div>
+</section>
+
+<section class="band info" id="info">
+  <div class="wrap">
+    <div class="sec-h"><p>開催概要</p><h2>参加方法と<wbr>開催日程</h2></div>
+    <div class="table">
+      <dl>
+        <dt>参加費</dt><dd><b>無料</b></dd>
+        <dt>形式</dt><dd>Zoomによるオンライン開催<br>カメラ・マイクはオフのままでOK</dd>
+        <dt>時間</dt><dd>約60分（質疑応答を含む）</dd>
+        <dt>定員</dt><dd>各回 <span id="cap">20</span>名</dd>
+        <dt>日程</dt><dd><ul class="dates" id="dates"></ul><small>最新の日程と参加URLは、公式LINEでお届けします</small></dd>
+        <dt>主催</dt><dd>マールテル合同会社（大阪市天王寺区）</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p>かんたん3ステップ</p><h2>参加までの流れ</h2></div>
+    <ol class="how">
+      <li><h3>公式LINEを友だち追加</h3><p>下のボタンから友だち追加。お名前やメールアドレスの入力は不要です。</p></li>
+      <li><h3>参加したい日程を選ぶ</h3><p>届いたメッセージから、ご都合のよい日程をタップするだけで予約完了です。</p></li>
+      <li><h3>当日、Zoomで参加</h3><p>開催前にLINEで参加URLをお送りします。スマホからでも参加できます。</p></li>
+    </ol>
+    <div class="cta center" style="margin-top:36px">
+      <span class="free">参加無料</span>
+      <a class="lbtn js-line" data-pos="steps" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEで日程を受け取る<span class="arrow" aria-hidden="true">▶</span>
+      </a>
+      <p class="micro">無理な勧誘は一切ありません</p>
+    </div>
+  </div>
+</section>
+
+<section class="band worry">
+  <div class="wrap">
+    <div class="sec-h"><p>講師紹介</p><h2>お話しするのは</h2></div>
+    <div class="prof">
+      <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="44" r="24" fill="#14204a"/><path d="M18 112c4-30 20-42 42-42s38 12 42 42z" fill="#1e4fd8"/><path d="M52 70l8 14 8-14" fill="#fff"/></svg></div>
+      <div>
+        <p class="role">マールテル合同会社 代表</p>
+        <h3>補助金サポート担当</h3>
+        <p>大阪・天王寺を拠点に、中小事業者のLP制作・SNS集客と、補助金の申請準備をサポートしています。申請書類の作成が必要な場合は、提携する行政書士と連携して進めます。「はじめてでもわかる」をいちばん大切に、専門用語をかみくだいてお話しします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-h"><p>よくある質問</p><h2>FAQ</h2></div>
+    <details><summary>本当に無料ですか？</summary><p>はい、参加費は無料です。勉強会のあとに無理な勧誘をすることはありません。</p></details>
+    <details><summary>顔出しや発言は必要ですか？</summary><p>不要です。カメラ・マイクはオフのままご参加いただけます。質問はチャットから匿名でも送れます。</p></details>
+    <details><summary>補助金のことをまったく知らなくても大丈夫ですか？</summary><p>はい。はじめての方向けに、基本のしくみからお話しします。</p></details>
+    <details><summary>都合のよい日程がない場合は？</summary><p>公式LINEでご連絡ください。次回以降の日程が決まりしだいお知らせします。</p></details>
+    <details><summary>申請のサポートもお願いできますか？</summary><p>勉強会のあと、ご希望の方には個別相談でご案内しています。申請書類の作成は、提携する行政書士と連携して対応します。</p></details>
+  </div>
+</section>
+
+<section class="band last">
+  <div class="wrap">
+    <h2>まずは60分、<wbr>補助金のキホンから。</h2>
+    <p class="sub">知っているかどうかで、使えるチャンスは大きく変わります。次の一手を考えるための材料を、持ち帰ってください。</p>
+    <div class="cta center">
+      <span class="free">参加無料・Zoom開催</span>
+      <a class="lbtn js-line" data-pos="last" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEで日程を受け取る<span class="arrow" aria-hidden="true">▶</span>
+      </a>
+      <p class="micro">友だち追加はいつでも解除できます</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>マールテル合同会社</b><br>大阪市天王寺区玉造<br>© 2026 Martell LLC.
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="lbtn js-line" data-pos="sticky" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener" tabindex="-1">
+    <svg class="ico" aria-hidden="true"><use href="#line"/></svg>無料勉強会の日程を受け取る
+  </a>
+</div>
+
+<script>
+{
+  /* ===== 設定：ここだけ書き換えればOK ===== */
+  const CONFIG = {
+    lineUrl: "https://lin.ee/XXXXXXX",   // 公式LINEの友だち追加URL
+    ga4: "G-XXXXXXXXXX",                 // GA4 測定ID（未設定なら読み込まない）
+    pixel: "XXXXXXXXXXXXXXXX",           // Meta ピクセルID（未設定なら読み込まない）
+    capacity: 20,
+    dates: [                              // 開催日程（表示用）
+      "2027年1月14日（木）20:00〜21:00",
+      "2027年1月23日（土）10:00〜11:00",
+      "2027年2月4日（木）20:00〜21:00"
+    ]
+  };
+  const isSet = v => v && !/X{4,}/.test(v);
+
+  if (isSet(CONFIG.ga4)) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", CONFIG.ga4);
+  }
+  if (isSet(CONFIG.pixel)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", CONFIG.pixel); fbq("track", "PageView");
+  }
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("dates").innerHTML = CONFIG.dates.map(d => "<li>" + esc(d) + "</li>").join("");
+  document.getElementById("cap").textContent = CONFIG.capacity;
+
+  for (const a of document.querySelectorAll(".js-line")) {
+    if (isSet(CONFIG.lineUrl)) a.href = CONFIG.lineUrl;
+    a.addEventListener("click", () => {
+      const pos = a.dataset.pos || "";
+      if (typeof window.gtag === "function") gtag("event", "line_click", { lp: "hojokin_seminar", position: pos });
+      if (typeof window.fbq === "function") fbq("track", "Lead", { content_name: "hojokin_seminar_" + pos });
+    });
+  }
+
+  const sticky = document.getElementById("sticky");
+  const hero = document.getElementById("heroCta");
+  const stickyObs = new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+    sticky.classList.toggle("on", on);
+    sticky.setAttribute("aria-hidden", on ? "false" : "true");
+    sticky.querySelector("a").tabIndex = on ? 0 : -1;
+  });
+  stickyObs.observe(hero);
+}
+</script>
+</body>
+</html>

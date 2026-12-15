@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まゆぱん おうちパン講座</title>
+<meta name="claude:search" content="初心者向けのおうちパン作りオンライン講座へ誘導するランディングページ。バター色の背景に木のボードとベーグル・塩パン・生地のボウルのイラスト、お悩み、レシピ動画の特徴、POINT解説、LINE登録プレゼントのレシピカード、よくある質問が並ぶ。公式LINEの友だち追加で基礎レシピを受け取る、料理教室・パン教室の集客LP。">
+<meta name="description" content="はじめてでも、おうちでふわもちパン。まゆぱんのおうちパン オンライン講座。LINE友だち追加で「ふわもちベーグル」基礎レシピカードを無料プレゼント。">
+<meta property="og:title" content="まゆぱん｜はじめてでも、おうちでふわもちパン。">
+<meta property="og:description" content="LINE友だち追加で「ふわもちベーグル」基礎レシピカードを無料プレゼント。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf2;--ink:#4a2f1d;--sub:#7a5a44;--butter:#f8e6b8;--butter2:#f1d38c;--crust:#b8743a;--wood:#c98b52;--pink:#e9768b;--pink2:#c95a70;--blush:#fde8ea;--line:#06c755;--line2:#05a647;--rule:#efdcc0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.85 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-weight:900;line-height:1.35;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(52px,8vw,92px)}
+.hand{font-family:"Klee One","Zen Maru Gothic",cursive;font-weight:600}
+.mark{background:linear-gradient(transparent 64%,#ffd2d9 64%)}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.96);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:900;font-size:21px}
+.logo svg{width:30px;height:30px}
+.logo small{font-size:12px;font-weight:700;color:var(--sub)}
+.hbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:var(--line);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.hbtn .l{display:none}@media(min-width:521px){.hbtn .l{display:inline}}
+@media(max-width:420px){.logo small{display:none}}
+
+.hero{background:var(--butter);padding-block:clamp(34px,6vw,72px) clamp(48px,7vw,84px);position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:radial-gradient(circle at 14px -6px,transparent 18px,var(--bg) 19px) 0 0/28px 28px repeat-x}
+.hero .wrap{display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px;color:var(--crust);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,8.8vw,56px);line-height:1.25}
+.hero h1 .s{display:block;font-size:.56em;color:var(--crust);margin-bottom:4px}
+.lead{margin-top:16px;font-size:17px;color:var(--sub);max-width:30em}
+.giftbox{margin:24px 0 18px;background:#fff;border:2.5px dashed var(--pink);border-radius:20px;padding:16px 18px 16px 18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;max-width:460px;position:relative}
+.giftbox .rib{position:absolute;top:-15px;left:18px;background:var(--pink);color:#fff;font-weight:900;font-size:13.5px;padding:2px 14px;border-radius:99px}
+.giftbox svg{width:64px;height:64px}
+.giftbox b{display:block;font-size:17px;line-height:1.5}
+.giftbox span{font-size:14px;color:var(--sub)}
+.art svg{width:100%;height:auto}
+
+.cta{display:grid;justify-items:start;gap:10px}
+.cta.center{justify-items:center;text-align:center}
+.lbtn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,440px);min-height:68px;padding:12px 28px;border-radius:99px;background:var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:clamp(17px,4.6vw,20px);box-shadow:0 6px 0 var(--line2);transition:transform .15s,box-shadow .15s}
+.lbtn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--line2)}
+.lbtn:focus-visible,.hbtn:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.lbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.lbtn .ico{flex:none;width:34px;height:34px}
+.lbtn .arrow{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--line);display:grid;place-content:center;font-size:12px}
+.micro{font-size:13.5px;color:var(--sub)}
+
+.sec-h{text-align:center;margin-bottom:clamp(28px,5vw,44px)}
+.sec-h p{color:var(--pink2);font-size:18px;margin-bottom:4px}
+.sec-h h2{font-size:clamp(26px,6vw,40px)}
+
+.bubbles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none;margin:0;padding:0}
+.bubbles li{position:relative;background:#fff;border:2px solid var(--rule);border-radius:22px;padding:20px 20px 20px 20px;font-weight:700;text-align:center}
+.bubbles li::after{content:"";position:absolute;left:50%;bottom:-12px;width:20px;height:20px;background:#fff;border-right:2px solid var(--rule);border-bottom:2px solid var(--rule);transform:translateX(-50%) rotate(45deg)}
+.bubbles svg{width:52px;height:52px;margin:0 auto 8px}
+.answer{margin-top:clamp(40px,6vw,56px);text-align:center}
+.answer h3{font-size:clamp(22px,5.4vw,32px)}
+.answer p{margin-top:8px;color:var(--sub)}
+
+.reason{background:var(--blush)}
+.feats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feats article{background:#fff;border-radius:24px;padding:24px;text-align:center}
+.feats .ic{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:var(--butter);display:grid;place-content:center}
+.feats .ic svg{width:60px;height:60px}
+.feats h3{font-size:20px;margin-bottom:8px}
+.feats p{color:var(--sub);font-size:15.5px;text-align:left}
+
+.tips{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tip{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.tip .scr{position:relative;background:#f6ead6;aspect-ratio:16/9;display:grid;place-content:center}
+.tip .scr svg{width:72%;margin:0 auto}
+.tip .step{position:absolute;left:10px;top:10px;background:rgba(74,47,29,.88);color:#fff;font-size:13px;padding:2px 10px;border-radius:6px}
+.tip .pt{position:absolute;right:10px;bottom:10px;background:var(--pink);color:#fff;font-weight:900;font-size:13px;padding:2px 10px;border-radius:99px}
+.tip div.b{padding:16px 18px 20px}
+.tip h3{font-size:19px;margin-bottom:6px}
+.tip p{color:var(--sub);font-size:15.5px}
+.cap{margin-top:14px;text-align:center;font-size:13.5px;color:var(--sub)}
+
+.present{background:var(--butter)}
+.pgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 8px 0 var(--butter2);position:relative;max-width:480px;width:100%;margin:0 auto}
+.card .hd{text-align:center;border-bottom:2px dashed var(--rule);padding-bottom:12px;margin-bottom:12px}
+.card .hd small{color:var(--pink2);font-size:15px}
+.card .hd b{display:block;font-size:24px;font-weight:900}
+.card .hd span{font-size:14px;color:var(--sub)}
+.ing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:0;font-size:15.5px}
+.ing dt,.ing dd{margin:0;padding:6px 0;border-bottom:1px dotted var(--rule)}
+.ing dd{text-align:right;font-weight:700}
+.lock{position:relative;margin-top:10px}
+.lock .blur{filter:blur(5px);opacity:.7;user-select:none;pointer-events:none}
+.lock .over{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.lock .over span{background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;font-size:14px;font-weight:700}
+.card .memo{margin-top:12px;background:var(--blush);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.ptext h2{font-size:clamp(26px,5.6vw,38px);margin-bottom:14px}
+.ptext p{color:var(--sub);margin-bottom:20px}
+.ptext ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.ptext li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.ptext li svg{flex:none;width:22px;height:22px;margin-top:4px}
+
+.menu{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.menu article{background:#fff;border:2px solid var(--rule);border-radius:24px;padding:22px;display:grid;grid-template-columns:clamp(76px,22vw,110px) minmax(0,1fr);gap:16px;align-items:center}
+.menu svg{width:100%;height:auto;aspect-ratio:1}
+.menu small{color:var(--pink2);font-size:14px}
+.menu h3{font-size:20px}
+.menu p{color:var(--sub);font-size:15px;margin-top:4px}
+.menu .more{grid-template-columns:1fr;text-align:center;background:var(--blush);border-color:transparent;align-content:center}
+
+.flow{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;background:#fff;border-radius:22px;padding:22px;border:2px solid var(--rule);position:relative}
+.flow li::before{content:"STEP " counter(s);display:block;color:var(--pink2);font-family:"Klee One",cursive;font-weight:600;font-size:17px}
+.flow h3{font-size:19px;margin:2px 0 6px}
+.flow p{color:var(--sub);font-size:15px}
+
+.prof{background:#fff;border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;gap:22px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border:2px solid var(--rule)}
+.prof .ph{width:200px;height:200px;border-radius:50%;margin:0 auto;background:var(--butter);display:grid;place-content:center}
+.prof .ph svg{width:130px}
+.prof h3{font-size:26px}
+.prof .role{color:var(--crust);font-size:15px;font-weight:700}
+.prof blockquote{margin:14px 0 0;padding:16px 18px;background:var(--bg);border-radius:16px;color:var(--sub);font-size:15.5px}
+
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq details{background:#fff;border:2px solid var(--rule);border-radius:18px;margin-bottom:12px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 56px;position:relative;font-weight:700;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-content:center;font-weight:900;font-size:15px}
+.faq summary::after{content:"";position:absolute;right:22px;top:24px;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg);top:28px}
+.faq details p{padding:0 22px 20px 56px;color:var(--sub);font-size:15.5px}
+
+.last{background:var(--crust);color:#fff;text-align:center}
+.last h2{font-size:clamp(28px,6.6vw,44px)}
+.last .sub{margin:12px auto 26px;color:#fbe9d6;max-width:28em}
+.last .micro{color:#fbe9d6}
+.last .tagline{font-size:20px;color:var(--butter);margin-bottom:6px}
+
+footer{background:var(--ink);color:#e9d6c3;font-size:13.5px;text-align:center;padding:28px 20px 110px}
+footer b{color:#fff;font-size:16px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,250,242,.96);border-top:1px solid var(--rule);display:flex;justify-content:center;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .lbtn{min-height:56px;font-size:16px;box-shadow:0 4px 0 var(--line2)}
+.sticky .lbtn .ico{width:28px;height:28px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lbtn::after{animation:none;display:none}.sticky,.lbtn,.faq summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="line" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M20 8.5c-7.2 0-13 4.6-13 10.3 0 5.1 4.6 9.4 10.8 10.2.4.1 1 .3 1.2.6.1.3.1.8 0 1.1l-.2 1.1c-.1.3-.3 1.3 1.1.7 1.4-.6 7.7-4.5 10.5-7.8 1.9-2.1 2.8-4.2 2.8-6C33 13.1 27.2 8.5 20 8.5z" fill="#06c755"/><path d="M12.3 16.3v5.2h3.1M17.6 16.3v5.2M20.1 21.5v-5.2l3.3 5.2v-5.2M28.6 16.3h-3v5.2h3M25.6 18.9h2.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.3 4.3 2.6.1.2.4.2.5 0 .6-1.3 2.1-2.6 4.3-2.6 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="#e9768b"/></symbol>
+  <symbol id="bagel" viewBox="0 0 120 120">
+    <ellipse cx="62" cy="86" rx="50" ry="16" fill="#8e5a30" opacity=".3"/>
+    <path fill-rule="evenodd" d="M10 66a50 34 0 1 0 100 0a50 34 0 1 0-100 0zM48 62a12 7 0 1 0 24 0a12 7 0 1 0-24 0z" fill="#a9662f"/>
+    <path fill-rule="evenodd" d="M10 58a50 34 0 1 0 100 0a50 34 0 1 0-100 0zM48 54a12 7 0 1 0 24 0a12 7 0 1 0-24 0z" fill="url(#gBagel)"/>
+    <path d="M26 44c10-10 30-14 46-10" fill="none" stroke="#f8dba5" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="60" cy="54" rx="12" ry="7" fill="none" stroke="#9a5a28" stroke-width="2"/>
+  </symbol>
+  <symbol id="shio" viewBox="0 0 120 120">
+    <ellipse cx="60" cy="88" rx="50" ry="13" fill="#8e5a30" opacity=".3"/>
+    <path d="M12 72c0-22 22-40 50-40 26 0 46 16 46 36 0 10-10 16-26 16H34C20 84 12 80 12 72z" fill="url(#gShio)"/>
+    <g fill="none" stroke="#b06c32" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M38 38c-6 12-6 30 0 44"/><path d="M60 33c-5 14-5 34 0 50"/><path d="M83 36c5 13 5 30 0 46"/></g>
+    <path d="M24 56c8-12 22-18 34-19" fill="none" stroke="#fbe2b4" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <g fill="#fff"><rect x="44" y="44" width="5" height="5" rx="1" transform="rotate(20 46 46)"/><rect x="66" y="40" width="4" height="4" rx="1"/><rect x="72" y="52" width="5" height="5" rx="1" transform="rotate(-15 74 54)"/><rect x="52" y="56" width="4" height="4" rx="1"/><rect x="88" y="50" width="4" height="4" rx="1" transform="rotate(30 90 52)"/><rect x="34" y="60" width="4" height="4" rx="1"/></g>
+  </symbol>
+  <defs>
+    <radialGradient id="gBagel" cx=".42" cy=".35" r=".75"><stop offset="0" stop-color="#e9b26a"/><stop offset="1" stop-color="#b8743a"/></radialGradient>
+    <linearGradient id="gShio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eebf7a"/><stop offset="1" stop-color="#c0803f"/></linearGradient>
+    <linearGradient id="gBowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#eadfd3"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#bagel"/></svg>まゆぱん<small>おうちパン</small></a>
+    <a class="hbtn js-line" data-pos="header" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">LINEで<span class="l">レシピを</span>受け取る</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><svg width="18" height="18" aria-hidden="true"><use href="#heart"/></svg>まゆぱんの おうちパン オンライン講座</span>
+      <h1><span class="s">パン作りがはじめてでも</span>おうちで、<wbr>ふわもちパン。</h1>
+      <p class="lead">こね方・発酵・焼き上がり。つまずきやすいところを、動画でいっしょに。初心者さんのための、やさしいオンライン講座です。</p>
+      <div class="giftbox">
+        <span class="rib">LINE友だち追加で 無料プレゼント</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="24" width="48" height="34" rx="4" fill="#e9768b"/><rect x="4" y="16" width="56" height="12" rx="3" fill="#c95a70"/><rect x="28" y="16" width="8" height="42" fill="#f8e6b8"/><path d="M32 16c-4-10-16-12-16-4 0 5 8 5 16 4zM32 16c4-10 16-12 16-4 0 5-8 5-16 4z" fill="none" stroke="#f1d38c" stroke-width="4" stroke-linejoin="round"/></svg>
+        <div><b>失敗しない基礎レシピ<br>「ふわもちベーグル」レシピカード</b><span>4個分の分量・発酵・焼き時間つき</span></div>
+      </div>
+      <div class="cta" id="heroCta">
+        <a class="lbtn js-line" data-pos="hero" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEでレシピを受け取る<span class="arrow" aria-hidden="true">▶</span>
+        </a>
+        <p class="micro">友だち追加だけでOK・いつでも解除できます</p>
+      </div>
+    </div>
+
+    <div class="art">
+      <svg viewBox="0 0 560 470" role="img" aria-label="木のボードにのったベーグルと塩パン、こねた生地のボウルのイラスト">
+        <circle cx="290" cy="226" r="204" fill="#f1d38c"/>
+        <circle cx="290" cy="226" r="150" fill="#f5dca0"/>
+        <!-- wheat -->
+        <g transform="translate(470 120) rotate(14)">
+          <path d="M0 0v190" stroke="#c98b52" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#e1a85b"><ellipse cx="-9" cy="14" rx="7" ry="14" transform="rotate(-24 -9 14)"/><ellipse cx="9" cy="14" rx="7" ry="14" transform="rotate(24 9 14)"/><ellipse cx="-9" cy="40" rx="7" ry="14" transform="rotate(-24 -9 40)"/><ellipse cx="9" cy="40" rx="7" ry="14" transform="rotate(24 9 40)"/><ellipse cx="-9" cy="66" rx="7" ry="14" transform="rotate(-24 -9 66)"/><ellipse cx="9" cy="66" rx="7" ry="14" transform="rotate(24 9 66)"/><ellipse cx="0" cy="-8" rx="6" ry="13"/></g>
+        </g>
+        <!-- board -->
+        <ellipse cx="282" cy="372" rx="250" ry="88" fill="#a86c3b"/>
+        <ellipse cx="282" cy="358" rx="250" ry="88" fill="#c98b52"/>
+        <g fill="none" stroke="#b77a45" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M90 340c60-20 150-24 220-12"/><path d="M150 392c70 10 170 6 240-14"/><path d="M370 318c40 2 80 10 110 22"/></g>
+        <!-- bowl -->
+        <ellipse cx="150" cy="300" rx="96" ry="18" fill="#8e5a30" opacity=".35"/>
+        <path d="M58 212c0 56 40 92 92 92s92-36 92-92z" fill="url(#gBowl)"/>
+        <path d="M66 248c14 22 40 38 84 38s70-16 84-38" fill="none" stroke="#f2a7b5" stroke-width="9"/>
+        <path d="M70 212c10-46 46-70 80-70s70 24 80 70z" fill="#fbebd0"/>
+        <path d="M96 184c12-18 30-26 48-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="166" cy="182" rx="9" ry="6" fill="#ead2ab"/>
+        <ellipse cx="150" cy="212" rx="92" ry="17" fill="none" stroke="#fff" stroke-width="5"/>
+        <!-- bagel -->
+        <use href="#bagel" x="290" y="200" width="230" height="230"/>
+        <!-- salt bread -->
+        <use href="#shio" x="140" y="276" width="170" height="170"/>
+        <!-- steam -->
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M378 236c-12-14 12-22 0-38s10-24 0-38"/><path d="M412 230c-12-14 12-22 0-38s10-24 0-38"/><path d="M446 238c-12-14 12-22 0-38"/></g>
+        <!-- hearts -->
+        <use href="#heart" x="64" y="70" width="34" height="34"/>
+        <use href="#heart" x="104" y="44" width="20" height="20"/>
+        <!-- labels -->
+        <g font-family="Klee One,cursive" font-weight="600" font-size="19" fill="#4a2f1d">
+          <path d="M452 440c-4-12-2-22 6-30" fill="none" stroke="#4a2f1d" stroke-width="2" stroke-linecap="round"/>
+          <text x="396" y="462">ふわもちベーグル</text>
+          <path d="M150 430c-16 4-30 2-40-6" fill="none" stroke="#4a2f1d" stroke-width="2" stroke-linecap="round"/>
+          <text x="20" y="420">カリじゅわ塩パン</text>
+          <text x="40" y="146">ふっくら2倍に</text>
+          <path d="M120 152c8 8 12 16 14 26" fill="none" stroke="#4a2f1d" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p class="hand">パン作り、こんなふうに思っていませんか？</p><h2>「やってみたい」けど、<wbr>ちょっと不安。</h2></div>
+    <ul class="bubbles">
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#f8e6b8"/><circle cx="19" cy="23" r="2.6" fill="#4a2f1d"/><circle cx="33" cy="23" r="2.6" fill="#4a2f1d"/><path d="M18 35c5-4 11-4 16 0" fill="none" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/><path d="M38 10c3 2 4 5 3 8" fill="none" stroke="#7fb3e6" stroke-width="3" stroke-linecap="round"/></svg>むずかしそうで、なかなか一歩がふみ出せない</li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 38c0-12 8-20 18-20s18 8 18 20z" fill="#eebf7a"/><path d="M6 38h40" stroke="#4a2f1d" stroke-width="3" stroke-linecap="round"/><path d="M20 26l4 3M32 26l-4 3" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/></svg>レシピどおりなのに、ふくらまない・かたくなる</li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="28" r="18" fill="#fbebd0" stroke="#4a2f1d" stroke-width="2.6"/><text x="26" y="35" text-anchor="middle" font-size="20" font-weight="900" fill="#e9768b" font-family="Zen Maru Gothic,sans-serif">?</text><path d="M26 6v4" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/></svg>こね上がりや発酵の「ちょうどいい」がわからない</li>
+      <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="#fff" stroke="#4a2f1d" stroke-width="2.6"/><path d="M26 14v12l8 5" fill="none" stroke="#e9768b" stroke-width="3" stroke-linecap="round"/></svg>パン教室に通う時間がなかなかとれない</li>
+    </ul>
+    <div class="answer">
+      <h3>大丈夫。<wbr><span class="mark">つまずく理由は、ちゃんとあります。</span></h3>
+      <p>ポイントさえわかれば、おうちのオーブンでも、ふわもちのパンは焼けます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band reason">
+  <div class="wrap">
+    <div class="sec-h"><p class="hand">はじめてでも作りやすい理由</p><h2>まゆぱんの<wbr>レシピ動画のこだわり</h2></div>
+    <div class="feats">
+      <article>
+        <div class="ic"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 40c0-10 8-16 20-16s20 6 20 16z" fill="#fbebd0" stroke="#4a2f1d" stroke-width="2.6"/><path d="M18 22c2-8 6-12 12-12" fill="none" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/><path d="M42 22c-2-8-6-12-12-12" fill="none" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/><path d="M8 46h44" stroke="#c98b52" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <h3>こねる工程は、早送りなし</h3>
+        <p>いちばん大切な「こね」は早送りせずに収録。画面のまゆぱんと同じペースで、いっしょに手を動かせます。</p>
+      </article>
+      <article>
+        <div class="ic"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="12" width="48" height="34" rx="6" fill="#fff" stroke="#4a2f1d" stroke-width="2.6"/><rect x="30" y="34" width="20" height="9" rx="4.5" fill="#e9768b"/><text x="40" y="41.5" text-anchor="middle" font-size="7" font-weight="900" fill="#fff" font-family="Zen Maru Gothic,sans-serif">POINT</text><path d="M14 22h18M14 29h12" stroke="#c98b52" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <h3>迷いやすいところに「POINT」</h3>
+        <p>初心者さんがまちがえやすい・迷いやすいところは、POINTとして画面で強調。理由もいっしょに解説します。</p>
+      </article>
+      <article>
+        <div class="ic"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="6" y="12" width="48" height="34" rx="6" fill="#fff" stroke="#4a2f1d" stroke-width="2.6"/><rect x="10" y="16" width="20" height="8" rx="2" fill="#4a2f1d"/><path d="M22 52h16" stroke="#4a2f1d" stroke-width="2.6" stroke-linecap="round"/><circle cx="36" cy="32" r="6" fill="#eebf7a"/></svg></div>
+        <h3>いまの工程が、ひと目でわかる</h3>
+        <p>画面の左上に工程名を表示。「いま何をしているんだっけ？」と迷わず、最後まで進められます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p class="hand">動画ではこんなふうに解説しています</p><h2>POINT解説を<wbr>ちょっとだけ公開</h2></div>
+    <div class="tips">
+      <div class="tip">
+        <div class="scr"><span class="step">こね</span><svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="74" rx="70" ry="22" fill="#fbebd0"/><path d="M50 30l50 46 50-46" fill="none" stroke="#e9768b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 14"/><path d="M50 30l50 46 50-46" fill="none" stroke="#e9768b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><text x="100" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#4a2f1d" font-family="Zen Maru Gothic,sans-serif">×30回</text></svg><span class="pt">POINT</span></div>
+        <div class="b"><h3>仕上げは「Vの字」に30回</h3><p>生地をまとめたら、Vの字を描くように30回こねます。生地のつながりを壊さずに、グルテンをしっかり強くできます。</p></div>
+      </div>
+      <div class="tip">
+        <div class="scr"><span class="step">一次発酵</span><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M30 60c0 26 20 40 40 40s40-14 40-40z" fill="#fff"/><path d="M36 60c4-14 18-22 34-22s30 8 34 22z" fill="#fbebd0"/><path d="M110 60c0 26 20 40 40 40s40-14 40-40z" fill="#fff"/><path d="M114 60c2-30 18-46 36-46s34 16 36 46z" fill="#fbebd0"/><ellipse cx="150" cy="34" rx="6" ry="4" fill="#ead2ab"/><path d="M90 76h20" stroke="#e9768b" stroke-width="4" stroke-linecap="round"/><path d="M104 70l6 6-6 6" fill="none" stroke="#e9768b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#4a2f1d" font-family="Zen Maru Gothic,sans-serif">約2倍</text></svg><span class="pt">POINT</span></div>
+        <div class="b"><h3>時間より「2倍にふくらんだか」</h3><p>発酵は時間をあくまで目安に、生地が約2倍になるまで。粉をつけた指で穴をあけて、すぐ戻ってくるなら発酵不足のサインです。</p></div>
+      </div>
+      <div class="tip">
+        <div class="scr"><span class="step">ケトリング→焼き</span><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="40" width="70" height="50" rx="10" fill="#fff"/><path d="M20 58h70" stroke="#7fb3e6" stroke-width="4"/><use href="#bagel" x="28" y="20" width="54" height="54"/><path d="M98 66h22" stroke="#e9768b" stroke-width="4" stroke-linecap="round"/><path d="M114 60l6 6-6 6" fill="none" stroke="#e9768b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="30" width="62" height="62" rx="8" fill="#4a2f1d"/><rect x="134" y="38" width="50" height="40" rx="4" fill="#f5a54a"/><use href="#bagel" x="138" y="32" width="42" height="42"/></svg><span class="pt">POINT</span></div>
+        <div class="b"><h3>茹でたら、すぐにオーブンへ</h3><p>ベーグルはケトリング（茹で）のあと、なるべく早く焼くのがコツ。表面がきれいにつやっと焼き上がります。</p></div>
+      </div>
+    </div>
+    <p class="cap">動画の内容から一部をご紹介しています</p>
+  </div>
+</section>
+
+<section class="band present" id="present">
+  <div class="wrap pgrid">
+    <div class="card" aria-label="プレゼントのレシピカードのプレビュー">
+      <div class="hd"><small class="hand">失敗しない基礎レシピ</small><b>ふわもちベーグル</b><span>4個分</span></div>
+      <dl class="ing">
+        <dt>強力粉</dt><dd>250g</dd>
+        <dt>ドライイースト</dt><dd>3g</dd>
+        <dt>塩</dt><dd>3g</dd>
+      </dl>
+      <div class="lock">
+        <dl class="ing blur" aria-hidden="true">
+          <dt>砂糖</dt><dd>8g</dd><dt>蜂蜜（お好みで）</dt><dd>9g</dd><dt>水</dt><dd>160g</dd><dt>ケトリング用の水</dt><dd>1L</dd><dt>焼き</dt><dd>200℃ 16分</dd>
+        </dl>
+        <div class="over"><span>続きはLINEでお届け</span></div>
+      </div>
+      <p class="memo"><span class="hand">memo</span>　生地に蜂蜜を加えると、しっとりとした食感になります。</p>
+    </div>
+    <div class="ptext">
+      <p class="hand" style="color:var(--pink2);font-size:18px;margin-bottom:4px">LINE友だち追加プレゼント</p>
+      <h2>まずは、ふわもち<wbr>ベーグルから。</h2>
+      <p>はじめての方にいちばんおすすめしたい基礎レシピを、1枚のカードにまとめました。分量・発酵・ケトリング・焼き時間まで、これ1枚で迷わず作れます。</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>材料はスーパーでそろう基本のものだけ</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>発酵温度と時間の目安つき</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>オンライン講座の最新情報もLINEでお知らせ</li>
+      </ul>
+      <div class="cta">
+        <a class="lbtn js-line" data-pos="present" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEでレシピを受け取る<span class="arrow" aria-hidden="true">▶</span>
+        </a>
+        <p class="micro">友だち追加後のメッセージでお届けします</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><p class="hand">オンライン講座で作れるパン</p><h2>おうちで焼ける、<wbr>定番レシピ</h2></div>
+    <div class="menu">
+      <article><svg aria-hidden="true"><use href="#bagel"/></svg><div><small>基礎レシピ</small><h3>ふわもちベーグル</h3><p>もっちり食感の基本のベーグル。こね・発酵・ケトリングの基礎がひととおり身につきます。</p></div></article>
+      <article><svg aria-hidden="true"><use href="#shio"/></svg><div><small>人気レシピ</small><h3>カリじゅわ蜂蜜塩パン</h3><p>外はカリッと、中はじゅわっと。蜂蜜バターがとろける、止まらないおうち塩パン。</p></div></article>
+      <article class="more"><div><h3>新しいレシピも<br>LINEでお知らせ</h3><p>講座の内容・料金・お申し込み方法は、公式LINEでご案内しています。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band reason">
+  <div class="wrap">
+    <div class="sec-h"><p class="hand">かんたん3ステップ</p><h2>受け取りまでの流れ</h2></div>
+    <ol class="flow">
+      <li><h3>LINEで友だち追加</h3><p>ボタンをタップして、まゆぱんの公式LINEを友だち追加します。</p></li>
+      <li><h3>レシピカードが届く</h3><p>友だち追加後のメッセージで、ベーグルの基礎レシピカードをお届けします。</p></li>
+      <li><h3>講座の案内を受け取る</h3><p>オンライン講座の内容やお申し込み方法も、LINEでご案内します。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="prof">
+      <div class="ph" aria-hidden="true"><svg viewBox="0 0 130 130"><path d="M30 60c0-24 16-40 35-40s35 16 35 40v20H30z" fill="#6b4329"/><circle cx="65" cy="62" r="26" fill="#fde1cf"/><path d="M38 56c6-16 18-22 30-22 10 0 20 6 24 18-12-2-30-2-54 4z" fill="#6b4329"/><circle cx="56" cy="66" r="2.6" fill="#4a2f1d"/><circle cx="74" cy="66" r="2.6" fill="#4a2f1d"/><path d="M58 76c4 3 10 3 14 0" fill="none" stroke="#c95a70" stroke-width="2.4" stroke-linecap="round"/><path d="M22 126c4-24 22-36 43-36s39 12 43 36z" fill="#fff"/><path d="M46 92h38v34H46z" fill="#e9768b"/><path d="M28 34c-4-10 2-18 12-18 4-8 16-10 22-2 8-6 20-2 20 8 10 0 14 8 10 14" fill="#fff" stroke="#efdcc0" stroke-width="2"/></svg></div>
+      <div>
+        <p class="role">講師</p>
+        <h3>まゆぱん</h3>
+        <p style="color:var(--sub);margin-top:4px">初心者でも作れるおうちパン</p>
+        <blockquote>パン作りって、少しハードルが高そうに感じるけど、おうちでも本格パンが焼けると、それだけで嬉しくなります。私自身も、試行錯誤しながら作り続けてきました。初心者でも作れるように、分かりやすいレシピを心がけています。</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq reason">
+  <div class="wrap faq-wrap">
+    <div class="sec-h"><p class="hand">よくある質問</p><h2>FAQ</h2></div>
+    <details><summary>パン作りがまったくのはじめてでも大丈夫ですか？</summary><p>はい。はじめての方を想定して、迷いやすいところにPOINT解説を入れています。まずは基礎のベーグルから始めるのがおすすめです。</p></details>
+    <details><summary>特別な材料や道具は必要ですか？</summary><p>ベーグルの材料は、強力粉・ドライイースト・塩・砂糖・水が基本です（蜂蜜はお好みで）。ボウル・はかり・ケトリング用の鍋とオーブンがあれば作れます。</p></details>
+    <details><summary>オーブンに発酵機能がなくても作れますか？</summary><p>動画ではオーブンの発酵機能を使っていますが、発酵は時間より「生地が約2倍にふくらんだか」で見極めるのがコツです。見極め方も動画で解説しています。</p></details>
+    <details><summary>LINEに登録すると、何が届きますか？</summary><p>友だち追加後のメッセージで「ふわもちベーグル」の基礎レシピカードをお届けします。そのあと、オンライン講座のご案内や新しいレシピのお知らせが届きます。</p></details>
+    <details><summary>あとから登録を解除できますか？</summary><p>はい。LINEのトーク画面からブロックするだけで、いつでも配信を止められます。</p></details>
+  </div>
+</section>
+
+<section class="band last">
+  <div class="wrap">
+    <p class="tagline hand">おうちに、焼きたての香りを。</p>
+    <h2>最初の1個を、<wbr>いっしょに焼こう。</h2>
+    <p class="sub">LINE友だち追加で「ふわもちベーグル」の基礎レシピカードをプレゼント中です。</p>
+    <div class="cta center">
+      <a class="lbtn js-line" data-pos="last" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#line"/></svg>LINEでレシピを受け取る<span class="arrow" aria-hidden="true">▶</span>
+      </a>
+      <p class="micro">友だち追加だけでOK・いつでも解除できます</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>まゆぱん</b><br>初心者でも作れるおうちパン<br>© 2026 mayupan
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="lbtn js-line" data-pos="sticky" href="https://lin.ee/XXXXXXX" target="_blank" rel="noopener" tabindex="-1">
+    <svg class="ico" aria-hidden="true"><use href="#line"/></svg>無料レシピをLINEで受け取る
+  </a>
+</div>
+
+<script>
+{
+  /* ===== 設定：ここだけ書き換えればOK ===== */
+  const CONFIG = {
+    lineUrl: "https://lin.ee/XXXXXXX",   // まゆぱん公式LINEの友だち追加URL
+    ga4: "G-XXXXXXXXXX",                 // GA4 測定ID（未設定なら読み込まない）
+    pixel: "XXXXXXXXXXXXXXXX"            // Meta ピクセルID（未設定なら読み込まない）
+  };
+  const isSet = v => v && !/X{4,}/.test(v);
+
+  if (isSet(CONFIG.ga4)) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", CONFIG.ga4);
+  }
+  if (isSet(CONFIG.pixel)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", CONFIG.pixel); fbq("track", "PageView");
+  }
+
+  for (const a of document.querySelectorAll(".js-line")) {
+    if (isSet(CONFIG.lineUrl)) a.href = CONFIG.lineUrl;
+    a.addEventListener("click", () => {
+      const pos = a.dataset.pos || "";
+      if (typeof window.gtag === "function") gtag("event", "line_click", { lp: "mayupan_lesson", position: pos });
+      if (typeof window.fbq === "function") fbq("track", "Lead", { content_name: "mayupan_lesson_" + pos });
+    });
+  }
+
+  const sticky = document.getElementById("sticky");
+  const hero = document.getElementById("heroCta");
+  const stickyObs = new IntersectionObserver(([e]) => {
+    const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+    sticky.classList.toggle("on", on);
+    sticky.setAttribute("aria-hidden", on ? "false" : "true");
+    sticky.querySelector("a").tabIndex = on ? 0 : -1;
+  });
+  stickyObs.observe(hero);
+}
+</script>
+</body>
+</html>
