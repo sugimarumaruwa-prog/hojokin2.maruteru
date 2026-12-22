@@ -39,7 +39,7 @@ tactical-briefing/
 | 型 | ショット例 | 事業説明での中身 |
 |---|---|---|
 | 導入 | `title` | 作戦名（=プロジェクト名）、発行元、日付 |
-| SITUATION 状況 | `map` / `intel` / `statement` | 市場・課題・お客様の悩み、どこで起きているか |
+| SITUATION 状況 | `map` / `intel` / `statement` / `photo` | 市場・課題・お客様の悩み、どこで起きているか |
 | MISSION 任務 | `statement` | 一文で「誰に何を届けるか」 |
 | INTEL 情報 | `grid` / `stats` | 根拠になるデータ、診断項目、数字 |
 | EXECUTION 実行 | `flow` / `timeline` / `map`（routes） | サービスの流れ、スケジュール、動線 |
@@ -54,7 +54,9 @@ tactical-briefing/
 - 地図を使うなら `places` に地名と `[経度, 緯度]` を登録し、`world.geo: ['japan']` を入れる。
 - 街の 3D（`world.city`）は**演出用の自動生成**。実在の街並みではないので `meta.credits` にそう書く（テンプレートに文例あり）。
   実在の街を見せたいときは `scripts/geojson_to_pack.py` で実データを取り込む（`references/open-data.md`）。
-- 色は `meta.theme`: `amber`（標準・オレンジ）/ `cyan` / `red` / `green`。縦動画は `meta.size: '9:16'`。
+- 色は `meta.theme`: `amber`（標準・オレンジ）/ `cyan` / `red` / `green` / `honey`（食べ物・暮らし）。縦動画は `meta.size: '9:16'`。
+- 写真が主役のとき（商品・人物・料理）は `photo` ショットと `meta.photo: 'color'`。地図がなくても `bgImg` でぼかした写真を背景にできる。
+- Google Drive の素材は `download_file_content` で取れる（1 ファイル 10MB まで）。それより大きい動画は取れないので、写真と文字起こし（`read_file_content` で動画の文字起こしが読める）で組み立て、取れなかった素材をユーザーに伝える。人物写真などの素材は `briefings/<名前>/media/` に置く（`.gitignore` 済み）。
 
 ### 4. 下書きを見て直す（必ずやる）
 ```bash

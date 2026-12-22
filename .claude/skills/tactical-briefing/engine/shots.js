@@ -350,14 +350,21 @@
           }
           ctx.drawImage(c._thumb, cx, cy, cw, ch);
         } else if (kind === 'img' && BR.images[c.img]) {
-          drawImageCover(ctx, BR.images[c.img], cx, cy, cw, ch, true);
+          drawImageCover(ctx, BR.images[c.img], cx, cy, cw, ch, photoMode(c, S), { fx: c.fx, fy: c.fy });
         } else {
           dataThumb(ctx, kind, cx, cy, cw, ch, i + 1, tl, null);
         }
-        // legibility gradient
-        const g = ctx.createLinearGradient(cx, 0, cx + cw * 0.85, 0);
-        g.addColorStop(0, 'rgba(0,0,0,0.88)'); g.addColorStop(1, 'rgba(0,0,0,0.15)');
-        ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
+        // legibility gradient (lighter, top-only for full-colour photos so they stay appetising)
+        if (kind === 'img' && photoMode(c, S) === 'color') {
+          const g = ctx.createLinearGradient(0, cy, 0, cy + ch);
+          g.addColorStop(0, 'rgba(0,0,0,0.82)'); g.addColorStop(0.5, 'rgba(0,0,0,0.12)');
+          g.addColorStop(0.75, 'rgba(0,0,0,0)'); g.addColorStop(1, c.raw || c.tags ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
+        } else {
+          const g = ctx.createLinearGradient(cx, 0, cx + cw * 0.85, 0);
+          g.addColorStop(0, 'rgba(0,0,0,0.88)'); g.addColorStop(1, 'rgba(0,0,0,0.15)');
+          ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
+        }
         // scan wipe on appear
         if (a < 1) { ctx.fillStyle = col(T.accent, 0.25 * (1 - a)); ctx.fillRect(cx, cy + ch * a, cw, 3 * u); }
         panel(ctx, cx, cy, cw, ch, { p: 1, hl: c.hl, fill: 0, br: 10 });
@@ -407,17 +414,258 @@
     },
   };
 
-  function drawImageCover(ctx, im, x, y, w, h, duo) {
-    const r = Math.max(w / im.width, h / im.height);
+  // mode: 'duo' (or true) = b/w + accent tint (default look), 'color' = full colour, 'mono' = plain b/w.
+  // o.zoom (1 = cover), o.fx / o.fy = focus point 0..1 kept near the frame centre.
+  // returns where the image landed, so image-relative coords can be mapped to the screen.
+  function drawImageCover(ctx, im, x, y, w, h, mode, o = {}) {
+    const zoom = o.zoom || 1;
+    const fx = o.fx == null ? 0.5 : o.fx, fy = o.fy == null ? 0.5 : o.fy;
+    const r = Math.max(w / im.width, h / im.height) * zoom;
     const iw = im.width * r, ih = im.height * r;
+    let ix = x + w / 2 - fx * iw, iy = y + h / 2 - fy * ih;
+    ix = Math.min(x, Math.max(x + w - iw, ix)); iy = Math.min(y, Math.max(y + h - ih, iy));
+    const duo = mode === true || mode === 'duo';
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     if (duo) ctx.filter = 'grayscale(1) contrast(1.15) brightness(0.8)';
-    ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    else if (mode === 'mono') ctx.filter = 'grayscale(1) contrast(1.08) brightness(0.78)';
+    else if (o.filter) ctx.filter = o.filter;
+    ctx.drawImage(im, ix, iy, iw, ih);
     ctx.filter = 'none';
     if (duo) { ctx.globalCompositeOperation = 'color'; ctx.fillStyle = col(BR.T.accent, 0.25); ctx.fillRect(x, y, w, h); }
     ctx.restore();
+    return { ix, iy, iw, ih };
   }
+  // per item `look`, else shot `look`, else meta.photo ('color' | 'mono' | 'duo')
+  function photoMode(c, S) {
+    const v = (c && c.look) || (S && S.look) || (BR.story.meta || {}).photo || 'duo';
+    return v === true ? 'color' : v;
+  }
+  BR.photoMode = photoMode;
+
+  // blurred, darkened photo behind any shot: { bgImg: 'photo.jpg', bgImgAlpha: .45, bgBlur: 18 }
+  const _bgCache = {};
+  function photoBG(ctx, S, env) {
+    const im = BR.images[S.bgImg];
+    if (!im) return;
+    const { W, H, scale, T } = BR;
+    const blur = S.bgBlur == null ? 18 : S.bgBlur;
+    const key = `${S.bgImg}|${W}x${H}|${scale}|${blur}|${S.bgFocus || ''}`;
+    let c = _bgCache[key];
+    if (!c) {
+      const k = 0.5 * scale;
+      c = document.createElement('canvas');
+      c.width = Math.round(W * k); c.height = Math.round(H * k);
+      const cc = c.getContext('2d');
+      cc.filter = blur ? `blur(${blur * k}px) saturate(1.15)` : 'none';
+      const f = S.bgFocus || [0.5, 0.5];
+      const r = Math.max(c.width / im.width, c.height / im.height) * 1.12;
+      const iw = im.width * r, ih = im.height * r;
+      const ix = Math.min(0, Math.max(c.width - iw, c.width / 2 - f[0] * iw));
+      const iy = Math.min(0, Math.max(c.height - ih, c.height / 2 - f[1] * ih));
+      cc.drawImage(im, ix, iy, iw, ih);
+      _bgCache[key] = c;
+    }
+    const z = 1.04 + 0.05 * env.p;
+    ctx.save();
+    ctx.globalAlpha = S.bgImgAlpha == null ? 0.45 : S.bgImgAlpha;
+    ctx.drawImage(c, W / 2 - (W * z) / 2, H / 2 - (H * z) / 2, W * z, H * z);
+    ctx.restore();
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75);
+    g.addColorStop(0, col(T.bg, 0.15)); g.addColorStop(1, col(T.bg, 0.85));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  BR.photoBG = photoBG;
   BR.drawImageCover = drawImageCover;
+
+  // ======================= PHOTO (subject on screen, with HUD) =======================
+  // photos: [{ img, look, tag, tagColor, id, zoom:[1,1.08], fx, fy, t,
+  //            target:{x,y,w,h,label,sub,t,color}, callouts:[{x,y,text,k,sub,side,ly,t,color}],
+  //            stamp, stampColor, stampAt }]   (x/y/w/h are 0..1 of the image)
+  // layout: 'center' | 'row' | 'right' | 'left'   panel: same as map (left side text)
+  function drawCallout(ctx, c, P2, tl, t0, fx, fy, fw, fh, j) {
+    const { u, T } = BR;
+    const a = prog(tl, t0, 0.35);
+    if (a <= 0) return;
+    const color = c.color || T.accent;
+    const [px, py] = P2(c.x, c.y);
+    const s = c.side === 'l' || c.side === -1 ? -1 : c.side === 'r' || c.side === 1 ? 1 : (c.x < 0.5 ? -1 : 1);
+    const ly = c.ly != null ? fy + c.ly * fh : py;
+    const size = (c.size || 28) * u;
+    const kick = c.k || `POINT ${String(j + 1).padStart(2, '0')}`;
+    const tw = Math.max(measure(ctx, c.text, { size, w: 900 }), c.sub ? measure(ctx, c.sub, { size: 17 * u, w: 600 }) : 0, measure(ctx, kick, { size: 13 * u, fam: 'mono', w: 700, ls: 2.5 * u }));
+    // label outside the frame when it fits on screen, otherwise inside (vertical video)
+    const room = s < 0 ? fx - BR.M : BR.W - BR.M - (fx + fw);
+    const inside = room < tw + 90 * u;
+    const ex = inside ? (s < 0 ? fx + 24 * u : fx + fw - 24 * u) : (s < 0 ? fx - 46 * u : fx + fw + 46 * u);
+    const dir = inside ? -s : s; // which way the text runs from the elbow
+    const pts = [[px, py], [ex + (inside ? s * 0 : s * -26 * u), ly], [ex, ly]];
+    // pulse + dot
+    const pulse = (tl - t0) % 1.4 / 1.4;
+    ctx.strokeStyle = col(color, 0.8 * (1 - pulse) * a); ctx.lineWidth = 2 * u;
+    ctx.beginPath(); ctx.arc(px, py, (8 + 26 * pulse) * u, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = col(color, a); ctx.beginPath(); ctx.arc(px, py, 6 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = col(T.bg, 0.8 * a); ctx.lineWidth = 2 * u; ctx.stroke();
+    // leader line drawn progressively
+    const lp = prog(tl, t0, 0.45, 'out');
+    let total = 0; const seg = [];
+    for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(d); total += d; }
+    let left = total * lp;
+    ctx.strokeStyle = col(color, 0.95); ctx.lineWidth = 2 * u;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length && left > 0; k++) {
+      const f = Math.min(1, left / seg[k - 1]);
+      ctx.lineTo(lerp(pts[k - 1][0], pts[k][0], f), lerp(pts[k - 1][1], pts[k][1], f));
+      left -= seg[k - 1];
+    }
+    ctx.stroke();
+    if (lp < 1) return;
+    // label
+    const ta = prog(tl, t0 + 0.4, 0.3);
+    const align = dir < 0 ? 'right' : 'left';
+    const tx = dir < 0 ? ex - 14 * u : ex + 14 * u;
+    const bh = size * 1.25 + 30 * u + (c.sub ? 26 * u : 0);
+    const bx = dir < 0 ? tx - tw - 14 * u : tx - 14 * u;
+    ctx.fillStyle = col(T.bg, (inside ? 0.8 : 0.72) * ta); ctx.fillRect(bx, ly - 30 * u, tw + 28 * u, bh);
+    ctx.fillStyle = col(color, ta); ctx.fillRect(dir < 0 ? bx + tw + 26 * u : bx, ly - 30 * u, 2 * u, bh);
+    txt(ctx, kick, tx, ly - 10 * u, { size: 13 * u, fam: 'mono', w: 700, color, ls: 2.5 * u, align, alpha: ta, decode: prog(tl, t0 + 0.4, 0.5), seed: 70 + j });
+    txt(ctx, c.text, tx, ly + size * 0.95, { size, w: 900, color: T.ink, align, alpha: ta, type: prog(tl, t0 + 0.5, 0.6) });
+    if (c.sub) txt(ctx, c.sub, tx, ly + size * 0.95 + 28 * u, { size: 17 * u, w: 600, color: T.dim, align, alpha: prog(tl, t0 + 0.8, 0.4) });
+  }
+
+  function drawTarget(ctx, tg, P2, tl) {
+    const { u, T } = BR;
+    const t0 = tg.t == null ? 1.0 : tg.t;
+    const a = prog(tl, t0, 0.55, 'out');
+    if (a <= 0) return;
+    const color = tg.color || T.accent;
+    const [x1, y1] = P2(tg.x, tg.y), [x2, y2] = P2(tg.x + tg.w, tg.y + tg.h);
+    const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, k = lerp(1.9, 1, a);
+    const bw = (x2 - x1) * k, bh = (y2 - y1) * k;
+    const locked = tl >= t0 + 0.6;
+    const blink = locked || Math.floor(tl * 10) % 2 === 0;
+    ctx.save(); ctx.globalAlpha = clamp(a * 1.4) * (blink ? 1 : 0.4);
+    brackets(ctx, cx - bw / 2, cy - bh / 2, bw, bh, 20 * u, color, 1, 3 * u);
+    const tk = 16 * u;
+    line(ctx, cx, cy - bh / 2 - tk, cx, cy - bh / 2 + tk * 0.5, color, 0.9, 2 * u);
+    line(ctx, cx, cy + bh / 2 - tk * 0.5, cx, cy + bh / 2 + tk, color, 0.9, 2 * u);
+    line(ctx, cx - bw / 2 - tk, cy, cx - bw / 2 + tk * 0.5, cy, color, 0.9, 2 * u);
+    line(ctx, cx + bw / 2 - tk * 0.5, cy, cx + bw / 2 + tk, cy, color, 0.9, 2 * u);
+    ctx.restore();
+    if (!locked) return;
+    const la = prog(tl, t0 + 0.6, 0.3);
+    const lx = cx - bw / 2, boxTop = cy - bh / 2;
+    const tagY = boxTop - 37 * u;
+    const w1 = tag(ctx, tg.k || 'TARGET LOCKED', lx, tagY, { size: 13 * u, alpha: la, color });
+    if (tg.label) {
+      const size = (tg.size || 30) * u;
+      const right = tg.labelSide === 'r';
+      const subH = tg.sub ? 28 * u : 0;
+      const tx = right ? cx + bw / 2 + 18 * u : lx;
+      const ty = right ? boxTop + size : tagY - 14 * u - subH;
+      const tw = Math.max(measure(ctx, tg.label, { size, w: 900 }), tg.sub ? measure(ctx, tg.sub, { size: 17 * u, w: 600 }) : 0);
+      ctx.fillStyle = col(T.bg, 0.7 * la);
+      ctx.fillRect(tx - 10 * u, ty - size * 1.0, tw + 20 * u, size * 1.25 + subH);
+      txt(ctx, tg.label, tx, ty, { size, w: 900, color: T.ink, alpha: la, type: prog(tl, t0 + 0.7, 0.6) });
+      if (tg.sub) txt(ctx, tg.sub, tx, ty + 27 * u, { size: 17 * u, w: 600, color: T.dim, alpha: prog(tl, t0 + 1.0, 0.4) });
+    }
+    return w1;
+  }
+
+  function drawPhotoFrame(ctx, ph, im, x, y, w, h, tl, ti, env, S, i) {
+    const { u, T } = BR;
+    const a = prog(tl, ti, 0.5, 'out');
+    if (a <= 0) return;
+    const rev = prog(tl, ti, 0.7, 'inOut');
+    const z = ph.zoom || [1, 1.07];
+    const zoom = lerp(z[0], z[1], ease('sine', clamp((tl - ti) / Math.max(1, env.dur - ti))));
+    ctx.fillStyle = col('#000000', 0.45 * a); ctx.fillRect(x + 12 * u, y + 12 * u, w, h);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h * rev); ctx.clip();
+    let map = null;
+    if (im) map = drawImageCover(ctx, im, x, y, w, h, photoMode(ph, S), { zoom, fx: ph.fx, fy: ph.fy });
+    else silhouette(ctx, x, y, w, h, i);
+    // subtle scanlines over the photo
+    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+    for (let yy = y; yy < y + h; yy += 4 * u) ctx.fillRect(x, yy, w, 1.2 * u);
+    ctx.restore();
+    if (rev < 1) line(ctx, x - 8 * u, y + h * rev, x + w + 8 * u, y + h * rev, T.accent, 0.95, 2.5 * u);
+    ctx.strokeStyle = col(T.ink, 0.28 * a); ctx.lineWidth = 1 * u; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+    const hc = ph.tagColor || T.accent;
+    brackets(ctx, x - 9 * u, y - 9 * u, w + 18 * u, h + 18 * u, 24 * u, hc, 0.95 * a, 2.5 * u);
+    const sy = y + ((tl * 0.22 + i * 0.37) % 1) * h;
+    line(ctx, x, sy, x + w, sy, T.accent, 0.22 * a, 1 * u);
+    if (ph.tag) tag(ctx, ph.tag, x + 14 * u, y + 14 * u, { size: 16 * u, alpha: prog(tl, ti + 0.4, 0.3), color: hc });
+    const ro = `${ph.id || 'IMG-' + String(i + 1).padStart(2, '0')}${im ? `  ${im.width}×${im.height}` : ''}`;
+    const rw = measure(ctx, ro, { size: 11.5 * u, fam: 'mono', ls: 1.5 * u }) + 16 * u;
+    ctx.fillStyle = col(T.bg, 0.6 * a); ctx.fillRect(x + 10 * u, y + h - 32 * u, rw, 22 * u);
+    txt(ctx, ro, x + 18 * u, y + h - 16 * u, { size: 11.5 * u, fam: 'mono', color: T.dim, ls: 1.5 * u, alpha: a });
+    const P2 = (nx, ny) => (map ? [map.ix + nx * map.iw, map.iy + ny * map.ih] : [x + nx * w, y + ny * h]);
+    if (ph.target) drawTarget(ctx, ph.target, P2, tl);
+    (ph.callouts || []).forEach((c, j) => drawCallout(ctx, c, P2, tl, c.t != null ? c.t : ti + 1.0 + j * 0.8, x, y, w, h, j));
+    if (ph.stamp) {
+      const sa = prog(tl, ph.stampAt != null ? ph.stampAt : ti + 1.4, 0.25);
+      if (sa > 0) {
+        const sc = ph.stampColor || T.accent, size = (ph.stampSize || 34) * u;
+        ctx.save();
+        ctx.translate(x + w / 2, y + h * 0.84); ctx.rotate(-0.1); ctx.scale(1 + (1 - sa) * 0.7, 1 + (1 - sa) * 0.7);
+        ctx.globalAlpha = sa;
+        const sw = measure(ctx, ph.stamp, { size, fam: 'mono', w: 800, ls: 4 * u }) + 36 * u;
+        ctx.fillStyle = col(T.bg, 0.55); ctx.fillRect(-sw / 2, -size * 0.95, sw, size * 1.6);
+        ctx.strokeStyle = col(sc, 0.95); ctx.lineWidth = 3.5 * u; ctx.strokeRect(-sw / 2, -size * 0.95, sw, size * 1.6);
+        txt(ctx, ph.stamp, 0, size * 0.32, { size, fam: 'mono', w: 800, color: sc, ls: 4 * u, align: 'center' });
+        ctx.restore();
+      }
+    }
+  }
+
+  SH.photo = {
+    min: 5,
+    draw(ctx, S, env) {
+      const { u, P, H, M } = BR;
+      const tl = env.tl;
+      if (S.cam) worldBG(ctx, S, env, { alpha: 0.35, overlays: false });
+      header(ctx, S, env);
+      let [x0, y0, w0, h0] = content(S);
+      const photos = S.photos || (S.img ? [S] : []);
+      const n = photos.length;
+      if (P && S.panel) h0 = H - M * 0.55 - 560 * u - 30 * u - y0;
+      let rx = x0, rw = w0;
+      const layout = S.layout || (n === 1 && S.panel ? 'right' : 'center');
+      if (!P && layout === 'right') { rx = x0 + w0 * 0.42; rw = w0 * 0.58; }
+      if (!P && layout === 'left') rw = w0 * 0.58;
+      const gap = (S.gap == null ? 40 : S.gap) * u;
+      const slotW = (rw - gap * (n - 1)) / Math.max(1, n);
+      const t0 = S.t == null ? 0.4 : S.t, st = S.stagger == null ? 0.9 : S.stagger;
+      // frames: fit each photo's aspect into its slot; in 'center' keep the row centred
+      const frames = photos.map((ph) => {
+        const im = BR.images[ph.img];
+        const asp = ph.aspect || (im ? im.width / im.height : 0.75);
+        let fw = slotW, fh = fw / asp;
+        if (fh > h0) { fh = h0; fw = fh * asp; }
+        return { ph, im, fw, fh };
+      });
+      const rowW = frames.reduce((s2, f) => s2 + f.fw, 0) + gap * (n - 1);
+      let fx = rx + (rw - rowW) / 2;
+      frames.forEach((f, i) => {
+        const ti = f.ph.t != null ? f.ph.t : t0 + i * st;
+        drawPhotoFrame(ctx, f.ph, f.im, fx, y0 + (h0 - f.fh) / 2, f.fw, f.fh, tl, ti, env, S, i);
+        fx += f.fw + gap;
+      });
+      if (S.panel) bulletPanel(ctx, S, env, S.panel, [x0, y0, w0, h0]);
+    },
+    cues(S) {
+      const t0 = S.t == null ? 0.4 : S.t, st = S.stagger == null ? 0.9 : S.stagger;
+      const out = [];
+      (S.photos || (S.img ? [S] : [])).forEach((ph, i) => {
+        const ti = ph.t != null ? ph.t : t0 + i * st;
+        out.push({ t: ti, k: 'blip' });
+        if (ph.target) out.push({ t: (ph.target.t == null ? 1 : ph.target.t) + 0.6, k: 'ok' });
+        (ph.callouts || []).forEach((c, j) => out.push({ t: c.t != null ? c.t : ti + 1.0 + j * 0.8, k: 'tick' }));
+        if (ph.stamp) out.push({ t: ph.stampAt != null ? ph.stampAt : ti + 1.4, k: 'stamp' });
+      });
+      return out;
+    },
+  };
 
   // ======================= STATS (big numbers) =======================
   SH.stats = {
@@ -630,7 +878,7 @@
         const phW = Math.min(cw * 0.42, chh * 0.62), phH = phW * 1.28;
         const px = cx + pad, py = cy + pad;
         ctx.save(); ctx.globalAlpha = clamp(a * 1.5);
-        if (c.img && BR.images[c.img]) drawImageCover(ctx, BR.images[c.img], px, py, phW, phH, true);
+        if (c.img && BR.images[c.img]) drawImageCover(ctx, BR.images[c.img], px, py, phW, phH, photoMode(c, S), { fx: c.fx, fy: c.fy });
         else silhouette(ctx, px, py, phW, phH, i);
         brackets(ctx, px, py, phW, phH, 14 * u, T.accent, 0.9, 2 * u);
         // scan line on photo

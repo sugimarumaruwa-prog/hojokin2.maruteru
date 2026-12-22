@@ -88,6 +88,10 @@
     green: { accent: '#7dff6a', accent2: '#c8ffb8', cool: '#7dff6a', alert: '#ff5a3d', ok: '#7dff6a',
       ink: '#e6ffe2', dim: '#8fb38a', mute: '#4e6b4a', line: 'rgba(170,255,160,0.15)',
       bg: '#020602', bg2: '#061206', map: '#8fd785' },
+    // warm dark + honey gold: food, cafe, lifestyle (photos usually in full colour)
+    honey: { accent: '#ffb21e', accent2: '#ffd98a', cool: '#8fd3c7', alert: '#ff5a4a', ok: '#5fe08a',
+      ink: '#fbf5ec', dim: '#bcae9c', mute: '#7a6c5d', line: 'rgba(255,220,170,0.15)',
+      bg: '#0a0705', bg2: '#170f08', map: '#d9b98a' },
   };
   BR.THEMES = THEMES;
   const _rgb = {};
@@ -742,6 +746,7 @@
     ctx.fillRect(0, 0, W, H);
     BR.shot = S;
     const env = { tl, dur: S.dur, p: clamp(tl / S.dur), S };
+    if (S.bgImg && BR.photoBG) BR.photoBG(ctx, S, env);
     BR.SHOTS[S.type].draw(ctx, S, env);
     ctx.globalAlpha = 1;
     drawFx(ctx);
@@ -837,7 +842,7 @@
       story.world.geo = story.world.geo.map((g) => g.key);
     }
     const imgs = [];
-    JSON.stringify(story, (k, v) => { if (k === 'img' && typeof v === 'string') imgs.push(v); return v; });
+    JSON.stringify(story, (k, v) => { if ((k === 'img' || k === 'bgImg') && typeof v === 'string') imgs.push(v); return v; });
     await Promise.all(imgs.map((src) => loadImage(new URL(src, storyBase).href).then((im) => { if (im) BR.images[src] = im; })));
 
     // fonts: request every face with every string used in the story

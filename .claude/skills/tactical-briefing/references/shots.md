@@ -17,7 +17,8 @@ window.STORY = {
   meta: {
     title, org, op, code, classification, speaker,   // 表示テキスト
     size: '16:9' | '9:16' | '1:1' | '4:5' | [w,h],
-    fps: 30, theme: 'amber'|'cyan'|'red'|'green', colors: { accent: '#ff8a1f', ... },
+    fps: 30, theme: 'amber'|'cyan'|'red'|'green'|'honey', colors: { accent: '#ff8a1f', ... },
+    photo: 'duo'|'color'|'mono',   // 写真の見せ方の既定（duo=白黒+アクセント色 / color=カラーのまま / mono=白黒）
     credits: '出典・注記（画面下に常時表示）',
     readCps: 7.5,   // 字幕から尺を自動計算するときの読む速さ
     typeCps: 22,    // 字幕のタイプ速度
@@ -48,6 +49,8 @@ window.STORY = {
 | `chrome: false` | 上下の枠（作戦名・タイムコード・進捗バー）を出さない |
 | `in` | 入りの遷移 `'glitch'`(既定) / `'flash'` / `'static'` / `'cut'` / `'fade'` |
 | `cam`, `view`, `bgAlpha`, `grid:false` | 背景の地図。`view: 'map'|'drone'|'ir'` |
+| `bgImg`, `bgImgAlpha`, `bgBlur`, `bgFocus` | 背景にぼかした写真（地図を使わない商品・人物の動画向け）。`bgFocus: [x, y]` は 0〜1 |
+| `look` | このショットの写真の見せ方（`'color'` / `'mono'` / `'duo'`）。カードや写真ごとにも書ける |
 
 ## 3. カメラ（cam）
 ```js
@@ -95,6 +98,19 @@ highlight: ['hq', [lon,lat], 12]                                                
 
 ### objectives — チェックリスト
 `items: [{ t, sub, tag: 'PRIMARY'|'SECONDARY'|…, status, done: 秒|true }]`。`done` の秒でチェックが付き COMPLETE になる。最小 6s。
+
+### photo — 写真を照準つきで見せる（人物・商品・現場）
+```js
+{ type: 'photo', layout: 'center'|'right'|'left', panel: {...},   // right/left は panel（箇条書き）と並べる
+  photos: [{ img, look: 'color'|'mono', tag: 'BEFORE', tagColor, id, fx, fy, zoom: [1, 1.07], t,
+    target:   { x, y, w, h, label, sub, t, color, k: 'TARGET LOCKED', labelSide: 'r' },   // 照準が寄ってロックする
+    callouts: [{ x, y, text, k: 'Q.01', sub, side: 'l'|'r', ly, t, color }],           // 点→引き出し線→ラベル
+    stamp: 'MISSION COMPLETE', stampColor, stampAt, stampSize }] }
+```
+- `x, y, w, h, ly` は写真の中の位置（0〜1、左上が 0,0）。ゆっくり寄っても位置はずれない。
+- 写真は上から走査線で現れ、ゆっくり寄る（`zoom`）。2 枚並べると before → after になる（BEFORE は `look: 'mono'`）。
+- 横に余白がないとき（縦動画など）、callouts のラベルは自動で写真の内側に入る。
+- 写真は縦長でもよい。素材が大きいときは長辺 1600px 程度に縮めてから使う（書き出しが速くなる）。最小 5s。
 
 ### dossier — 人物・拠点ファイル
 `cards: [{ name, nameSize, role, img, id, fields: [['項目','値'], ...], status: 'ACTIVE', statusColor, hl }]`（1〜3枚）。最小 6s。

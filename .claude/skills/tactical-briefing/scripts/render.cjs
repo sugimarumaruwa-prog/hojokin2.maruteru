@@ -81,7 +81,7 @@ if (mode === 'bundle') {
   // images -> data URLs
   let storyInline = storySrc;
   JSON.stringify(story, (k, v) => {
-    if (k === 'img' && typeof v === 'string' && !v.startsWith('data:')) {
+    if ((k === 'img' || k === 'bgImg') && typeof v === 'string' && !v.startsWith('data:')) {
       const f = path.resolve(path.dirname(storyPath), v);
       if (fs.existsSync(f)) {
         const ext = path.extname(f).slice(1).toLowerCase().replace('jpg', 'jpeg');

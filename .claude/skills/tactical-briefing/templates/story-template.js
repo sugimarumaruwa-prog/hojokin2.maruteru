@@ -146,6 +146,20 @@ window.STORY = {
       say: '【仮】このチームで動く。',
     },
 
+    // ---- 写真を照準つきで見せる（商品・人物・現場。before → after にも） ------------
+    // 写真は story と同じフォルダの media/ に置く（.gitignore 済み）。x, y は写真の中の位置 0〜1。
+    {
+      type: 'photo',
+      section: '09', label: 'TARGET', title: '【仮】主役の写真', layout: 'right',
+      photos: [{
+        img: 'media/【仮】product.jpg', look: 'color', tag: 'TARGET',
+        target: { x: 0.4, y: 0.3, w: 0.25, h: 0.25, label: '【仮】商品名', sub: '【仮】ひとこと', t: 1.4 },
+        callouts: [{ x: 0.7, y: 0.6, side: 'r', k: 'POINT 01', text: '【仮】見てほしい所' }],
+      }],
+      panel: { title: 'BRIEF', items: ['【仮】特徴 1', '【仮】特徴 2'] },
+      say: '【仮】これが今回の主役。',
+    },
+
     // ---- ASSETS: ドローン視点で拠点を見せる -------------------------------------
     {
       type: 'map', view: 'drone',            // 'ir' で白黒の赤外線風
