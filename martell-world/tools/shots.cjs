@@ -1,0 +1,11 @@
+// 本体を開いて場面ごとに撮る。使い方: node shots.cjs <出力の頭> <場面.js> [幅x高さ] [touch]
+// 場面.js は [[名前, 準備(文字列のJS。MW が使える), 進める秒数], ...] を返す
+const path = require('path'), http = require('http'), fs = require('fs'); const { chromium } = require('playwright');
+const [, , out, sf, wh = '1000x640', touch] = process.argv, root = path.join(__dirname, '../web'), mt = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp' }, [w, h] = wh.split('x').map(Number);
+(async () => {
+  const sv = http.createServer((q, s) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; const f = path.join(root, u); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': mt[path.extname(f)] || 'application/octet-stream' }); s.end(d); }); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: !!touch, isMobile: !!touch }); let n = 0; p.on('console', m => { if (m.type() === 'error' && n++ < 6) console.log('CONSOLE', m.text().slice(0, 900)); }); p.on('pageerror', e => n++ < 6 && console.log('ERR', e.message, (e.stack || '').slice(0, 400)));
+  await p.addInitScript(() => { window.__hold = 1; }); const t0 = Date.now(); await p.goto(`http://localhost:${sv.address().port}/?fix`); await p.waitForFunction('window.MW||document.querySelector("#loadmsg").textContent.includes("読み込めません")', null, { timeout: 45000 }); console.log('load', Date.now() - t0, 'ms');
+  for (const [nm, js, sec = .5] of require(path.resolve(sf))) { try { const r = await p.evaluate(async ([js, sec]) => { const r = await eval(`(async()=>{${js}})()`); await new Promise(q => setTimeout(q, 60)); const n = Math.round(sec * 30); for (let i = 0; i < n; i++) MW.step(1 / 30); for (let i = 0; i < 2; i++) { MW.step(1 / 30); MW.draw(); } return r; }, [js, sec]); if (nm[0] !== '-') await p.screenshot({ path: `${out}${nm}.png` }); console.log(nm, r === undefined ? '' : JSON.stringify(r)); } catch (e) { console.log(nm, 'FAIL', e.message.slice(0, 400)); } }
+  await b.close(); sv.close();
+})().catch(e => { console.log('FAIL', e.message.slice(0, 500)); process.exit(1); });

@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset="utf-8"><title>検品用ビューア</title><base href="/web/"><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="module">
+import * as T from '/web/vendor/three.module.min.js'; import { U, makeSky, makeWater, Mirror, Post, setTime } from '/web/js/gfx.js'; import { loadWorld, makeNav } from '/web/js/world.js';
+const r = new T.WebGLRenderer({ antialias: false }); r.setPixelRatio(1); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement); r.toneMapping = T.NoToneMapping; r.outputColorSpace = T.LinearSRGBColorSpace; r.debug.onShaderError = (gl, p, vs, fs) => { console.error('SHADER ' + gl.getShaderInfoLog(vs) + gl.getShaderInfoLog(fs)); };
+const sc = new T.Scene(), cam = new T.PerspectiveCamera(60, innerWidth / innerHeight, .3, 4000), sky = makeSky(), mir = new Mirror(900, 0), wat = makeWater(mir), post = new Post(r); sc.add(sky, wat); post.size(innerWidth, innerHeight, 4);
+const W = await loadWorld(sc, false, () => {}); window.NAV = makeNav(W.nav); W.led.forEach(m => m.visible = false);
+window.shot = (p, l, tm = 'night', f = 60, o = {}) => { setTime(tm, sky, post); sky.u.aur.value = o.aur || 0; U.t.value = o.t || 12; cam.fov = f; cam.updateProjectionMatrix(); cam.position.set(...p); cam.lookAt(...l); cam.updateMatrixWorld(); sky.position.copy(cam.position); const t = performance.now(); mir.render(r, sc, cam, [wat]); r.setRenderTarget(post.main); r.clear(); r.render(sc, cam); post.run(); return [performance.now() - t | 0, r.info.render.calls]; };
+window.ready = 1;
+</script>
