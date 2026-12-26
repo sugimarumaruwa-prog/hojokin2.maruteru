@@ -146,7 +146,7 @@ export class Post {
 export const TIMES = {
   night: { night: 1, sky: [.035, .055, .11], sun: [0, 0, 0], day: 0, top: [.004, .010, .032], hor: [.030, .042, .085], fog: [.040, .042, .070], fogD: .0011, stars: 1, city: 1, ex: 1.3, bl: .13, dir: [.35, .42, -.84] },
   dusk: { night: .8, sky: [.20, .22, .42], sun: [1.9, .78, .30], day: 0, top: [.05, .09, .27], hor: [.95, .36, .17], fog: [.42, .24, .24], fogD: .0010, stars: .25, city: .3, ex: 1.05, bl: .1, dir: [-.93, .2, .3] },
-  day: { night: .05, sky: [.62, .86, 1.25], sun: [2.5, 2.25, 1.85], day: 1, top: [.10, .30, .78], hor: [.62, .82, .98], fog: [.60, .76, .92], fogD: .0007, stars: 0, city: 0, ex: .72, bl: .05, dir: [.45, .8, .4] }
+  day: { night: .05, sky: [.62, .86, 1.25], sun: [2.5, 2.25, 1.85], day: 1, top: [.10, .30, .78], hor: [.62, .82, .98], fog: [.60, .76, .92], fogD: .0007, stars: 0, city: 0, ex: 1.25, bl: .05, dir: [.45, .8, .4] }
 };
 export function setTime(k, sky, post) {
   const o = TIMES[k]; U.night.value = o.night; U.sky.value.setRGB(...o.sky, T.LinearSRGBColorSpace); U.sunN.value.setRGB(...o.sun, T.LinearSRGBColorSpace); U.dayMix.value = o.day; U.fogC.value.setRGB(...o.fog, T.LinearSRGBColorSpace); U.fogD.value = o.fogD; U.sunDir.value.set(...o.dir).normalize();

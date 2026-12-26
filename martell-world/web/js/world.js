@@ -2,7 +2,8 @@
 import * as T from '../vendor/three.module.min.js';
 import { U, worldMaterial, simple } from './gfx.js';
 const A = './assets/';
-export const getBin = async f => { const r = await fetch(A + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r.arrayBuffer(); };
+// 3Dデータは base64 の .txt で置く（tools/pack_bin.py）。リンク公開でも配信される形式だから
+export const getBin = async f => { const r = await fetch(A + f.replace('.bin', '.txt')); if (!r.ok) throw new Error(f + ' ' + r.status); const s = await r.text(); if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s).buffer; const o = new Uint8Array(s.length / 4 * 3 - (s.endsWith('==') ? 2 : s.endsWith('=') ? 1 : 0)); for (let i = 0, k = 0; i < s.length; i += 65536) { const c = atob(s.slice(i, i + 65536)); for (let j = 0; j < c.length; j++) o[k++] = c.charCodeAt(j); } return o.buffer; };
 export const getJson = async f => { const r = await fetch(A + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); };
 export async function tex(f, { srgb = false, rep = false, mip = true, max = 0, flip = true, aniso = 4 } = {}) {
   const im = new Image(); im.src = A + f; await im.decode(); let src = im;

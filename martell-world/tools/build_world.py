@@ -122,8 +122,10 @@ for ps in ('night', 'sky', 'day', 'dusk'):
     for o in lamps: o.hide_render = not n
     for (s, k), (ob, ms) in obs.items():
         if ONLY and s not in ONLY: continue
-        t = time.time(); res[s, k, ps] = bake(ob, k)
+        t = time.time(); part = f'{OUT}/part_{RES}_{SPP}_{s}_{k}_{ps}.npy'  # 途中で止まっても続きから
+        if os.path.exists(part): res[s, k, ps] = np.load(part); continue
+        res[s, k, ps] = bake(ob, k)
         if k == 'lm': res[s, k, ps] = denoise(res[s, k, ps], charts[s]).astype('f2')
-        print(ps, s, k, '%.0fs' % (time.time() - t), 'mean %.3f p99 %.2f' % (res[s, k, ps].mean(), np.percentile(res[s, k, ps].astype('f'), 99)), flush=True)
+        np.save(part, res[s, k, ps]); print(ps, s, k, '%.0fs' % (time.time() - t), 'mean %.3f p99 %.2f' % (res[s, k, ps].mean(), np.percentile(res[s, k, ps].astype('f'), 99)), flush=True)
 pickle.dump({'g': W.g, 'nav': W.nav, 'res': res, 'charts': charts, 'RES': RES, 'parts': {k: v[1] for k, v in obs.items()}}, open(OUT + '/bake.pkl', 'wb')); print('saved')
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=OUT + '/world.blend')
