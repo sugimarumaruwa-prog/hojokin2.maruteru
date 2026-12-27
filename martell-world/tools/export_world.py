@@ -55,10 +55,12 @@ for (s, m), g in sorted(G.items()):
     e['w'] = 2 if len(sel) < 65536 else 4; e['a']['i'] = put(idx.astype('u2' if e['w'] == 2 else 'u4')); head['groups'].append(e)
 # 動くもの(人・車)用: 街灯や看板の明るさを上から見た地図にする
 import geo, layout
-W = geo.World(); layout.build(W, json.load(open(TEX + '/signs.json'))); head['nav'] = W.nav; X0, Z0, ST, NX, NZ = -660, -230, 2.0, 512, 230; gx, gz = np.meshgrid(X0 + np.arange(NX) * ST, Z0 + np.arange(NZ) * ST); E = np.zeros((NZ, NX, 3))
+layout.rooms.sg = TEX + '/signs.json'; W = geo.World(); layout.build(W, json.load(open(TEX + '/signs.json'))); head['nav'] = W.nav; X0, Z0, ST, NX, NZ = -660, -230, 2.0, 532, 276; gx, gz = np.meshgrid(X0 + np.arange(NX) * ST, Z0 + np.arange(NZ) * ST); E = np.zeros((NZ, NX, 3))
 for l in W.lights:
     if len(l) > 4: continue
-    p, c, e = l[:3]; r2 = (gx - p[0]) ** 2 + (gz - p[2]) ** 2; dy = 3.0; E += (e * 1.6 / (4 * np.pi ** 2) * .75 / (r2 + dy * dy))[:, :, None] * np.array(c)
+    p, c, e = l[:3]
+    if p[2] > 500: continue
+    r2 = (gx - p[0]) ** 2 + (gz - p[2]) ** 2; dy = 3.0; E += (e * 1.6 / (4 * np.pi ** 2) * .75 / (r2 + dy * dy))[:, :, None] * np.array(c)
 Image.fromarray(enc(E, 3.0)).save(OUT + '/probe.webp', quality=92); head['probe'] = [X0, Z0, NX * ST, NZ * ST, 3.0]
 open(OUT + '/world.bin', 'wb').write(buf); json.dump(head, open(OUT + '/world.json', 'w'), separators=(',', ':'))
 for f in os.listdir(TEX):

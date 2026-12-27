@@ -233,7 +233,7 @@ def build(W,SG):
         if min(abs((a-d+180)%360-180) for d,_ in BR.values())<9: continue
         cherry(W,pol(55.6 if a%2 else 43,a,5),R.uniform(2.3,3.4),R.random()<.62)
     for sx,sz in((30,-6),(-40,14),(4,-38),(-30,-34),(6,30)): W.spot((sx-9,5.6,sz-8),(-9,34,-8),(1,.86,.66),52000,70)
-    booths(W,sign,awning,lanterns,uvs); dj(W,sign); camel(W,sign,shop,facade,lanterns); far(W)
+    booths(W,sign,awning,lanterns,uvs); dj(W,sign); camel(W,sign,shop,facade,lanterns); far(W); LATE=(sign,lanterns)
     # ---- 海上道路
     for sg,x0,x1,sec in((1,131,272,'dj'),(-1,131,338,'cam')):
         W.sec=sec; x=x0
@@ -251,6 +251,7 @@ def build(W,SG):
         d=R.uniform(0,360)
         if abs(d-90)<9 or abs(d%180)<4 or d%180>176: continue
         r=R.uniform(147,170); W.sec=sect(d); y=5.05 if r<146 else 5.05-3.45*(r-146)/26; palm(W,pol(r,d,y-.1),R.uniform(5.5,9))
+    fes(W,*LATE); rooms(W,*LATE)
 def castle(W,o):
     f=Frame(o,(0,0,1)); a=norm((.35,0,-1)); f=Frame(o,a); WALL=hexc('#efece2'); BLK=hexc('#1a1c22'); RF=(1,1,1)
     def fru(mat,w0,d0,w1,d1,y0,y1,sc=6,col=(1,1,1),nseg=3):
@@ -377,11 +378,11 @@ def dj(W,sign):
     for x in(-1.1,1.1): W.cyl('glow',f.p(x,2.18,1.55),.26,.02,14,(.3,.8,1))
     for s in(-1,1):
         for k in range(3): W.box('plain',f,s*6.4-.9,s*6.4+.9,1+k*1.55,2.5+k*1.55,1.2,2.6,hexc('#14161a'),.4); W.cyl('prop',f.p(s*6.4,1.2+k*1.55,2.6),.05,.05,6,DARK)
-        W.box('glow',f,s*7.9-.06,s*7.9+.06,1,8.6,4.7,4.82,(1,.3,.7) if s<0 else (.3,.7,1)); W.light(f.p(s*5,3.2,4),(1,.35,.75) if s<0 else (.3,.65,1),900)
+        W.box('glow',f,s*7.9-.06,s*7.9+.06,1,8.6,4.7,4.82,(.75,.30,.14) if s<0 else (.22,.34,.55)); W.light(f.p(s*5,3.2,4),(1,.5,.28) if s<0 else (.5,.55,.85),330)
     for s in(-1,1): W.tube('prop',[f.p(s*8.3,0,4.4),f.p(s*8.3,8.9,4.4)],.16,6,STEEL); W.tube('prop',[f.p(s*8.3,0,-5),f.p(s*8.3,8.9,-5)],.16,6,STEEL); W.tube('prop',[f.p(s*8.3,8.9,-5),f.p(s*8.3,8.9,4.4)],.16,6,STEEL)
     for z in(-5,4.4): W.tube('prop',[f.p(-8.3,8.9,z),f.p(8.3,8.9,z)],.16,6,STEEL)
-    for i in range(9): W.cyl('prop',f.p(-7.2+i*1.8,8.2,4.4),.2,.55,8,DARK); W.ball('glow',f.p(-7.2+i*1.8,8.15,4.4),.17,[(1,.3,.7),(.3,.7,1),(1,.8,.4)][i%3],6,4)
-    W.box('glow',f,-8.2,8.2,8.72,8.8,4.55,4.6,(.3,.75,1)); [W.light((300+20*math.cos(a),9,20*math.sin(a)),(1,.75,.5) if k%2 else (.6,.6,1),700) for k,a in enumerate((1.2,2.2,3.7,5.0))]
+    for i in range(9): W.cyl('prop',f.p(-7.2+i*1.8,8.2,4.4),.2,.55,8,DARK); W.ball('glow',f.p(-7.2+i*1.8,8.15,4.4),.17,[(.8,.36,.16),(.8,.52,.24),(.5,.38,.5)][i%3],6,4)
+    W.box('glow',f,-8.2,8.2,8.72,8.8,4.55,4.6,(.8,.42,.18)); [W.light((300+20*math.cos(a),9,20*math.sin(a)),(1,.72,.45) if k%2 else (.75,.65,.85),430) for k,a in enumerate((1.2,2.2,3.7,5.0))]
     W.light(f.p(0,4.6,4.2),(1,.8,.6),420)
     for i in range(9):
         for j in range(9): W.poly('floor',[(289+i*1.6+dx,5.06,-7.2+j*1.6+dz) for dx,dz in((0,1.52),(1.52,1.52),(1.52,0),(0,0))],None,((i*7+j*13)%17/17,((i-4)**2+(j-4)**2)/32,1))
@@ -468,3 +469,120 @@ def far(W):
         for g,ww in((f,w),(f.turn(w/2,0,-w/2,1),w),(f.turn(-w/2,0,-w/2,-1),w)):
             y=0
             while y<h: t=min(h,y+48); W.rect('fcity',g,-ww/2,ww/2,y,t,0,(cx+.002,cy+.001,cx+.248,cy+.5*(t-y)/48)); y=t
+
+# ---- フェスの浜(架空)。置くもの(ステージ等)はゲーム側で動かすので、ここは地形と灯りだけ
+FC=(312,215)
+def fes_h(x,z):
+    r=math.hypot(x-FC[0],z-FC[1]); k=min(1,max(0,(r-50)/22)); q=min(1,max(0,(r-72)/24)); return 2.4-1.3*k*k*(3-2*k)-3.6*q**1.2
+def fes(W,sign,lanterns):
+    W.sec='fes'; cx,cz=FC; SAND=hexc('#f3e8cf'); WET=hexc('#d9c7a0'); LAWN=hexc('#5f9a4a'); PATH=hexc('#e2d2ac')
+    def C(x,z):
+        r=math.hypot(x-cx,z-cz); n=.93+.14*math.sin(x*.41+math.sin(z*.33)*2)*math.sin(z*.29); a=math.atan2(z-cz,x-cx); e=r+5*math.sin(a*3+1)+3*math.sin(a*7)
+        c=LAWN if e<44 else SAND if r<74 else WET
+        if 44<=e<49: k=(e-44)/5; c=tuple(LAWN[i]*(1-k)+SAND[i]*k for i in range(3))
+        if abs(x-300-(z-150)*.12)<3.2 and z<cz-18 or abs(r-26)<2.2: c=PATH
+        return tuple(min(1,v*n) for v in c)
+    st=3.0; N=int(200/st)
+    def V(x,z): e=.5; return (x,fes_h(x,z),z),norm((fes_h(x-e,z)-fes_h(x+e,z),2*e,fes_h(x,z-e)-fes_h(x,z+e))),C(x,z)
+    for i in range(N):
+        for j in range(N):
+            x,z=cx-100+i*st,cz-100+j*st
+            if math.hypot(x+1.5-cx,z+1.5-cz)>98: continue
+            q=[V(x,z+st),V(x+st,z+st),V(x+st,z),V(x,z)]; W.poly('terr',[a[0] for a in q],[(a[0][0]/4,a[0][2]/4) for a in q],[a[2] for a in q],1,[a[1] for a in q])
+    # 橋
+    by=lambda z:5.04 if z<96 else 5.04-(5.04-1.42)*min(1,(z-96)/54)
+    z=31.0
+    while z<150:
+        b=min(150,z+7); ya,yb=by(z),by(b); L=3.6; W.poly('asphalt',[(300-L,yb,b),(300+L,yb,b),(300+L,ya,z),(300-L,ya,z)],[(0,b/4),(1.8,b/4),(1.8,z/4),(0,z/4)])
+        for s in(-1,1):
+            x=300+s*(L+.1); q=[(x,ya-1.0,z),(x,yb-1.0,b),(x,yb+.62,b),(x,ya+.62,z)]; W.poly('plain',q if s<0 else q[::-1],None,WHITE,.6); x2=x-s*.2; q=[(x2,ya-.02,z),(x2,yb-.02,b),(x2,yb+.62,b),(x2,ya+.62,z)]; W.poly('plain',q[::-1] if s<0 else q,None,WHITE,.6); a0,a1=min(x,x2),max(x,x2); W.poly('plain',[(a0,yb+.62,b),(a1,yb+.62,b),(a1,ya+.62,z),(a0,ya+.62,z)],None,WHITE,.4)
+        if int((z-31)/7)%4==1 and z<145:
+            for s in(-1,1): W.cyl('plain',(300+s*2.4,-3,z),.55,ya+2.4,8,CONC)
+        if int((z-31)/7)%3==1: p=(300-3.6,ya+.6,z); W.tube('prop',[p,add(p,(0,3.6,0))],.06,5,DARK); W.ball('glow',add(p,(0,3.7,0)),.2,(1,.7,.4),7,5); W.light(add(p,(.5,3.4,0)),(1,.7,.42),110)
+        z=b
+    # 足もとの灯り・電球の柱
+    for k in range(26):
+        a=k*math.tau/26; x,z=cx+26*math.cos(a)+2.6*math.cos(a),cz+26*math.sin(a)+2.6*math.sin(a); p=(x,fes_h(x,z),z); W.tube('prop',[p,add(p,(0,.55,0))],.05,5,DARK); W.ball('glow',add(p,(0,.62,0)),.13,(1,.62,.3),6,4)
+        if k%3==0: W.light(add(p,(0,1.0,0)),(1,.62,.32),55)
+    P=[]
+    for k in range(8):
+        a=(k+.5)*math.tau/8; x,z=cx+34*math.cos(a),cz+34*math.sin(a); y=fes_h(x,z); W.tube('prop',[(x,y-.3,z),(x,y+5.6,z)],[.11,.08],6,hexc('#7a5a3a')); P.append((x,y+5.5,z)); W.light((x*.9+cx*.1,y+4.6,z*.9+cz*.1),(1,.72,.42),260)
+    for k in range(8):
+        A,B=P[k],P[(k+1)%8]
+        for i in range(1,14): t=i/14; q=(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t-1.7*4*t*(1-t),A[2]+(B[2]-A[2])*t); W.ball('glow',q,.085,(1,.72,.38),5,3)
+        W.tube('prop',[(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t-1.7*4*t*(1-t)+.08,A[2]+(B[2]-A[2])*t) for t in(0,.17,.33,.5,.67,.83,1)],.015,3,DARK)
+    # 岩とヤシ、アダンの茂み
+    for k in range(34):
+        a=R.uniform(0,math.tau); r=R.uniform(76,92); x,z=cx+r*math.cos(a),cz+r*math.sin(a)
+        if abs(x-300)<9 and z<cz or abs(z-cz)<7 and x<cx: continue
+        s=R.uniform(.7,2.4); W.ball('prop',(x,fes_h(x,z)+.1*s,z),s,mul(hexc('#8b8476'),R.uniform(.7,1.1)),7,5,sy=R.uniform(.55,.95))
+    for k in range(40):
+        a=R.uniform(0,math.tau); r=R.uniform(50,69); x,z=cx+r*math.cos(a),cz+r*math.sin(a)
+        if abs(x-300)<8 and z<cz or math.cos(a)<-.55: continue
+        palm(W,(x,fes_h(x,z)-.1,z),R.uniform(5.2,8.6))
+        if k%2: cards(W,(x+R.uniform(-2,2),fes_h(x,z)+.7,z+R.uniform(-2,2)),1.15,9,1.1,hexc('#4a7f3a'),.7)
+    # 船着き場(西)
+    a=Frame((cx-92,0,cz),(-1,0,0)); W.box('wood',a,-1.9,1.9,.5,.95,-24,14,sc=3); [W.cyl('prop',a.p(s*1.75,-4,q),.2,5.5,7,DARK) for s in(-1,1) for q in range(-20,15,6)]; [W.ball('glow',a.p(s*1.75,1.75,q),.15,(1,.62,.28),6,4) for s in(-1,1) for q in range(-20,15,6)]; W.light(a.p(0,3,4),WARM,110)
+    W.nav['fes']=[cx,cz]
+# ---- お店の中。手前(+z)が開いた箱。カメラはここだけを映す
+def rooms(W,sign,lanterns):
+    W.sec='room'; WOOD=(1,.86,.7); CREAM=hexc('#efe3cb'); NAVY=hexc('#1d3a6b'); BRASS=hexc('#c9a24a'); W.nav['room']=[]
+    def shell(i,wall,low,floor='wood',ceil=CREAM,w=5,d=3.6):
+        f=Frame((-560+20*i,5,560),(0,0,1)); W.nav['room'].append([-560+20*i,5,560]); W.poly(floor,[f.p(-w,0,3.6),f.p(w,0,3.6),f.p(w,0,-d),f.p(-w,0,-d)],[(0,0),(w/1.5,0),(w/1.5,2.4),(0,2.4)],WOOD if floor=='wood' else (.8,.8,.82))
+        W.rect('plain',f,-w,w,1.05,3.3,-d,col=wall); W.rect('wood' if low is None else 'plain',f,-w,w,0,1.05,-d+.02,(0,0,4,.4),col=WOOD if low is None else low); W.box('prop',f,-w,w,1.03,1.1,-d,-d+.07,WHITE)
+        for s in(-1,1): g=f.turn(s*w,0,0,-s); W.rect('plain',g,-3.6,3.6,1.05,3.3,0,col=wall); W.rect('wood' if low is None else 'plain',g,-3.6,3.6,0,1.05,.02,(0,0,3,.4),col=WOOD if low is None else low); W.box('prop',g,-3.6,3.6,1.03,1.1,0,.07,WHITE)
+        W.poly('plain',[f.p(-w,3.3,-d),f.p(w,3.3,-d),f.p(w,3.3,3.6),f.p(-w,3.3,3.6)],None,ceil); return f
+    def pend(f,x,z,y=2.35,c=WARM,e=26): W.tube('prop',[f.p(x,3.3,z),f.p(x,y+.2,z)],.012,4,DARK); W.tube('prop',[f.p(x,y,z),f.p(x,y+.24,z)],[.24,.07],14,hexc('#20303a')); W.ball('glow',f.p(x,y+.0,z),.085,(1,.78,.48),8,6); W.light(f.p(x,y-.16,z),c,e,.12)
+    def frame(f,x,y,w,h,k,z): W.rect('sign',f,x-w/2,x+w/2,y-h/2,y+h/2,z+.05,SGUV(k)); W.box('prop',f,x-w/2-.05,x+w/2+.05,y-h/2-.05,y+h/2+.05,z,z+.04,DARK)
+    SG=json.load(open(rooms.sg)); SGUV=lambda k:((SG[k][0]+2)/4096,1-(SG[k][1]+SG[k][3]-2)/2048,(SG[k][0]+SG[k][2]-2)/4096,1-(SG[k][1]+2)/2048)
+    def bread(p,k):
+        c=[hexc('#c9803a'),hexc('#d99a4e'),hexc('#b8692c'),hexc('#e2b06a')][k%4]
+        if k%3==0: W.ball('prop',p,.105,c,10,6,sy=.62)
+        elif k%3==1: W.tube('prop',[add(p,(-.16,0,0)),add(p,(-.08,.02,0)),add(p,(.08,.02,0)),add(p,(.16,0,0))],[.02,.062,.062,.02],8,c,True)
+        else: W.box('prop',Frame(add(p,(0,-.05,0)),(0,0,1)),-.12,.12,0,.11,-.075,.075,c); W.ball('prop',add(p,(0,.055,0)),.12,c,9,4,True,sy=.42)
+    def plant(f,x,z,h=1.0): p=f.p(x,0,z); W.tube('prop',[p,add(p,(0,.36,0))],[.15,.2],10,hexc('#d8cfc0'),True); cards(W,add(p,(0,.36+h*.45,0)),h*.4,10,h*.42,hexc('#4f8a44'),.7)
+    # 0 まゆぱん
+    f=shell(0,CREAM,None); sign(f,'h3',0,2.72,3.0,.75,-3.5,.05)
+    W.box('stone',f,-4.6,-2.5,0,2.35,-3.55,-2.55,(1.0,.72,.55),sc=2); W.box('prop',f,-4.15,-2.95,.95,1.75,-2.56,-2.5,DARK); W.box('glow',f,-4.05,-3.05,1.03,1.67,-2.5,-2.49,(1,.38,.08)); [bread(f.p(-3.9+.23*k,1.14,-2.42),k) for k in range(4)]; W.box('prop',f,-4.1,-3.0,1.05,1.08,-2.5,-2.3,STEEL); W.light(f.p(-3.55,1.4,-2.1),(1,.42,.12),16,.2)
+    for r in range(3):
+        y=.72+r*.52; W.box('wood',f,.55,4.7,y,y+.045,-3.55,-3.05,sc=1.5); [bread(f.p(.8+c*.33,y+.13,-3.3+.05*math.sin(c*3)),c+r*2) for c in range(12)]
+        W.box('glow',f,.6,4.65,y+.43,y+.45,-3.5,-3.46,(1,.68,.36)) if r<2 else None
+    for x in(.55,4.68): W.box('wood',f,x-.03,x+.03,0,2.0,-3.55,-3.05,sc=1.5)
+    W.box('wood',f,-1.9,2.1,0,.98,-1.2,-.45,sc=1.6); W.box('wood',f,-2.0,2.2,.98,1.04,-1.3,-.35,(1.1,.98,.84),sc=2); [bread(f.p(-1.7+.28*(k%6),1.13+.0*(k//6),-.98+.27*(k//6)),k) for k in range(12)]; W.box('prop',f,-1.95,-.15,1.04,1.055,-1.15,-.5,WHITE); W.box('prop',f,1.2,1.75,1.04,1.3,-.95,-.65,hexc('#3a4048'))
+    W.box('wood',f,2.7,4.7,0,.86,-.6,.5,(1.05,.9,.75),sc=1.6); W.ball('prop',f.p(3.4,.94,-.05),.24,hexc('#efe0c0'),12,6,sy=.42); W.tube('prop',[f.p(3.9,.9,-.3),f.p(4.35,.9,.15)],.035,8,WOOD); W.cyl('prop',f.p(4.35,.86,-.3),.13,.09,12,WHITE)
+    [pend(f,x,-.75) for x in(-1.2,.1,1.4)]; pend(f,3.7,0,2.2); W.light(f.p(0,3.1,1.6),(1,.86,.66),70,.5); W.light(f.p(2.7,2.6,-2.4),(1,.8,.55),24,.3); plant(f,-4.5,1.4,1.2); frame(f,-1.35,1.85,1.35,.79,'b1',-3.56)
+    # 1 うみまる
+    f=shell(1,hexc('#dfe9f0'),NAVY); sign(f,'h0',0,2.75,3.4,.72,-3.5,.05)
+    W.box('plain',f,-2.2,1.6,0,1.02,-1.35,-.6,WHITE,1.4); W.box('wood',f,-2.3,1.7,1.02,1.08,-1.45,-.5,sc=2); W.box('plain',f,-2.22,1.62,.42,.62,-.6,-.585,NAVY)
+    W.rect('plain',f,-1.95,.95,1.22,2.3,-3.54,col=hexc('#7fc3d8')); W.box('prop',f,-2.02,1.02,1.15,1.22,-3.58,-3.5,BRASS); W.box('prop',f,-2.02,1.02,2.3,2.37,-3.58,-3.5,BRASS)
+    for x,y,s in((-1.4,1.8,.2),(-1.1,1.95,.12),(-.5,1.6,.26),(-.2,1.72,.17),(.35,2.02,.13),(.55,1.5,.2)): W.poly('prop',[f.p(x+s*math.cos(k*math.tau/9)*(1+.3*math.sin(k*4)),y+s*.7*math.sin(k*math.tau/9),-3.52) for k in range(9)],[(0,0)]*9,hexc('#e6d49a'))
+    for k in range(9): t=k/8; W.ball('glow',f.p(-1.3+1.7*t,1.72+.22*math.sin(t*5),-3.5),.014,(1,.3,.2),5,3)
+    g=f.p(3.0,1.75,-3.45); W.tube('prop',[add(g,(.42*math.cos(k*math.tau/20),.42*math.sin(k*math.tau/20),0)) for k in range(21)],.095,8,hexc('#e2502e')); [W.tube('prop',[add(g,(.42*math.cos(a+d),.42*math.sin(a+d),0)) for d in(-.16,0,.16)],.1,8,WHITE) for a in(.8,2.37,3.94,5.5)]
+    b=f.p(-1.4,1.2,-.95); [W.box('prop',Frame(add(b,(0,.05*k,0)),(0,0,1)),-.42+.03*k,.42-.02*k,-.1,-.05,-.1+.012*k,.1-.012*k,[NAVY,WHITE,WHITE][k]) for k in range(3)]; W.box('prop',Frame(b,(0,0,1)),-.15,.12,.05,.19,-.06,.06,WHITE); W.tube('prop',[add(b,(0,.1,0)),add(b,(0,.5,0))],.007,4,DARK)
+    for k in range(5): W.box('prop',f,.2+k*.24,.4+k*.24,1.08,1.36,-1.15,-1.1,[NAVY,hexc('#e2502e'),hexc('#1b8a7a'),BRASS,NAVY][k])
+    h=f.p(4.0,1.45,-1.9); W.tube('wood',[f.p(4.0,0,-1.9),f.p(4.0,1.2,-1.9)],.1,8,WOOD); W.tube('prop',[add(h,(.42*math.cos(k*math.tau/18),.42*math.sin(k*math.tau/18),0)) for k in range(19)],.035,7,hexc('#8a5a34')); [W.tube('prop',[add(h,(.1*math.cos(a),.1*math.sin(a),0)),add(h,(.56*math.cos(a),.56*math.sin(a),0))],.022,6,hexc('#8a5a34')) for a in[k*math.tau/8 for k in range(8)]]; W.ball('prop',h,.11,BRASS,10,6)
+    W.rect('plain',f,-4.6,-2.6,1.2,2.55,-3.55,col=hexc('#0b2038')); W.poly('glow',[f.p(-4.5,1.28,-3.52),f.p(-2.7,1.28,-3.52),f.p(-2.7,1.8,-3.52),f.p(-4.5,1.8,-3.52)],None,[(.02,.10,.16),(.02,.10,.16),(.05,.22,.30),(.05,.22,.30)]); W.poly('glow',[f.p(-4.5,1.8,-3.52),f.p(-2.7,1.8,-3.52),f.p(-2.7,2.48,-3.52),f.p(-4.5,2.48,-3.52)],None,[(.45,.2,.16),(.45,.2,.16),(.05,.07,.2),(.05,.07,.2)]); W.box('prop',f,-3.63,-3.57,1.22,2.52,-3.52,-3.48,WHITE)
+    [W.box('wood',f,a,b,.4,.48,.9,1.45,sc=1.5) for a,b in((-4.5,-2.7),(2.6,4.4))]; [W.box('prop',f,x-.04,x+.04,0,.4,1.0,1.35,DARK) for x in(-4.4,-2.8,2.7,4.3)]; frame(f,3.95,1.25,.01,.01,'b0',-3.56)
+    [pend(f,x,-.95,2.4,(1,.86,.66),30) for x in(-1.4,.7)]; W.light(f.p(0,3.1,1.4),(.9,.95,1),80,.5); W.light(f.p(-3.6,2.0,-2.9),(1,.5,.35),14,.3); W.light(f.p(3.4,2.7,-2.2),(1,.85,.65),24,.3); plant(f,4.5,.2,1.3)
+    # 2 マールテル
+    f=shell(2,hexc('#e9e4da'),None); sign(f,'h2',0,2.75,3.0,.72,-3.5,.05); W.cyl('wood',f.p(0,0,-.7),.42,.8,12,WOOD); W.cyl('wood',f.p(0,.8,-.7),1.45,.07,30,(1.05,.92,.78)); c=f.p(0,.88,-.7)
+    W.cyl('prop',c,1.05,.02,30,hexc('#2b6f92')); W.cyl('prop',add(c,(0,.02,0)),.9,.035,28,hexc('#8d8f94')); W.cyl('prop',add(c,(0,.03,0)),.66,.03,28,hexc('#2b6f92')); W.cyl('prop',add(c,(0,.04,0)),.42,.045,24,hexc('#6f9a52'))
+    for k in range(34):
+        a=k*math.tau/34
+        if min(abs((k*360/34-d+180)%360-180) for d in(270,330,30,150,210,90))<7: continue
+        hh=R.uniform(.07,.24); W.box('prop',Frame(add(c,(.77*math.cos(a),.055,.77*math.sin(a))),(math.cos(a),0,math.sin(a))),-.052,.052,0,hh,-.05,.05,[WHITE,hexc('#d9a441'),hexc('#c8452e'),hexc('#3b5f8a')][k%4])
+    for d in(270,330,30,150,210): a=math.radians(d); W.box('prop',Frame(add(c,(.55*math.cos(a),.08,.55*math.sin(a))),(math.cos(a),0,math.sin(a))),-.04,.04,0,.014,-.16,.16,hexc('#c8452e'))
+    [W.box('prop',Frame(add(c,(-.05,.085+k*.07,-.05)),(0,0,1)),-.12+.03*k,.12-.03*k,0,.05,-.12+.03*k,.12-.03*k,WHITE) for k in range(3)]; W.ball('prop',add(c,(.2,.2,.16)),.09,hexc('#4f8a44'),8,6)
+    W.rect('plain',f,-4.5,-1.9,1.2,2.5,-3.55,col=WHITE); [W.poly('prop',[f.p(x+dx,y+dy,-3.53) for dx,dy in((0,0),(.26,0),(.26,.24),(0,.24))],None,[hexc('#f6d25a'),hexc('#f28f7a'),hexc('#8fd0c0'),hexc('#9cc3ee')][(i+j)%4]) for i in range(7) for j in range(3) if (i*3+j*5)%4 for x,y in((-4.35+i*.34,1.32+j*.36),)]
+    frame(f,3.25,1.85,2.0,1.17,'b3',-3.56); [W.cyl('wood',f.p(x,0,z),.2,.46,10,WOOD) for x,z in((-1.9,-.2),(1.9,-.2),(-1.5,.7),(1.5,.7))]; W.box('wood',f,2.5,4.7,0,.8,-3.5,-3.0,sc=1.6); [W.box('prop',f,2.7+k*.12,2.8+k*.12,.8,1.06+.05*(k%3),-3.42,-3.2,[NAVY,hexc('#c8452e'),BRASS,hexc('#1b8a7a')][k%4]) for k in range(5)]
+    pend(f,0,-.7,2.2,WARM,55); pend(f,-.75,-.7,2.35); pend(f,.75,-.7,2.35); W.light(f.p(0,3.1,1.7),(1,.93,.82),85,.5); W.light(f.p(3.2,2.9,-2.5),(1,.9,.75),20,.3); W.light(f.p(-3.2,2.9,-2.5),(1,.9,.75),20,.3); plant(f,-4.4,1.3,1.4); plant(f,4.4,.4,1.2)
+    # 3 ヒカリアレ
+    f=shell(3,hexc('#1b2438'),hexc('#111828'),'paving',hexc('#10151f')); sign(f,'h6',0,2.72,3.2,.8,-3.5,.05); W.cyl('plain',f.p(0,0,-1.0),.95,.5,26,hexc('#20283a')); W.cyl('glow',f.p(0,.5,-1.0),.86,.012,26,(.05,.32,.42)); W.light(f.p(0,1.5,-1.0),(.3,.8,1),60,.4)
+    for r in range(3):
+        W.box('prop',f,2.4,4.7,.55+r*.62,.6+r*.62,-3.5,-3.0,STEEL)
+        for k in range(4): p=f.p(2.7+k*.56,.72+r*.62,-3.25); W.ball('prop',p,.085,WHITE,8,5,sy=.5); [W.tube('prop',[p,add(p,(a,.03,b))],.012,4,DARK) for a in(-.16,.16) for b in(-.12,.12)]; W.ball('glow',add(p,(0,-.05,.07)),.022,[(.2,1,.4),(.2,.6,1)][(k+r)%2],5,3)
+    for x in(2.42,4.68): W.box('prop',f,x-.025,x+.025,0,2.2,-3.45,-3.05,STEEL)
+    frame(f,-3.2,1.8,2.3,1.34,'b2',-3.56); W.box('plain',f,-4.6,-2.2,0,.92,-1.7,-.9,hexc('#262f45')); W.box('glow',f,-4.3,-3.5,.98,1.5,-1.62,-1.6,(.08,.35,.6)); W.box('glow',f,-3.35,-2.55,.98,1.5,-1.62,-1.6,(.45,.15,.4)); [W.box('prop',f,x,x+.8,.94,1.52,-1.66,-1.625,DARK) for x in(-4.3,-3.35)]
+    for s,c in((-1,(.2,.6,1)),(1,(.9,.25,.6))): W.box('glow',f,s*4.95-.02,s*4.95+.02,3.18,3.22,-3.5,3.4,mul(c,.7)); W.light(f.p(s*4.3,2.9,-.6),c,45,.4)
+    W.light(f.p(0,3.1,1.8),(.8,.85,1),42,.5); W.light(f.p(3.5,2.7,-2.4),(.75,.85,1),24,.3)
+rooms.sg=None

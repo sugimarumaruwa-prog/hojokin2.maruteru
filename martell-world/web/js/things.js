@@ -2,9 +2,9 @@
 import * as T from '../vendor/three.module.min.js';
 import { U, COMMON, simple } from './gfx.js';
 import { getBin, getJson, tex } from './world.js';
-export const LIT = `uniform sampler2D probe; uniform vec4 probeR;
+export const LIT = `uniform vec3 room; uniform sampler2D probe; uniform vec4 probeR;
 vec3 pl(vec3 p){ vec2 u=(p.xz-probeR.xy)/probeR.zw; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec3(.02); vec3 e=texture2D(probe,u).rgb; return e*e*3.*exp(-max(p.y-9.,0.)*.09); }
-vec3 dyn(vec3 p,vec3 n){ return pl(p)*(.78+.22*n.y)*night*1.7+vec3(.035,.04,.06)*night+sky*(.75+.3*n.y)+sunN*max(dot(n,sunDir),0.)*.9+flash*(.5+.5*max(n.y,0.))+headlight(p,n); }
+vec3 dyn(vec3 p,vec3 n){ return room*(.72+.28*n.y)+pl(p)*(.78+.22*n.y)*night*1.7+vec3(.035,.04,.06)*night+sky*(.75+.3*n.y)+sunN*max(dot(n,sunDir),0.)*.9+flash*(.5+.5*max(n.y,0.))+headlight(p,n); }
 `;
 const shared = o => ({ ...U, ...o });
 // ---- 小物づくり
@@ -22,7 +22,7 @@ export class Geo {
 }
 export function propMat(cube, side = T.FrontSide) {
   return new T.ShaderMaterial({ side, uniforms: shared({ env: { value: cube } }), vertexShader: `attribute vec4 c; varying vec4 vC; varying vec3 vP,vN; void main(){ vC=c; mat4 m=modelMatrix;\n#ifdef USE_INSTANCING\nm=m*instanceMatrix;\n#endif\nvec4 p=m*vec4(position,1.); vP=p.xyz; vN=mat3(m)*normal; gl_Position=projectionMatrix*viewMatrix*p; }`,
-    fragmentShader: COMMON + LIT + `uniform samplerCube env; varying vec4 vC; varying vec3 vP,vN; void main(){ if(vP.y<clipY) discard; vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.); vec3 al=vC.rgb*vC.rgb; vec3 v=normalize(cameraPosition-vP); vec3 o=al*dyn(vP,n)+textureLod(env,reflect(-v,n),3.5).rgb*(.03+.35*pow(1.-max(dot(v,n),0.),5.)); o=mix(o,al*vC.a*mix(.4,1.,night),step(.01,vC.a)); gl_FragColor=vec4(fog(o,vP),1.); }` });
+    fragmentShader: COMMON + LIT + `uniform samplerCube env; varying vec4 vC; varying vec3 vP,vN; void main(){ if(vP.y<clipY) discard; vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.); vec3 al=vC.rgb*vC.rgb; vec3 v=normalize(cameraPosition-vP); vec3 o=al*dyn(vP,n)+textureLod(env,reflect(-v,n),3.5).rgb*(.03+.35*pow(1.-max(dot(v,n),0.),5.)); vec3 em=al*vC.a*mix(.4,1.,night); o=vC.a<.3?o+em:em; gl_FragColor=vec4(fog(o,vP),1.); }` });
 }
 // ---- 人
 export class People {

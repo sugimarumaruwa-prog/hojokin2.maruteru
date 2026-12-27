@@ -8,7 +8,7 @@ import layout
 from denoise import denoise
 TEX, OUT, RES, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); ONLY = sys.argv[5].split(',') if len(sys.argv) > 5 else None
 os.makedirs(OUT, exist_ok=True)
-W = World(); layout.build(W, json.load(open(TEX + '/signs.json')))
+layout.rooms.sg = TEX + '/signs.json'; W = World(); layout.build(W, json.load(open(TEX + '/signs.json')))
 secs = sorted({k[0] for k in W.g} - {'far'})
 
 # ---- 光を焼く画像の割り付け(1面=1枚の四角)

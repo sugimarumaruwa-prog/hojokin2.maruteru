@@ -2,6 +2,7 @@
 
 - 人物・ラクダ: Microsoft Rocketbox（MIT License、全文は下）
 - ボート・車: Grab3D（CC0 1.0）
+- 見出しの文字: Mochiy Pop One（Copyright 2020 The MochiyPop Project Authors, https://github.com/fontdasu/Mochiypop 、SIL Open Font License 1.1。使う字だけに絞って `web/pop.css` に入れた。全文は `docs/OFL.txt`）
 - three.js: MIT License（web/vendor/LICENSE.txt）
 
 ```

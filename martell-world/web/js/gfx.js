@@ -3,7 +3,7 @@ import * as T from '../vendor/three.module.min.js';
 export const U = { // 全材質で共有する値
   t: { value: 0 }, night: { value: 1 }, sky: { value: new T.Color(.05, .07, .12) }, sunN: { value: new T.Color(0, 0, 0) }, dayMix: { value: 0 }, sunDir: { value: new T.Vector3(.45, .8, .4).normalize() },
   fogC: { value: new T.Color(.03, .04, .08) }, fogD: { value: .0016 }, flash: { value: new T.Color(0, 0, 0) }, clipY: { value: -99 }, head: { value: new T.Vector4(0, 0, 0, 0) }, headD: { value: new T.Vector3(0, 0, 1) },
-  probe: { value: null }, probeR: { value: new T.Vector4() }, wet: { value: null }, wetM: { value: new T.Matrix4() }, wetOn: { value: 0 }, beat: { value: 0 }
+  probe: { value: null }, probeR: { value: new T.Vector4() }, wet: { value: null }, wetM: { value: new T.Matrix4() }, wetOn: { value: 0 }, beat: { value: 0 }, room: { value: new T.Color(0, 0, 0) }
 };
 export const COMMON = `
 uniform float t,night,dayMix,fogD,clipY,beat; uniform vec3 sky,sunN,fogC,flash,sunDir; uniform vec4 head; uniform vec3 headD;
@@ -46,16 +46,16 @@ export function worldMaterial(m, tex, lm, sky, uo, uk) {
     #ifdef VL
     ir=vQ.rgb*vQ.rgb*${LMAX}.; sk=vec3(vQ.a*vQ.a,vD*vD);
     #ifdef CARD
-    ir=max(ir,vec3(.02)); sk.x=max(sk.x,.12);
+    ir=max(ir,vec3(.02)); sk.x=max(sk.x,.55);
     #endif
     #endif
     float sun=mix(sk.z,sk.y,dayMix);
     #ifdef CARD
-    sun=max(sun,.25*sk.x);
+    sun=max(sun,.42*sk.x);
     #endif
     vec3 L=ir*night+sk.x*(sky*(.75+.25*n.y)+flash*(.35+.65*max(n.y,0.)))+sunN*sun+headlight(vP,n);
     #ifdef M_terr
-    float g=vn(vP.xz*3.1)*.5+vn(vP.xz*9.)*.5; al*=.72+.5*g;
+    float g=vn(vP.xz*3.1)*.5+vn(vP.xz*9.)*.5; al*=.72+.5*g; al=mix(al,vec3(dot(al,vec3(.42,.46,.12))),.24*step(al.r,al.g));
     #endif
     vec3 o=al*L;
     #ifdef WET
@@ -97,8 +97,9 @@ export class Mirror {
     c.projectionMatrix.copy(cam.projectionMatrix); const flip = new T.Matrix4().makeScale(1, -1, 1); // 裏返しを画面側で打ち消して面の向きを保つ
     c.matrixWorld.copy(q).multiply(cam.matrixWorld).multiply(flip); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.matrix.copy(c.matrixWorld);
     this.M.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
-    const vis = hide.map(o => o.visible); hide.forEach(o => o.visible = false); const cy = U.clipY.value, wo = U.wetOn.value; U.clipY.value = this.y + .03; U.wetOn.value = 0; const a = c.matrixWorldAutoUpdate; c.matrixWorldAutoUpdate = false;
-    r.setRenderTarget(this.rt); r.clear(); r.render(scene, c); r.setRenderTarget(null); U.clipY.value = cy; U.wetOn.value = wo; hide.forEach((o, i) => o.visible = vis[i]); c.matrixWorldAutoUpdate = a;
+    const vis = hide.map(o => o.visible); hide.forEach(o => o.visible = false); const cy = U.clipY.value, wo = U.wetOn.value, wt = U.wet.value; U.clipY.value = this.y + .03; U.wetOn.value = 0; if (wt === this.rt.texture) U.wet.value = null; // 自分に描きながら自分を読まない
+    const a = c.matrixWorldAutoUpdate; c.matrixWorldAutoUpdate = false;
+    r.setRenderTarget(this.rt); r.clear(); r.render(scene, c); r.setRenderTarget(null); U.clipY.value = cy; U.wetOn.value = wo; U.wet.value = wt; hide.forEach((o, i) => o.visible = vis[i]); c.matrixWorldAutoUpdate = a;
   }
 }
 // ---- 水面
@@ -146,9 +147,10 @@ export class Post {
 export const TIMES = {
   night: { night: 1, sky: [.035, .055, .11], sun: [0, 0, 0], day: 0, top: [.004, .010, .032], hor: [.030, .042, .085], fog: [.040, .042, .070], fogD: .0011, stars: 1, city: 1, ex: 1.3, bl: .13, dir: [.35, .42, -.84] },
   dusk: { night: .8, sky: [.20, .22, .42], sun: [1.9, .78, .30], day: 0, top: [.05, .09, .27], hor: [.95, .36, .17], fog: [.42, .24, .24], fogD: .0010, stars: .25, city: .3, ex: 1.05, bl: .1, dir: [-.93, .2, .3] },
+  morning: { night: .22, sky: [.42, .50, .72], sun: [2.3, 1.45, .82], day: .35, top: [.10, .24, .56], hor: [.98, .68, .46], fog: [.72, .60, .56], fogD: .0009, stars: 0, city: .05, ex: 1.12, bl: .07, dir: [.88, .30, .37] },
   day: { night: .05, sky: [.62, .86, 1.25], sun: [2.5, 2.25, 1.85], day: 1, top: [.10, .30, .78], hor: [.62, .82, .98], fog: [.60, .76, .92], fogD: .0007, stars: 0, city: 0, ex: 1.25, bl: .05, dir: [.45, .8, .4] }
 };
 export function setTime(k, sky, post) {
-  const o = TIMES[k]; U.night.value = o.night; U.sky.value.setRGB(...o.sky, T.LinearSRGBColorSpace); U.sunN.value.setRGB(...o.sun, T.LinearSRGBColorSpace); U.dayMix.value = o.day; U.fogC.value.setRGB(...o.fog, T.LinearSRGBColorSpace); U.fogD.value = o.fogD; U.sunDir.value.set(...o.dir).normalize();
+  const o = TIMES[k] || TIMES.night; U.night.value = o.night; U.sky.value.setRGB(...o.sky, T.LinearSRGBColorSpace); U.sunN.value.setRGB(...o.sun, T.LinearSRGBColorSpace); U.dayMix.value = o.day; U.fogC.value.setRGB(...o.fog, T.LinearSRGBColorSpace); U.fogD.value = o.fogD; U.sunDir.value.set(...o.dir).normalize();
   sky.u.top.value.setRGB(...o.top, T.LinearSRGBColorSpace); sky.u.hor.value.setRGB(...o.hor, T.LinearSRGBColorSpace); sky.u.stars.value = o.stars; sky.u.city.value = o.city; sky.u.sunVis.value = o.sun[0] > 0 ? 1 : 0; post.fin.uniforms.ex.value = o.ex; post.fin.uniforms.bl.value = o.bl;
 }
