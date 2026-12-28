@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マールテル｜プロジェクト優先順位ボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F4EE;--surface:#FFFFFF;--text:#191919;--sub:#666666;--line:#E3DFD3;--ink:#141414;--accent:#FFC93C;--series:#257de0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Zen Kaku Gothic New',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+header{background:var(--ink);color:#fff;padding:28px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+header h1{font-weight:900;font-size:clamp(22px,3vw,32px);line-height:1.3}
+header h1 small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+header p{font-size:14px;color:#cfcfcf}
+section{padding:36px 0 8px}
+h2{font-weight:900;font-size:22px;margin-bottom:6px}
+.lead{color:var(--sub);font-size:14px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card-hd{display:flex;align-items:center;justify-content:space-between}
+.rank{width:34px;height:34px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900}
+.card h3{font-weight:900;font-size:17px;line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.kpis b{display:block;font-weight:900;font-size:20px;line-height:1.2}
+.kpis span{font-size:11px;color:var(--sub);line-height:1.35;display:block}
+.next,.measure{font-size:13px}
+.next span,.measure span{display:block;font-weight:700;font-size:11px;color:var(--sub)}
+.tag{display:inline-block;font-weight:700;font-size:12px;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;background:var(--surface);white-space:nowrap}
+.t-攻める{background:var(--accent)}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.name{font-weight:700;font-size:15px}
+.name .id{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;margin-right:8px;vertical-align:1px}
+.sub{font-weight:400;font-size:12px;color:var(--sub);margin-top:4px}
+.barcell{display:flex;align-items:center;gap:10px}
+.bar{height:14px;background:var(--series);border-radius:0 4px 4px 0}
+.val{font-weight:900;font-size:16px;white-space:nowrap}
+.axisnote{font-size:12px;color:var(--sub);padding:8px 0 4px;border-top:1px solid var(--line)}
+.loop{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;counter-reset:s}
+.loop li{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:14px;position:relative;display:flex;flex-direction:column;gap:4px}
+.loop li:not(:last-child)::after{content:"→";position:absolute;right:-6px;top:50%;transform:translate(50%,-50%);font-weight:900;font-size:20px;z-index:2;background:var(--bg);line-height:1;padding:2px 0}
+.loop .n{width:28px;height:28px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:14px}
+.loop b{font-weight:900;font-size:16px}
+.loop li span:last-child{font-size:12px;color:var(--sub);line-height:1.5}
+.back{font-size:13px;font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h3{font-weight:900;font-size:16px;margin-bottom:8px}
+.rules{width:100%;border-collapse:collapse;font-size:13px}
+.rules th,.rules td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rules th{white-space:nowrap;font-weight:900}
+ol.q{padding-left:1.3em;font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{list-style:none;display:grid;gap:10px}
+.mini li{font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.mini li b{display:block;font-size:14px}
+.mini li span{color:var(--sub)}
+footer{padding:32px 0 48px;font-size:12px;color:var(--sub)}
+footer p+p{margin-top:6px}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.loop{grid-template-columns:repeat(3,1fr)}.loop li:nth-child(3)::after{content:none}}
+@media(max-width:680px){
+ .cards,.two,.three{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr;gap:8px}
+ .loop{grid-template-columns:1fr}
+ .loop li::after{content:none!important}
+ .chart{padding:4px 14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1><small>MARTELL PM BOARD</small>プロジェクト優先順位ボード</h1><p>2026-12-28 更新・毎週月曜に見直し</p></div></header>
+<main class="wrap">
+<section><h2>いま攻める3つ＋小さく試す1つ</h2><p class="lead">時間の約8割を「攻める」に、約1割を「小さく試す」に使います。同時に攻めるのは3つまで。</p><div class="cards"><article class="card">
+<div class="card-hd"><span class="rank">1</span><span class="tag t-攻める">▲ 攻める</span></div>
+<h3>転職・人材向けの漫画広告（日本向け）</h3>
+<div class="kpis"><div><b>6.1倍</b><span>費用対効果</span></div><div><b>60%</b><span>確率（90日）</span></div><div><b>66万円</b><span>期待値</span></div></div>
+<p class="next"><span>次の打ち手</span>既存のお客様に毎月のA/B用漫画バナー4案を提案。同業の転職・人材サービス10社に作品つきで案内</p>
+<p class="measure"><span>測る数字</span>提案数・返信数・受注数・単価</p>
+</article><article class="card">
+<div class="card-hd"><span class="rank">2</span><span class="tag t-攻める">▲ 攻める</span></div>
+<h3>在日外国人向けの漫画広告（日本企業向け・多言語）</h3>
+<div class="kpis"><div><b>2.0倍</b><span>費用対効果</span></div><div><b>35%</b><span>確率（90日）</span></div><div><b>35万円</b><span>期待値</span></div></div>
+<p class="next"><span>次の打ち手</span>外国人を雇う大阪の会社・登録支援機関を30件リストにして、10件に英語版の作品つきで案内</p>
+<p class="measure"><span>測る数字</span>リスト件数・案内数・返信数・受注数</p>
+</article><article class="card">
+<div class="card-hd"><span class="rank">3</span><span class="tag t-攻める">▲ 攻める</span></div>
+<h3>大阪ローカル（経営者取材→相談→補助金で漫画・HPを制作）</h3>
+<div class="kpis"><div><b>1.6倍</b><span>費用対効果</span></div><div><b>25%</b><span>確率（90日）</span></div><div><b>22.5万円</b><span>期待値</span></div></div>
+<p class="next"><span>次の打ち手</span>商工会議所に漫画を広報費で出せるか確認。提携の行政書士と役割分担を決める。経営者取材を1本</p>
+<p class="measure"><span>測る数字</span>取材数・取材後の相談数・受注数</p>
+</article><article class="card">
+<div class="card-hd"><span class="rank">試</span><span class="tag t-小さく試す">◆ 小さく試す</span></div>
+<h3>観光庁補助金の診断LP（kankocho-v2）</h3>
+<div class="kpis"><div><b>1.5倍</b><span>費用対効果</span></div><div><b>15%</b><span>確率（90日）</span></div><div><b>7.2万円</b><span>期待値</span></div></div>
+<p class="next"><span>次の打ち手</span>計測IDを入れて公開し、広告3万円で2週間テスト</p>
+<p class="measure"><span>測る数字</span>LP訪問数・診断の完了率・LINE登録1件の費用</p>
+</article></div></section>
+<section><h2>費用対効果の順位</h2><p class="lead">期待値（成功したら12か月の粗利 × 90日で成果が出る確率）÷ 90日の費用（手間 × 3,000円 ＋ 現金）。数字は仮置きで、毎週の実績で直します。</p>
+<div class="chart"><div class="row">
+<div class="name"><span class="id">A</span>転職・人材向けの漫画広告（日本向け）<div class="sub"><span class="tag t-攻める">▲ 攻める</span> 確率 60%・期待値 66万円・費用 10.8万円</div></div>
+<div class="barcell"><div class="bar" style="width:100.0%"></div><span class="val">6.1倍</span></div>
+</div><div class="row">
+<div class="name"><span class="id">B</span>在日外国人向けの漫画広告（日本企業向け・多言語）<div class="sub"><span class="tag t-攻める">▲ 攻める</span> 確率 35%・期待値 35万円・費用 17.6万円</div></div>
+<div class="barcell"><div class="bar" style="width:32.5%"></div><span class="val">2.0倍</span></div>
+</div><div class="row">
+<div class="name"><span class="id">C</span>大阪ローカル（経営者取材→相談→補助金で漫画・HPを制作）<div class="sub"><span class="tag t-攻める">▲ 攻める</span> 確率 25%・期待値 22.5万円・費用 14.4万円</div></div>
+<div class="barcell"><div class="bar" style="width:25.6%"></div><span class="val">1.6倍</span></div>
+</div><div class="row">
+<div class="name"><span class="id">E</span>観光庁補助金の診断LP（kankocho-v2）<div class="sub"><span class="tag t-小さく試す">◆ 小さく試す</span> 確率 15%・期待値 7.2万円・費用 4.8万円</div></div>
+<div class="barcell"><div class="bar" style="width:24.5%"></div><span class="val">1.5倍</span></div>
+</div><div class="row">
+<div class="name"><span class="id">G</span>沖縄ウェルネス（Instagram）<div class="sub"><span class="tag t-低コスト運転">● 低コスト運転</span> 確率 8%・期待値 1.4万円・費用 7.8万円</div></div>
+<div class="barcell"><div class="bar" style="width:3.0%"></div><span class="val">0.2倍</span></div>
+</div><div class="row">
+<div class="name"><span class="id">H</span>東京ウェルネスメディア<div class="sub"><span class="tag t-寝かせる">－ 寝かせる</span> 確率 5%・期待値 1.5万円・費用 15万円</div></div>
+<div class="barcell"><div class="bar" style="width:1.6%"></div><span class="val">0.1倍</span></div>
+</div><p class="axisnote">棒の長さ＝費用対効果（1位を100%として表示）。1倍を超えると、かけた費用より期待値が大きい。</p></div></section>
+<section><h2>フィードバックループ（毎週）</h2><p class="lead">数字と事例で、どこに時間を使うかを毎週決め直します。</p><ol class="loop"><li><span class="n">1</span><b>計測</b><span>月曜、あなたが5つの数字を声で伝える</span></li><li><span class="n">2</span><b>採点</b><span>Claude が確率・期待値・費用対効果を直す</span></li><li><span class="n">3</span><b>事例調査</b><span>今週の問いを1つ。公的データ・同業の事例・発注サイトで調べる</span></li><li><span class="n">4</span><b>打ち手</b><span>事例から3つ出し、安くて早い1つを選ぶ</span></li><li><span class="n">5</span><b>2週間テスト</b><span>あなた＋ChatGPTで作る・送る・測る</span></li><li><span class="n">6</span><b>判定</b><span>伸ばす・続ける・変える・寝かせる</span></li></ol><p class="back">⑥のあとは①に戻る。毎月第1月曜は、全部のプロジェクトを並べ直して時間の配分を決め直す。</p></section>
+<section class="two">
+<div class="box"><h3>判定ルール</h3><table class="rules">
+<tr><th>伸ばす</th><td>2回続けて目標を達成 → 時間を増やす</td></tr>
+<tr><th>続ける</th><td>目標の50%以上 → そのまま次の2週間</td></tr>
+<tr><th>変える</th><td>目標の50%未満 → 事例調査に戻って打ち手を変える</td></tr>
+<tr><th>寝かせる</th><td>打ち手を2回変えても50%未満 → 止めて再開の条件を書く</td></tr></table></div>
+<div class="box"><h3>毎週の5つの質問（月曜）</h3><ol class="q"><li>今週、提案・案内した数は？</li><li>返信・商談・受注は？（受注は金額も）</li><li>使った時間は？（だいたいでOK）</li><li>Instagram の数字は？（フォロワー・保存数）</li><li>新しく始めたいこと、やめたいことは？</li></ol></div>
+</section>
+<section class="three">
+<div class="box"><h3><span class="tag t-低コスト運転">● 低コスト運転</span>　回すだけ</h3><ul class="mini"><li><b>沖縄ウェルネス（Instagram）</b><span>ストック9本を週2で投稿。撮影の遠征はPRか取材が1件決まってから</span></li></ul></div>
+<div class="box"><h3><span class="tag t-寝かせる">－ 寝かせる</span>　再開の条件</h3><ul class="mini"><li><b>東京ウェルネスメディア</b><span>再開条件：大阪で取材から受注が2件出たら</span></li><li><b>京都・奈良ウェルネスメディア</b><span>再開条件：大阪ローカルが回ってから。始めるときは大阪のアカウントに入れる</span></li></ul></div>
+<div class="box"><h3><span class="tag t-土台">■ 土台</span> <span class="tag t-未採点">？ 未採点</span></h3><ul class="mini"><li><b>マールテルのHP（ChatGPTの島サイト＋N.D.型サイト）</b><span>正式なHPを1つに決め、もう1つはその中の1ページにする</span></li><li><b>マールテルのInstagram（漫画広告の作品集）</b><span>許可をもらった作品から週2で投稿</span></li><li><b>ChatGPT漫画広告キット</b><span>次の1本で制作時間を記録する</span></li><li><b>Web・LP制作／SNS・広告運用（受託）</b><span>直近3か月の売上を教えてもらって採点する</span></li><li><b>島サイトの企画（リゾ恋・ヒカリアレ・夜市など）</b><span>お金が動いているものに印をつけてもらう</span></li></ul></div>
+</section>
+</main>
+<footer class="wrap"><p>土台（HP・Instagram・ChatGPTキット）は売上が他のプロジェクトにつくため採点しません。未採点は数字が来たら採点します。</p>
+<p>根拠と出典：pm/reviews/ の最新のレビュー（厚生労働省 外国人雇用状況、持続化補助金 第17回の採択結果、改正行政書士法の解説、発注サイトの募集、PR単価の相場など）</p></footer>
+</body>
+</html>
