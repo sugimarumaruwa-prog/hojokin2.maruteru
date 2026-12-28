@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellness Media Japan</title>
+<meta name="description" content="東京ウェルネスメディア・大阪ウェルネスメディアを運営。ウェルネスな人・お店・企業を取材し、SNSとウェブで発信。タレントマネジメント、広告・PR、ウェルネス調査をワンストップで提供します。">
+<meta property="og:title" content="Wellness Media Japan｜東京・大阪ウェルネスメディア">
+<meta property="og:description" content="ウェルネスの「いい話」を取材して、人と企業に届けるメディアカンパニー。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 共通で使うイラスト・アイコン（写真がない間の仮ビジュアル） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14443f"/><stop offset=".72" stop-color="#e6a189"/></linearGradient>
+    <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d716a"/><stop offset="1" stop-color="#103b37"/></linearGradient>
+    <linearGradient id="g-tk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174b46"/><stop offset="1" stop-color="#f0a487"/></linearGradient>
+    <linearGradient id="g-os" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a2a"/><stop offset="1" stop-color="#f5b26b"/></linearGradient>
+    <symbol id="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+      <rect width="400" height="500" fill="url(#g-sky)"/>
+      <circle cx="268" cy="318" r="120" fill="#ffc2a8" opacity=".25"/>
+      <circle cx="268" cy="318" r="66" fill="#ffe1cf"/>
+      <path d="M0 320 C60 296 120 300 170 312 C230 326 300 300 400 308 V340 H0Z" fill="#2c6c65" opacity=".75"/>
+      <rect y="336" width="400" height="164" fill="url(#g-sea)"/>
+      <g stroke="#ffe1cf" stroke-linecap="round" opacity=".45">
+        <path d="M222 352h92M238 366h60M210 382h120M246 398h44" stroke-width="3"/>
+      </g>
+      <path d="M86 500 C92 410 140 372 200 372 C260 372 308 410 314 500Z" fill="#0d302d"/>
+      <rect x="182" y="318" width="36" height="62" rx="14" fill="#0d302d"/>
+      <ellipse cx="200" cy="262" rx="56" ry="64" fill="#0d302d"/>
+      <path d="M248 232 C262 262 258 300 236 318" fill="none" stroke="#ffd2bd" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+      <path d="M262 388 C290 404 306 440 310 480" fill="none" stroke="#ffd2bd" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="art-tokyo" viewBox="0 0 640 320" preserveAspectRatio="xMidYMax slice">
+      <rect width="640" height="320" fill="url(#g-tk)"/>
+      <circle cx="470" cy="210" r="58" fill="#ffe1cf"/>
+      <g fill="#2a6660" opacity=".7"><rect x="20" y="170" width="50" height="150"/><rect x="80" y="140" width="40" height="180"/><rect x="300" y="160" width="60" height="160"/><rect x="560" y="150" width="50" height="170"/></g>
+      <g fill="#0f3431"><rect x="0" y="210" width="70" height="110"/><rect x="110" y="120" width="56" height="200"/><rect x="176" y="180" width="44" height="140"/><path d="M262 320 L276 90 L282 60 L288 90 L302 320Z"/><rect x="360" y="190" width="70" height="130"/><rect x="520" y="200" width="60" height="120"/><rect x="590" y="170" width="50" height="150"/></g>
+      <rect y="300" width="640" height="20" fill="#0b2826"/>
+    </symbol>
+    <symbol id="art-osaka" viewBox="0 0 640 320" preserveAspectRatio="xMidYMax slice">
+      <rect width="640" height="320" fill="url(#g-os)"/>
+      <circle cx="180" cy="200" r="60" fill="#ffe6c9"/>
+      <g fill="#8a4a33" opacity=".75"><rect x="380" y="140" width="50" height="140"/><rect x="560" y="160" width="60" height="120"/><rect x="40" y="170" width="44" height="110"/></g>
+      <g fill="#3d1d14"><rect x="0" y="200" width="60" height="80"/><rect x="300" y="150" width="54" height="130"/><rect x="440" y="110" width="40" height="170"/><rect x="490" y="180" width="70" height="100"/><rect x="590" y="200" width="50" height="80"/></g>
+      <rect y="270" width="640" height="50" fill="#5a2a1d"/>
+      <path d="M0 270 Q160 200 320 270 Q480 200 640 270" fill="none" stroke="#3d1d14" stroke-width="10"/>
+      <g stroke="#ffe6c9" opacity=".4" stroke-width="3" stroke-linecap="round"><path d="M120 292h90M140 306h50M400 292h110M430 306h50"/></g>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 2h3.3l-7.2 8.2L22.4 22h-6.6l-5.2-6.8L4.6 22H1.3l7.7-8.8L.9 2h6.8l4.7 6.2L17.8 2zm-1.2 18h1.8L6.6 3.9H4.6L16.6 20z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2c.4 2.6 1.9 4.2 4.4 4.4v3.2c-1.6.1-3.1-.4-4.4-1.3v6.6c0 4.1-3.4 6.9-7.3 6.1-3.9-.8-5.6-5.4-3.3-8.6 1.4-1.9 3.6-2.8 6-2.3v3.4c-.4-.2-.8-.2-1.2-.2-1.6.1-2.7 1.4-2.5 2.9.2 1.5 1.6 2.5 3.1 2.2 1.3-.2 2.1-1.3 2.1-2.7V2h3.1z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top"><b>Wellness Media Japan</b><small>合同会社ウェルネスメディアジャパン（仮称）</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#about">私たちについて</a>
+      <a href="#service">事業内容</a>
+      <a href="#media">メディア</a>
+      <a href="#talent">タレント</a>
+      <a href="#news">ニュース</a>
+      <a href="#recruit">採用</a>
+      <a href="#company">会社概要</a>
+      <a class="cta" href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ① 表紙（ヒーロー）：所属タレントの顔写真 -->
+<section class="band">
+  <div class="hero">
+    <div class="hero-txt">
+      <div class="head">
+        <h1><span class="nw">ウェルネスの</span><span class="nw">「いい話」を</span><span class="nw">取材して、</span><span class="nw">人と企業に</span><span class="nw">届ける会社です。</span></h1>
+        <p class="en">Tokyo &amp; Osaka Wellness Media</p>
+      </div>
+      <div class="rest">
+        <p class="lead">サウナ、ヨガ、食、睡眠、働き方。東京と大阪で、からだと心を整える人・お店・企業を取材し、X・Instagram・TikTokとウェブで発信しています。メディアで生まれた出会いを、所属タレントの出演や企業のPRにつなげます。</p>
+        <ul class="issue">
+          <li><a href="#media"><span class="k">メディア</span><span class="t">東京・大阪ウェルネスメディア、始動</span><span class="arw">→</span></a></li>
+          <li><a href="#ring"><span class="k">連載</span><span class="t">経営者インタビュー「トップのととのえ方」</span><span class="arw">→</span></a></li>
+          <li><a href="#talent"><span class="k">タレント</span><span class="t">インタビュアー・春野ひなた</span><span class="arw">→</span></a></li>
+          <li><a href="#contact"><span class="k">募集</span><span class="t">取材先・タイアップ企業さま</span><span class="arw">→</span></a></li>
+        </ul>
+        <div class="btns">
+          <a class="btn solid" href="#contact">取材・掲載のご相談</a>
+          <a class="btn ghost" href="#service">事業内容を見る</a>
+        </div>
+      </div>
+    </div>
+    <!-- 顔写真：images/talent-01.jpg を置くと自動で表示（縦4:5推奨） -->
+    <figure class="cover" style="margin:0">
+      <svg role="img" aria-label="朝日と水辺のイラスト（写真の仮置き）"><use href="#scene"/></svg>
+      <img src="images/talent-01.jpg" alt="所属タレント 春野ひなた" data-fallback>
+      <figcaption class="tag"><span><small>Cover / 所属タレント</small><b>春野 ひなた</b></span><span class="note" data-ph-note>写真は差し替え用</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ② 私たちについて -->
+<section class="band mint" id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2><span class="ja">私たちについて</span></div>
+    <div class="about">
+      <h3>取材する。発信する。<br>人が育ち、仕事が生まれる。</h3>
+      <div>
+        <p>健康やウェルビーイングへの関心が高まるいま、本当に良い場所や取り組みほど、まだ知られていません。私たちは東京と大阪を拠点に、ウェルネスに本気で向き合う人・お店・企業の現場へ足を運び、写真と縦型動画で、その魅力をまっすぐに届けます。</p>
+        <p>取材にはいつも所属タレントが同行し、聞き手として、体験者として出演します。メディアが育つほど、タレントが育ち、企業とのお仕事が生まれる。その循環で、ウェルネスの市場そのものを広げていきます。</p>
+      </div>
+    </div>
+    <div class="vals">
+      <div class="val"><b>現場に行く</b><p>自社のカメラ・照明で、取材・撮影・編集までを社内で完結。スピードと質を両立します。</p></div>
+      <div class="val"><b>人が主役</b><p>タレントが聞き手・体験者として登場。顔の見える、親しみのあるメディアをつくります。</p></div>
+      <div class="val"><b>正しく伝える</b><p>薬機法・景品表示法に沿った表現を徹底。広告投稿には必ず「PR」と明記します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 事業内容：円環モデル＋4事業部 -->
+<section class="band" id="service">
+  <div class="wrap">
+    <div class="sec-head"><h2>Service</h2><span class="ja">事業内容</span></div>
+    <div class="ring-wrap" id="ring">
+      <div class="ring" aria-label="取材する、発信する、人が育つ、仕事が生まれる、の4つが輪になって回る図">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker></defs>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <path class="ring-arc" d="M62 16 A37 37 0 0 1 84 38" fill="none" stroke="var(--coral)" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path class="ring-arc" d="M84 62 A37 37 0 0 1 62 84" fill="none" stroke="var(--coral)" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path class="ring-arc" d="M38 84 A37 37 0 0 1 16 62" fill="none" stroke="var(--coral)" stroke-width="1.2" marker-end="url(#ah)"/>
+          <path class="ring-arc" d="M16 38 A37 37 0 0 1 38 16" fill="none" stroke="var(--coral)" stroke-width="1.2" marker-end="url(#ah)"/>
+        </svg>
+        <div class="node n1"><b>取材する</b><span>経営者・施設・ブランド</span></div>
+        <div class="node n2"><b>発信する</b><span>X・Instagram・TikTok・Web</span></div>
+        <div class="node n3"><b>人が育つ</b><span>タレントの認知とファン</span></div>
+        <div class="node n4"><b>仕事が生まれる</b><span>タイアップ・出演・制作</span></div>
+        <div class="core"><b>Wellness Cycle</b><span>4事業がひとつの輪で回る</span></div>
+      </div>
+      <ol class="steps">
+        <li><b>取材する</b><p>メディアの名前で、経営者・ウェルネス施設・ブランドに取材を申し込みます。所属タレントが聞き手として同行します。</p></li>
+        <li><b>発信する</b><p>取材は縦型動画と写真に。X・Instagram・TikTokとウェブ記事に同時展開し、話題になる「切り抜き」をつくります。</p></li>
+        <li><b>人が育つ</b><p>毎回出演するタレントに、顔と名前を覚えてもらえる。メディアのフォロワーが、そのままタレントのファンになります。</p></li>
+        <li><b>仕事が生まれる</b><p>取材でつながった企業から、PR投稿・動画制作・出演のご依頼へ。その売上で撮影と取材を増やし、輪をもう一周させます。</p></li>
+      </ol>
+    </div>
+
+    <div class="svc" style="margin-top:clamp(40px,5vw,64px)">
+      <article class="card">
+        <span class="div">メディア事業部</span>
+        <h3>東京・大阪ウェルネスメディアの運営</h3>
+        <p>SNSとウェブで、ウェルネスな人・お店・企業を紹介する地域メディアです。</p>
+        <ul><li>経営者インタビュー連載「トップのととのえ方」</li><li>新店・新サービス、体験レポート</li><li>プレゼントキャンペーン</li><li>イベント・発表会の取材</li></ul>
+      </article>
+      <article class="card">
+        <span class="div">タレント事業部</span>
+        <h3>ウェルネス領域のタレントマネジメント</h3>
+        <p>自社メディアへの出演で認知を育て、企業のお仕事につなげます。</p>
+        <ul><li>自社メディアのインタビュアー・体験者として出演</li><li>企業PR・広告・イベントMCへのキャスティング</li><li>個人SNSアカウントの運用サポート</li></ul>
+      </article>
+      <article class="card">
+        <span class="div">広告・PR事業部</span>
+        <h3>メディアとタレントを使った企業PR</h3>
+        <p>企画から撮影・投稿・効果測定まで、ワンストップでお手伝いします。</p>
+        <ul><li>タイアップ投稿（PR表記を徹底）</li><li>企業SNSアカウントの運用代行</li><li>縦型動画・写真の撮影制作</li><li>タレント・インフルエンサーのキャスティング</li></ul>
+      </article>
+      <article class="card">
+        <span class="div">ウェルネス総研</span>
+        <h3>ウェルネスの「いま」を調べる</h3>
+        <p>フォロワーへのアンケートで、生活者のリアルな声を集めます。</p>
+        <ul><li>「1,000人に聞いた」型の調査コンテンツ</li><li>企業向けトレンドレポート</li><li>商品開発・販促のためのインサイト提供</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ④ メディア -->
+<section class="band mint" id="media">
+  <div class="wrap">
+    <div class="sec-head"><h2>Media</h2><span class="ja">運営メディア</span></div>
+    <div class="media">
+      <article class="mcard">
+        <div class="art"><svg aria-hidden="true"><use href="#art-tokyo"/></svg></div>
+        <div class="body">
+          <h3>Tokyo Wellness Media</h3>
+          <p class="ja">東京ウェルネスメディア</p>
+          <p>働く人のための、東京のととのう場所とひと。サウナ・ピラティス・朝活・ウェルネスフードを、取材動画で紹介します。</p>
+          <div class="sns">
+            <a href="#" data-sns><svg><use href="#i-x"/></svg>@tokyo_wellness</a>
+            <a href="#" data-sns><svg><use href="#i-ig"/></svg>@tokyo.wellness.media</a>
+            <a href="#" data-sns><svg><use href="#i-tt"/></svg>@tokyo.wellness.media</a>
+            <a href="media/tokyo/index.html">ウェブ版を見る →</a>
+          </div>
+        </div>
+      </article>
+      <article class="mcard">
+        <div class="art"><svg aria-hidden="true"><use href="#art-osaka"/></svg></div>
+        <div class="body">
+          <h3>Osaka Wellness Media</h3>
+          <p class="ja">大阪ウェルネスメディア</p>
+          <p>銭湯から最新スパまで、大阪のウェルネスを本音で。地元の名店と、関西から挑戦する企業の物語を届けます。</p>
+          <div class="sns">
+            <a href="#" data-sns><svg><use href="#i-x"/></svg>@osaka_wellness</a>
+            <a href="#" data-sns><svg><use href="#i-ig"/></svg>@osaka.wellness.media</a>
+            <a href="#" data-sns><svg><use href="#i-tt"/></svg>@osaka.wellness.media</a>
+            <a href="media/osaka/index.html">ウェブ版を見る →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="more-cities">今後の展開<span class="chip">京都ウェルネスメディア</span><span class="chip">奈良ウェルネスメディア</span></div>
+  </div>
+</section>
+
+<!-- ⑤ タレント（いまは1名。増えたら .talent ブロックを複製） -->
+<section class="band" id="talent">
+  <div class="wrap">
+    <div class="sec-head"><h2>Talent</h2><span class="ja">所属タレント</span></div>
+    <div class="talent">
+      <!-- 顔写真：images/talent-01-profile.jpg（縦3:4推奨） -->
+      <div class="portrait">
+        <svg role="img" aria-label="写真の仮置きイラスト"><use href="#scene"/></svg>
+        <img src="images/talent-01-profile.jpg" alt="春野ひなた プロフィール写真" data-fallback>
+      </div>
+      <div>
+        <p class="t-name">春野 ひなた</p>
+        <p class="t-kana">はるの ひなた</p>
+        <span class="t-role">ウェルネスナビゲーター／インタビュアー</span>
+        <p>東京・大阪ウェルネスメディアの聞き手として、経営者インタビューや施設の体験取材に出演。ヨガとサウナ巡りが日課で、からだにやさしい暮らしを等身大で発信しています。</p>
+        <table class="prof">
+          <tr><th>生年月日</th><td>2000年4月12日</td></tr>
+          <tr><th>出身地</th><td>大阪府</td></tr>
+          <tr><th>身長</th><td>158cm</td></tr>
+          <tr><th>趣味・特技</th><td>ヨガ、サウナ巡り、朝ごはん作り</td></tr>
+          <tr><th>主な出演</th><td>東京ウェルネスメディア／大阪ウェルネスメディア「トップのととのえ方」インタビュアー</td></tr>
+        </table>
+        <div class="t-sns">
+          <a href="#" data-sns><svg><use href="#i-ig"/></svg>Instagram</a>
+          <a href="#" data-sns><svg><use href="#i-tt"/></svg>TikTok</a>
+          <a href="#" data-sns><svg><use href="#i-x"/></svg>X</a>
+        </div>
+        <p class="small">※ 名前・プロフィールはレイアウト確認用のサンプルです。実際のタレント情報に差し替えてください。</p>
+      </div>
+    </div>
+    <div class="wanted">
+      <p>ウェルネス領域で発信したいタレント・講師・トレーナーを募集しています。</p>
+      <a class="btn ghost" href="#recruit">応募について</a>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ ニュース -->
+<section class="band mint" id="news">
+  <div class="wrap">
+    <div class="sec-head"><h2>News</h2><span class="ja">お知らせ</span></div>
+    <ul class="news">
+      <li><time datetime="2026-12-20">2026.12.20</time><span class="cat">お知らせ</span><p>コーポレートサイトを公開しました。</p></li>
+      <li><time datetime="2026-12-20">2026.12.20</time><span class="cat">メディア</span><p>「東京ウェルネスメディア」「大阪ウェルネスメディア」の公式X・Instagram・TikTokを開設しました。</p></li>
+      <li><time datetime="2026-12-20">2026.12.20</time><span class="cat">タレント</span><p>春野ひなたが、経営者インタビュー連載「トップのととのえ方」のインタビュアーに就任しました。</p></li>
+      <li><time datetime="2026-12-20">2026.12.20</time><span class="cat">取材募集</span><p>「トップのととのえ方」にご登場いただける経営者・広報ご担当者さまを募集しています。</p></li>
+    </ul>
+    <p class="small">※ ニュースは公開時の掲載例です。</p>
+  </div>
+</section>
+
+<!-- ⑦ 採用 -->
+<section class="band teal" id="recruit">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recruit</h2><span class="ja">採用情報</span></div>
+    <div class="rec">
+      <div>
+        <h3>ウェルネスを、仕事にする仲間を探しています。</h3>
+        <p>立ち上げ期のメディアだからこそ、企画も出演も、一緒にゼロからつくれます。業務委託・副業からのご参加も歓迎です。</p>
+        <div class="btns" style="margin-top:24px"><a class="btn solid" href="#contact">応募・お問い合わせ</a></div>
+      </div>
+      <ul class="jobs">
+        <li><b>所属タレント</b><span>ヨガ・ピラティス講師、トレーナー、管理栄養士、サウナ好きのインフルエンサーなど</span></li>
+        <li><b>縦型動画エディター</b><span>TikTok・リール向けの編集。業務委託・リモート可</span></li>
+        <li><b>取材ライター</b><span>インタビュー記事の構成・執筆。東京・大阪で取材同行</span></li>
+        <li><b>広告営業</b><span>企業へのタイアップ・SNS運用のご提案。成果報酬型の業務委託も可</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ 会社概要（設立後に正式情報へ差し替え） -->
+<section class="band" id="company">
+  <div class="wrap">
+    <div class="sec-head"><h2>Company</h2><span class="ja">会社概要</span></div>
+    <table class="co">
+      <tr><th>商号</th><td>合同会社ウェルネスメディアジャパン（仮称）</td></tr>
+      <tr><th>代表社員</th><td>設立時に記載</td></tr>
+      <tr><th>設立</th><td>設立準備中</td></tr>
+      <tr><th>資本金</th><td>設立時に記載</td></tr>
+      <tr><th>所在地</th><td>大阪府大阪市（本店予定）／東京拠点 開設準備中</td></tr>
+      <tr><th>事業内容</th><td><ul>
+        <li>ウェブ・SNSメディアの企画運営（東京ウェルネスメディア／大阪ウェルネスメディア）</li>
+        <li>タレント・インフルエンサーのマネジメント</li>
+        <li>広告・PR・タイアップの企画制作</li>
+        <li>企業SNSアカウントの運用支援</li>
+        <li>動画・写真の撮影制作</li>
+        <li>ウェルネス領域の調査・リサーチ</li>
+        <li>イベントの企画運営</li>
+      </ul></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ⑨ お問い合わせ -->
+<section class="band mint" id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="sec-head"><h2>Contact</h2><span class="ja">お問い合わせ</span></div>
+      <p>取材・掲載のご依頼、タイアップやSNS運用のご相談、タレントのキャスティング、採用への応募など、お気軽にご連絡ください。2営業日以内にご返信します。</p>
+      <p class="addr"><b>メール</b><span id="mailText">info@example.com</span></p>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <label for="f-type">ご用件<span class="req">必須</span>
+        <select id="f-type" required>
+          <option value="">選択してください</option>
+          <option>取材・掲載のご依頼</option>
+          <option>タイアップ・広告のご相談</option>
+          <option>SNS運用・動画制作のご相談</option>
+          <option>タレントのキャスティング</option>
+          <option>採用・所属のご応募</option>
+          <option>その他</option>
+        </select>
+      </label>
+      <label for="f-name">お名前<span class="req">必須</span><input id="f-name" type="text" autocomplete="name" required></label>
+      <label for="f-org">会社名・団体名<input id="f-org" type="text" autocomplete="organization"></label>
+      <label for="f-mail">メールアドレス<span class="req">必須</span><input id="f-mail" type="email" autocomplete="email" required></label>
+      <label for="f-body">お問い合わせ内容<span class="req">必須</span><textarea id="f-body" required></textarea></label>
+      <button class="btn solid" type="submit">メールを作成する</button>
+      <p class="msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="ftr-in">
+    <a class="logo" href="#top"><b>Wellness Media Japan</b><small>合同会社ウェルネスメディアジャパン（仮称）</small></a>
+    <nav>
+      <a href="#about">私たちについて</a><a href="#service">事業内容</a><a href="#media">メディア</a><a href="#talent">タレント</a><a href="#recruit">採用</a><a href="#company">会社概要</a><a href="#contact">お問い合わせ</a>
+    </nav>
+    <p class="copy">© <span id="yr">2026</span> Wellness Media Japan</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
