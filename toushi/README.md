@@ -5,7 +5,7 @@
 
 | ファイル | 中身 |
 |---|---|
-| [`houshin.md`](houshin.md) | **まずここ。** 何に何%入れるか、いつ始めるか、いつ売るか |
+| [`houshin.md`](houshin.md) | **まずここ。** 借入があるときは返済が先。何に何%入れるか、いつ売るか |
 | [`flow.md`](flow.md) | 毎月・3か月ごと・毎年の手順と、誰が何をするか |
 | [`soba/`](soba/) | 毎月の相場メモ（出典つき）。最初は [`2026-12-31.md`](soba/2026-12-31.md) |
 | [`haibun.json`](haibun.json) | 割合と上限の数字（ここが正本。変えるときは理由を `houshin.md` に書く） |
@@ -15,6 +15,7 @@
 
 ```
 python3 toushi/tools/keisan.py toushi/kinyurei.json   # 架空の数字での例
+python3 toushi/tools/keisan.py toushi/kinyurei_hensai.json   # 借入があるときの例
 python3 toushi/tools/test_keisan.py                    # 道具の検査
 ```
 
@@ -22,7 +23,7 @@ python3 toushi/tools/test_keisan.py                    # 道具の検査
 
 このリポジトリは**誰でも見られます**。次のものは、ファイルにもコミットの説明にも書きません。
 
-- 口座の残高、投資額、損益、生活費
+- 口座の残高、投資額、損益、生活費、借入
 - 持っている個別株の名前
 - 証券口座の画面の写真
 

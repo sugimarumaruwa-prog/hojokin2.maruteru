@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """今月、何をいくら買うかを計算する。売りの指示は出さない。
 
+金利の高い借入があるときは、買わずに、返済に回す額と終わる時期を出す。
+
 使い方: python3 toushi/tools/keisan.py 数字のファイル.json
 """
 import json
@@ -14,12 +16,44 @@ STOCK = "個別株"
 UNIT = 100  # 投資信託は100円から買えるので、100円単位でそろえる
 
 
+def hensai(debts, extra=0, limit=600):
+    """返し終わるまでの月数と利息の合計。上乗せと、終わった分の返済は金利の高い順に回す。
+
+    extra が 0 のときは、いまの返済額のまま（終わった分も回さない）。返し終わらなければ None。
+    """
+    left = [[d["残高"], d["年利"], d["毎月の返済"]] for d in debts if d["残高"] > 0]
+    left.sort(key=lambda d: -d[1])
+    interest = 0
+    for month in range(limit + 1):
+        if all(d[0] <= 0 for d in left):
+            return month, interest
+        pool = extra
+        for d in left:
+            add = int(d[0] * d[1] / 12)
+            interest += add
+            d[0] += add
+            pay = min(d[0], d[2])
+            d[0] -= pay
+            pool += d[2] - pay if extra else 0
+        for d in left:
+            pay = min(d[0], pool)
+            d[0] -= pay
+            pool -= pay
+    return None
+
+
 def keisan(rules, data):
     target = rules["割合"]
     hold = {k: data["保有"].get(k, 0) for k in target}
     budget = data["今月の投資額"]
     if budget < 0 or data["月の生活費"] <= 0 or min(hold.values()) < 0:
         raise ValueError("金額はマイナスにできません。生活費は1円以上にしてください")
+
+    debts = [
+        d for d in data.get("借入", []) if d["残高"] > 0 and d["年利"] >= rules["先に返す年利"]
+    ]
+    if debts:
+        return hensai_keikaku(debts, budget)
 
     notes = []
     total = sum(hold.values())
@@ -28,18 +62,18 @@ def keisan(rules, data):
     allowed = set(target)
 
     if short > 0:
-        stage = 0
+        stage = 1
         allowed = {CORE}
-        cap = rules["段階0の月の上限"]
+        cap = rules["現金をためる間の月の上限"]
         notes.append(f"生活用の現金があと{short:,}円足りません。先に現金をためます")
         if budget > cap:
             notes.append(f"投資は月{cap:,}円まで。残り{budget - cap:,}円は現金に回します")
             budget = cap
     elif total < rules["個別株を新しく買ってよい合計額"]:
-        stage = 1
+        stage = 2
         allowed.discard(STOCK)
     else:
-        stage = 2
+        stage = 3
 
     if total and hold[STOCK] / total > target[STOCK]:
         notes.append(
@@ -87,7 +121,43 @@ def keisan(rules, data):
     }
 
 
+def hensai_keikaku(debts, budget):
+    order = sorted(debts, key=lambda d: -d["年利"])
+    notes = ["金利の高い借入が残っています。投資は0円にして、金利の高い順に返します"]
+    for d in order:
+        if d["毎月の返済"] <= int(d["残高"] * d["年利"] / 12):
+            notes.append(f"{d['名前']}は、いまの返済額では利息しか払えず、減りません")
+    rest, extra = budget, {}
+    for d in order:
+        extra[d["名前"]] = min(rest, d["残高"])
+        rest -= extra[d["名前"]]
+    return {
+        "段階": 0,
+        "買う額": {},
+        "上乗せで返す額": extra,
+        "いまのまま": hensai(debts),
+        "上乗せしたら": hensai(debts, budget),
+        "注意": notes,
+    }
+
+
+def hyouji_hensai(r):
+    print("段階 0（返済が先）\n\n今月、いつもの返済に上乗せする額")
+    for k, v in r["上乗せで返す額"].items():
+        print(f"  {k}: {v:,}円")
+    print("\n返し終わるまで")
+    for k in ("いまのまま", "上乗せしたら"):
+        t = r[k]
+        print(f"  {k}: " + (f"{t[0]}か月・利息 {t[1]:,}円" if t else "返し終わりません"))
+
+
 def hyouji(r):
+    if r["段階"] == 0:
+        hyouji_hensai(r)
+        print("\n注意")
+        for n in r["注意"]:
+            print(f"  - {n}")
+        return
     print(f"段階 {r['段階']}\n\n今月買う額")
     for k, v in r["買う額"].items():
         print(f"  {k}: {v:,}円（買ったあと {r['買ったあと'][k]:,}円・{r['割合'][k]:.0%}）")
