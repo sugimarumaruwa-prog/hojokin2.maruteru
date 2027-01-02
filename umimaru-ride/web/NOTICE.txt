@@ -1,0 +1,12 @@
+とべ！うみまる号 使っているもの
+
+three.js            MIT License      vendor/LICENSE.txt （https://threejs.org）
+Mochiy Pop One      SIL Open Font License 1.1   見出しの字体。使う字だけに減らして font.css に入れています
+Dela Gothic One     SIL Open Font License 1.1   漫画、看板、題名の絵の中で使用
+Reggae One          SIL Open Font License 1.1   漫画の絵の中で使用
+M PLUS Rounded 1c   SIL Open Font License 1.1   漫画、看板の絵の中で使用
+  OFL の全文: https://openfontlicense.org
+
+町、船、人、ドローン、パン、ボトル、漫画、看板、音楽、効果音は、すべてこの作品のために作ったものです。
+素材サイトの絵や音、ほかのゲームの絵や人物は使っていません。
+OceanCare のボトルは、実物の写しではなく、仮の形です。

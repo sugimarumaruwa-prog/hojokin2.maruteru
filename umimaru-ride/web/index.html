@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>とべ！うみまる号</title>
+<meta name="claude:search" content="とべ！うみまる号：小舟に乗った人を指一本でよける、3Dの滑走ゲーム。滑り台から水路の町へ飛びおり、ドローンを3台集めるとずっと空を飛べる。まゆぱんのパン、OceanCareのヘアトリートメント、うみまるのマリーナ、漫画広告が道中に出てきて、そのまま相談の文が作れる。">
+<meta name="description" content="小舟で町をすべって、飛ぶ。指一本の3Dゲーム。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4a5c">
+<link rel="stylesheet" href="font.css"><link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/game.js"><link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body data-mode="load">
+<main id="stage">
+<canvas id="view" aria-label="小舟で水路の町をすべる3Dゲーム"></canvas>
+<header id="bar1">
+ <div class="in"><div id="meter"><b id="dist">0</b><small>m</small></div><div id="bread" aria-label="あつめたパン"><i></i><b id="buns">0</b></div></div>
+ <div class="in" id="dr" role="img" aria-label="ドローン 0台"><i></i><i></i><i></i></div>
+ <div class="keys"><button id="snd" aria-label="音を消す" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/><path class="w" d="M15 8a6 6 0 0 1 0 8M18 5q7 7 0 14"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="stop" class="in" aria-label="一時停止"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></div>
+</header>
+<div id="title"><h1><img src="assets/title.webp" alt="とべ！うみまる号" width="1400" height="700"></h1><p id="best"></p><button id="go" tabindex="0">タップで、すべりだす</button></div>
+<div id="hint" role="status"></div>
+<button id="pill" class="in"><span>船の名義変更を相談</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="menu">遊ばずに、相談だけする</button>
+</main>
+<div id="plain"></div>
+<div id="veil" hidden><section role="dialog" aria-modal="true" id="sheet" aria-labelledby="caption"><button id="dismiss" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="inside"></div></section></div>
+<div id="load"><img src="assets/title.webp" alt="とべ！うみまる号" width="1400" height="700"><div><i id="bar"></i></div></div>
+<script type="module" src="js/game.js"></script>
+</body></html>
