@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>空環の海 ｜ 海丸 × MARTELL WORLD</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#073954">
+<link rel="preload" href="sky.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="intro">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol viewBox="0 0 52 52" id="seal"><path fill="currentColor" d="M23 4 7 31l16-4zm3 1v22l18 3zM4 33q9-4 21-1t23 0Q38 41 24 37T4 37zm5 7q6-2 15 0t18 0Q27 51 9 40Z"/><circle cx="26" cy="26" r="25" stroke="currentColor" fill="none" stroke-width="1.4"/></symbol>
+<symbol viewBox="0 0 24 24" id="speaker"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8M18 5q7 7 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="silent"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="map"><path d="m2 5 6.5-2L16 5.5 22 3v16l-6 2-7.5-2.5L2 21zM8.5 3v15.5M16 5.5V21"/></symbol>
+<symbol viewBox="0 0 24 24" id="question"><path d="M8 8a4.1 4.1 0 1 1 6 3.65Q12 12.7 12 15M12 19h.02" stroke-width="2.3"/></symbol>
+<symbol viewBox="0 0 24 24" id="helm"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v9m0 4v9M1 12h9m4 0h9M4.2 4.2l6.4 6.4m2.8 2.8 6.4 6.4m0-15.6-6.4 6.4m-2.8 2.8-6.4 6.4"/></symbol>
+<symbol viewBox="0 0 24 24" id="cam"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="fast"><path d="m4 18 8-7 8 7M4 11l8-7 8 7" stroke-width="2.6"/></symbol>
+<symbol viewBox="0 0 24 24" id="steer"><path d="m9 5 7 7-7 7" stroke-width="2.7"/></symbol>
+<symbol viewBox="0 0 24 24" id="anchor"><circle cx="12" cy="5" r="3"/><path d="M12 8v13m-4-10h8M2 14q10 14 20 0M2 18v-4h4m12 0h4v4"/></symbol>
+</defs></svg>
+<main>
+<canvas id="view" aria-label="空環群島をボートで巡る3D航海ゲーム"></canvas>
+<div id="shade"></div>
+<header>
+ <div class="mark"><svg><use href="#seal"/></svg><div>MARTELL<small>WORLD</small></div></div>
+ <button class="glass play" id="chart" aria-label="海図を開く"><svg><use href="#map"/></svg><span id="count">0 / 4</span></button>
+ <div class="actions">
+  <button class="round glass" id="audio" title="効果音" aria-label="効果音をオン"><svg><use href="#silent"/></svg></button>
+  <button class="round glass home" id="help" title="遊び方" aria-label="遊び方"><svg><use href="#question"/></svg></button>
+  <button class="round glass play" id="camera" title="視点切替 C" aria-label="視点切替"><svg><use href="#cam"/></svg></button>
+  <button class="round glass play" id="stop" title="一時停止" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+ </div>
+</header>
+<div id="splash" class="home">
+ <div class="eyebrow"><span></span>UMIMARU<span></span></div>
+ <h1>空環の海</h1>
+ <div class="startline"><button class="primary" id="go"><svg><use href="#helm"/></svg>出航する</button><button class="glass" id="mapOpen"><svg><use href="#map"/></svg>海図</button></div>
+</div>
+<section id="sailing" class="play">
+ <div id="bearing"><div id="route"></div><div id="pin"></div></div>
+ <div id="alert" role="status"></div>
+ <button class="primary" id="dock" hidden><svg><use href="#anchor"/></svg><span>寄港する</span></button>
+ <div id="speed"><b id="knots">0</b> kn <small id="mode">巡航</small></div>
+ <div id="buttons">
+ <div class="turns"><button class="ctrl glass" data-hold="left" aria-label="左旋回"><svg style="transform:rotate(180deg)"><use href="#steer"/></svg></button><button class="ctrl glass" data-hold="right" aria-label="右旋回"><svg><use href="#steer"/></svg></button></div>
+ <div class="throttle"><button class="ctrl glass" data-hold="brake">減速</button><button class="ctrl primary" data-hold="boost"><svg><use href="#fast"/></svg>加速</button></div>
+ </div>
+</section>
+<div id="veil" hidden><section role="dialog" aria-modal="true" id="sheet" aria-labelledby="caption"><button id="dismiss" class="round" aria-label="閉じる"><svg><use href="#close"/></svg></button><div id="inside"></div></section></div>
+<div id="loading"><svg><use href="#seal"/></svg><p>出航準備中</p></div>
+</main>
+<script src="render.js"></script><script src="world.js"></script><script src="sea.js"></script><script src="gpu.js"></script><script src="nav.js"></script><script src="game.js"></script>
+</body></html>
