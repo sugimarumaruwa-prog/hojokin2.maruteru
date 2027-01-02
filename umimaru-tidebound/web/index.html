@@ -2,8 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>空環の海 ｜ 海丸 × MARTELL WORLD</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<title>空環の海</title>
+<meta name="claude:search" content="空環の海：小さなボートで空に橋がかかる群島をめぐる、ブラウザの3D航海ゲーム。海の上の看板が、うみまる海事代理士事務所とマールテル合同会社のサービス案内になっていて、くぐるとその場で相談の文が作れる。船の手続き、SNSとLINE、イベントとドローンショー、広告と漫画の4つの港がある。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#073954">
 <link rel="preload" href="sky.jpg" as="image">
 <link rel="stylesheet" href="style.css">
@@ -24,35 +25,42 @@
 <symbol viewBox="0 0 24 24" id="anchor"><circle cx="12" cy="5" r="3"/><path d="M12 8v13m-4-10h8M2 14q10 14 20 0M2 18v-4h4m12 0h4v4"/></symbol>
 </defs></svg>
 <main>
+<canvas id="gl" aria-hidden="true"></canvas>
 <canvas id="view" aria-label="空環群島をボートで巡る3D航海ゲーム"></canvas>
 <div id="shade"></div>
+<div id="tags" class="play"></div>
 <header>
  <div class="mark"><svg><use href="#seal"/></svg><div>MARTELL<small>WORLD</small></div></div>
- <button class="glass play" id="chart" aria-label="海図を開く"><svg><use href="#map"/></svg><span id="count">0 / 4</span></button>
+ <button class="glass play" id="chart" aria-label="海図を開く"><svg><use href="#map"/></svg><span id="count">看板 0 / 12</span></button>
  <div class="actions">
   <button class="round glass" id="audio" title="効果音" aria-label="効果音をオン"><svg><use href="#silent"/></svg></button>
   <button class="round glass home" id="help" title="遊び方" aria-label="遊び方"><svg><use href="#question"/></svg></button>
   <button class="round glass play" id="camera" title="視点切替 C" aria-label="視点切替"><svg><use href="#cam"/></svg></button>
   <button class="round glass play" id="stop" title="一時停止" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+  <button class="primary play" id="ask">相談する</button>
  </div>
 </header>
 <div id="splash" class="home">
  <div class="eyebrow"><span></span>UMIMARU<span></span></div>
  <h1>空環の海</h1>
+ <p class="lead">船で看板をくぐると、そのまま相談できる海。</p>
  <div class="startline"><button class="primary" id="go"><svg><use href="#helm"/></svg>出航する</button><button class="glass" id="mapOpen"><svg><use href="#map"/></svg>海図</button></div>
+ <div id="aims"><p>急ぐ人は、用件から</p><div><button data-visit="0">船の手続き</button><button data-visit="1">SNS・LINE・<wbr>パン教室</button><button data-visit="2">イベント・<wbr>ドローンショー</button><button data-visit="3">広告・漫画・<wbr>観光企画</button></div></div>
 </div>
 <section id="sailing" class="play">
- <div id="bearing"><div id="route"></div><div id="pin"></div></div>
+ <div id="bearing"><button id="route"><span></span><small id="auto">自動航路 オン</small></button><div id="pin"></div></div>
  <div id="alert" role="status"></div>
  <button class="primary" id="dock" hidden><svg><use href="#anchor"/></svg><span>寄港する</span></button>
- <div id="speed"><b id="knots">0</b> kn <small id="mode">巡航</small></div>
+ <div id="card" hidden></div>
+ <div id="speed"><b id="knots">0</b> kn <small id="mode">操船中</small></div>
  <div id="buttons">
- <div class="turns"><button class="ctrl glass" data-hold="left" aria-label="左旋回"><svg style="transform:rotate(180deg)"><use href="#steer"/></svg></button><button class="ctrl glass" data-hold="right" aria-label="右旋回"><svg><use href="#steer"/></svg></button></div>
+ <div id="pad" aria-hidden="true"><svg style="transform:rotate(180deg)"><use href="#steer"/></svg><i id="knob"></i><svg><use href="#steer"/></svg></div>
  <div class="throttle"><button class="ctrl glass" data-hold="brake">減速</button><button class="ctrl primary" data-hold="boost"><svg><use href="#fast"/></svg>加速</button></div>
  </div>
 </section>
 <div id="veil" hidden><section role="dialog" aria-modal="true" id="sheet" aria-labelledby="caption"><button id="dismiss" class="round" aria-label="閉じる"><svg><use href="#close"/></svg></button><div id="inside"></div></section></div>
+<div id="fade"></div>
 <div id="loading"><svg><use href="#seal"/></svg><p>出航準備中</p></div>
 </main>
-<script src="render.js"></script><script src="world.js"></script><script src="sea.js"></script><script src="gpu.js"></script><script src="nav.js"></script><script src="game.js"></script>
+<script src="render.js"></script><script src="services.js"></script><script src="world.js"></script><script src="signs.js"></script><script src="sea.js"></script><script src="gpu.js"></script><script src="nav.js"></script><script src="drive.js"></script><script src="game.js"></script>
 </body></html>

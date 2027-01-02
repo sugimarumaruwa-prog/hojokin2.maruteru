@@ -1,10 +1,10 @@
 "use strict";
 const cream=hex(0xfff4d6),ivory=hex(0xfffbed),slate=hex(0x294563),teal=hex(0x197580),gold=hex(0xf5b451),red=hex(0xf34f29),ink=hex(0x102337),stone=hex(0xe6ccaa),wood=hex(0x9a5030);
 const ports=[
- {x:0,z:186,name:'朝凪マリーナ',shop:'marina',place:'うみまる海事代理士事務所',line:'赤い灯台の下に、船乗りが海図を広げる小さな事務所がある。',color:red},
- {x:-284,z:356,name:'風車の入り江',shop:'bakery',place:'まゆぱんのパン教室',line:'白い風車が動きだす頃、桟橋に焼きたてのパンの香りが届く。',color:gold},
- {x:306,z:524,name:'珊瑚の庭',shop:'ocean',place:'OceanCare 海辺のラボ',line:'逆さの都を見上げる青い屋根。海遊びのあとは潮風を洗い流そう。',color:teal},
- {x:-22,z:792,name:'大樹の港',shop:'design',place:'マールテルの制作基地',line:'枝の間から、空に続く橋が見える。次の海を描く人たちの工房だ。',color:slate}
+ {x:0,z:186,name:'朝凪マリーナ',sell:'船の手続き',shop:'marina',place:'うみまる海事代理士事務所',line:'赤い灯台の下に、船乗りが海図を広げる小さな事務所がある。',color:red},
+ {x:-284,z:356,name:'風車の入り江',sell:'SNS・LINE・パン教室',shop:'bakery',place:'まゆぱんのパン教室',line:'白い風車が動きだす頃、桟橋に焼きたてのパンの香りが届く。',color:gold},
+ {x:306,z:524,name:'珊瑚の庭',sell:'イベント・ドローンショー',shop:'ocean',place:'OceanCare 海辺のラボ',line:'逆さの都を見上げる青い屋根。海遊びのあとは潮風を洗い流そう。',color:teal},
+ {x:-22,z:792,name:'大樹の港',sell:'広告・漫画・観光企画',shop:'design',place:'マールテルの制作基地',line:'枝の間から、空に続く橋が見える。次の海を描く人たちの工房だ。',color:slate}
 ];
 const islands=[],blocks=[];
 let P=(x,y,z)=>[x,y,z];
@@ -229,10 +229,7 @@ function buildWorld(){
   }
  }
  yacht(-16,42,.9,red);yacht(27,63,1.4,teal);yacht(-21,110,1.2,gold);yacht(118,156,1.4,red);yacht(-102,381,1.8,gold);yacht(197,501,.93,red);yacht(-82,731,1.3,teal);
- for(let i=0;i<16;i++){
-  let x=(i%2?1:-1)*9,z=20+floor(i/2)*21;
-  start(x,z,5,240);cone(x,-1,z,.44,.57,1.6,red,9);cone(x,.6,z,.57,.23,.72,ivory,9);cone(x,1.32,z,.22,.05,.71,red,9);finish()
- }
+ buildGates();
  trimCity();bake()
 }
 function trimCity(){

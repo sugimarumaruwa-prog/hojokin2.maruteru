@@ -1,7 +1,7 @@
 "use strict";
 // Find water-only waypoints on a 7 m grid. A straight segment is accepted
 // only when its clearance from every solid coast and pier is sufficient.
-let auto=false,path=[],gridMap;
+let path=[],gridMap;
 function clearLine(a,b,margin=6){
  const dx=b.x-a.x,dz=b.z-a.z,dd=dx*dx+dz*dz||1;
  for(let i=0;i<blocks.length;i++){
@@ -11,8 +11,7 @@ function clearLine(a,b,margin=6){
  }
  return true
 }
-function route(start,end){
- let goal={x:end.x-6,z:end.z-18};
+function route(start,goal){
  if(clearLine(start,goal))return [goal];
  let width=145,rows=174,len=width*rows;
  let cell=i=>({x:(i%width)*7-504,z:floor(i/width)*7-226});
@@ -56,21 +55,26 @@ function route(start,end){
  }
  return points
 }
-function guide(){
- let p=ports[chosen];
- if(distance(p)<31){path=[];auto=false;cruising=false;ship.speed=0;note('目標の港に到着しました');return}
- path=route(ship,p);auto=!!path.length;cruising=true;
- if(auto){
-  ship.a=atan2(path[0].x-ship.x,path[0].z-ship.z);camA=ship.a;ship.turn=0;
-  note('自動操舵中　左右の操作で解除',2.7)
- }else note('手動で舵を切ってください')
+// 目的の港まで。これから通れる看板があれば、看板の列に入ってから港へ向かう
+function plan(from=ship,i=chosen){
+ const L=lanes[i],g=berth(ports[i]),t=L.d*PI/180,along=(from.x-g.x)*sin(t)+(from.z-g.z)*cos(t),off=abs((from.x-g.x)*cos(t)-(from.z-g.z)*sin(t));
+ const near=along<20&&off<150;
+ const stops=near?[]:L.s.filter(s=>off>70||s<along-14).map(s=>lanePoint(i,s));
+ if(stops.length===3&&off>25)stops.unshift(lanePoint(i,L.from));
+ const all=[];let a=from;
+ for(const b of [...stops,g]){all.push(...route(a,b));a=b}
+ if(from===ship)path=all;
+ return all
 }
+function trip(p){let d=0,a=p;for(const b of path){d+=hypot(a.x-b.x,a.z-b.z);a=b}return d}
+function toSign(p){let d=999;for(const g of gates)if((g.x-p.x)*sin(p.a)+(g.z-p.z)*cos(p.a)>-6)d=min(d,hypot(g.x-p.x,g.z-p.z));return d}
 function navigate(p){
- if(distance(ports[chosen])<27){
-  auto=false;cruising=false;p.speed=0;note('到着しました　寄港できます',3);return 0
+ // 曲がりきれずに行き過ぎた中継点は飛ばす
+ while(path.length>1){
+  const [a,b]=path,past=(p.x-a.x)*(b.x-a.x)+(p.z-a.z)*(b.z-a.z)>0;
+  if(hypot(p.x-a.x,p.z-a.z)<(past?24:9))path.shift();else break
  }
- while(path.length>1&&distance(path[0])<7)path.shift();
- if(!path.length){auto=false;return 0}
- let delta=turn(atan2(path[0].x-p.x,path[0].z-p.z)-p.a);
- return clip(-1,1,delta*3.8)
+ if(!path.length)return 0;
+ if(path.length===1&&hypot(p.x-path[0].x,p.z-path[0].z)<7){arrive();return 0}
+ return clip(-1,1,turn(atan2(path[0].x-p.x,path[0].z-p.z)-p.a-slip*.6)*2.5)
 }

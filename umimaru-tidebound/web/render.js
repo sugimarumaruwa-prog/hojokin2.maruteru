@@ -8,15 +8,16 @@ function rgb(r,g,b){return 0xff000000|min(255,max(0,r))|min(255,max(0,g))<<8|min
 function mix(a,b,t){return rgb(lerp(a&255,b&255,t),lerp((a>>8)&255,(b>>8)&255,t),lerp((a>>16)&255,(b>>16)&255,t))}
 function tint(c,r,g=r,b=r){return rgb((c&255)*r,((c>>8)&255)*g,((c>>16)&255)*b)}
 function hex(s){return rgb(s>>16,(s>>8)&255,s&255)}
-const canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),haze=hex(0xc7e8f5);
-let w,h,mid,f,cy,frame,pix,Z,ref,sky,sw,sh,quality=1,low=false;
+const canvas=$('view'),ctx=canvas.getContext('2d'),haze=hex(0xc7e8f5);
+let gpu=null,w,h,mid,f,cy,frame,pix,Z,ref,sky,sw,sh,quality=1,low=false;
 const eye={x:0,y:4,z:-10,a:0,c:1,s:0}, pi2=PI/2;
 function resize(){
  let a=innerWidth/innerHeight;
- let scale=min(devicePixelRatio,2,sqrt((a<1?930000:1510000)/(innerWidth*innerHeight)))*quality;
+ let scale=min(devicePixelRatio,2,sqrt((gpu?(a<1?1250000:1900000):a<1?930000:1510000)/(innerWidth*innerHeight)))*quality;
  let tw=max(220,Math.round(innerWidth*scale)),th=max(165,Math.round(innerHeight*scale));
  if(w===tw&&h===th)return;
  w=canvas.width=tw;h=canvas.height=th;mid=w*.5;
+ if(gpu)return;
  frame=ctx.createImageData(w,h);pix=new Int32Array(frame.data.buffer);Z=new Float32Array(w*h);ref=new Int32Array(w*h);
 }
 async function skyLoad(){
